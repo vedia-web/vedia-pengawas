@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeri Kegiatan — DR. Vedia, M.Pd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1565c0;--blue2:#1976d2;--bluelt:#e3f2fd;--bluemed:#90caf9;
+  --navy:#1a2540;--white:#fff;--cream:#f4f8fd;
+  --text:#1a2540;--textsub:#4a6080;--textmute:#8aa4c2;
+  --border:#d0e4f7;--borderl:rgba(208,228,247,.6);
+  --teal:#0f6e56;--tealt:#e1f5ee;
+  --amber:#854f0b;--ambert:#faeeda;
+  --purple:#534ab7;--purplet:#eeedfe;
+  --green:#3b6d11;--greent:#eaf3de;
+  --coral:#993c1d;--coralt:#faece7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);padding:7px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar-l{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.topbar-r{display:flex;gap:18px}
+.topbar-r a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.topbar-r a:hover{color:#90caf9}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:#fff}
+.nb-name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.2}
+.nb-sub{font-size:10.5px;color:var(--textmute);letter-spacing:.3px}
+.nav-links{display:flex}
+.nav-links a{padding:18px 11px;font-size:12.5px;font-weight:500;color:#4a6080;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:'';position:absolute;bottom:0;left:11px;right:11px;height:2px;background:var(--blue2);border-radius:2px 2px 0 0}
+.nav-cta{background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--blue2)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{background:var(--white);border-bottom:0.5px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--textmute)}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border)}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--blue);padding:44px 32px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.2);color:#b5d4f4;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.7px}
+.ph-eyebrow span{width:5px;height:5px;background:#b5d4f4;border-radius:50%}
+.ph-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:10px}
+.ph-title em{color:#90caf9;font-style:italic}
+.ph-sub{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.75;max-width:520px}
+.ph-counts{display:flex;gap:14px;flex-wrap:wrap}
+.ph-count{background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 18px;text-align:center}
+.ph-count .n{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;line-height:1}
+.ph-count .l{font-size:11px;color:rgba(255,255,255,.55);margin-top:4px;line-height:1.3}
+
+/* ── SECTION ── */
+.section{padding:36px 32px}
+.section.white{background:var(--white)}
+.section.cream{background:var(--cream)}
+.sec-ey{font-size:10.5px;font-weight:600;color:var(--blue);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}
+.sec-h{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.sec-s{font-size:13px;color:var(--textsub);line-height:1.7;max-width:520px;margin-bottom:20px}
+
+/* ── FILTER ── */
+.filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ftab{background:var(--white);border:0.5px solid var(--border);color:var(--textsub);font-size:12.5px;font-weight:500;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s;user-select:none}
+.ftab:hover{border-color:var(--bluemed);color:var(--blue)}
+.ftab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.view-btns{display:flex;gap:4px}
+.view-btn{width:32px;height:32px;border-radius:7px;border:0.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--textmute);font-size:14px;transition:all .2s}
+.view-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.view-btn:hover:not(.active){border-color:var(--bluemed);color:var(--blue)}
+
+/* ── MASONRY GRID ── */
+.masonry{columns:4;column-gap:14px}
+.masonry.three{columns:3}
+.masonry.two{columns:2}
+.gallery-item{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;cursor:pointer;position:relative;background:var(--white);border:0.5px solid var(--border);transition:transform .25s,box-shadow .25s}
+.gallery-item:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(21,101,192,.15)}
+.gallery-item:hover .gi-overlay{opacity:1}
+.gi-photo{width:100%;display:block;background:var(--navy);min-height:120px;position:relative;overflow:hidden}
+.gi-placeholder{width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:24px 12px}
+.gi-ph-icon{font-size:28px;opacity:.4}
+.gi-ph-label{font-family:'Playfair Display',serif;font-size:13px;color:rgba(255,255,255,.3);text-align:center;line-height:1.4}
+.gi-overlay{position:absolute;inset:0;background:rgba(21,37,64,.6);opacity:0;transition:opacity .25s;display:flex;align-items:center;justify-content:center}
+.gi-zoom{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.gi-info{padding:12px 14px}
+.gi-title{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:3px;line-height:1.35}
+.gi-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.gi-date{font-size:11px;color:var(--textmute)}
+.gi-tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px}
+.tag-supervisi{background:var(--bluelt);color:#0c447c}
+.tag-seminar{background:var(--tealt);color:#085041}
+.tag-workshop{background:var(--ambert);color:#633806}
+.tag-penghargaan{background:#fff8e1;color:#854f0b;border:0.5px solid #fac775}
+.tag-komunitas{background:var(--purplet);color:#3c3489}
+.tag-kegiatan{background:var(--greent);color:var(--green)}
+
+/* ── LIST VIEW ── */
+.list-view{display:flex;flex-direction:column;gap:10px}
+.list-item{background:var(--white);border:0.5px solid var(--border);border-radius:12px;display:flex;gap:16px;overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.list-item:hover{border-color:var(--bluemed);box-shadow:0 4px 16px rgba(21,101,192,.08)}
+.li-photo{width:120px;min-height:90px;flex-shrink:0;position:relative;overflow:hidden}
+.li-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:22px;opacity:.5}
+.li-body{padding:14px 16px 14px 0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.li-title{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:5px;line-height:1.35}
+.li-desc{font-size:12.5px;color:var(--textsub);line-height:1.6;margin-bottom:8px}
+.li-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.li-date{font-size:11.5px;color:var(--textmute)}
+
+/* ── TAHUN SECTIONS ── */
+.year-label{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--navy);margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:12px}
+.year-badge{background:var(--blue);color:#fff;font-size:12px;font-weight:500;padding:3px 12px;border-radius:20px;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* ── LIGHTBOX ── */
+.lightbox{position:fixed;inset:0;background:rgba(10,22,40,.94);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lb-inner{position:relative;max-width:800px;width:100%;animation:lbIn .25s ease}
+@keyframes lbIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.lb-photo{width:100%;border-radius:12px;overflow:hidden;background:var(--navy);min-height:300px;display:flex;align-items:center;justify-content:center;position:relative}
+.lb-ph-placeholder{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-ph-icon{font-size:56px;opacity:.3}
+.lb-ph-label{font-family:'Playfair Display',serif;font-size:20px;color:rgba(255,255,255,.3);text-align:center}
+.lb-caption{background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 18px;margin-top:12px}
+.lb-caption h4{font-size:15px;font-weight:500;color:#fff;margin-bottom:4px}
+.lb-caption p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6}
+.lb-caption-meta{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.lb-close{position:absolute;top:-12px;right:-12px;width:36px;height:36px;border-radius:50%;background:#fff;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:10}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:10}
+.lb-nav:hover{background:rgba(255,255,255,.2)}
+.lb-prev{left:-56px}
+.lb-next{right:-56px}
+.lb-counter{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.5)}
+
+/* ── UPLOAD PLACEHOLDER ── */
+.upload-notice{background:var(--white);border:1.5px dashed var(--border);border-radius:14px;padding:28px 24px;text-align:center;margin-bottom:24px}
+.upload-notice .icon{font-size:32px;margin-bottom:10px}
+.upload-notice h4{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.upload-notice p{font-size:13px;color:var(--textsub);line-height:1.7;margin-bottom:14px;max-width:480px;margin-left:auto;margin-right:auto}
+.upload-notice code{background:var(--cream);border:0.5px solid var(--border);padding:2px 8px;border-radius:5px;font-size:12px;font-family:monospace;color:var(--navy)}
+.hint-steps{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:4px}
+.hint-step{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--textsub)}
+.hint-num{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:var(--blue);border-radius:14px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-text h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:5px}
+.cta-text p{font-size:13px;color:rgba(255,255,255,.7)}
+.cta-btns{display:flex;gap:8px;flex-shrink:0}
+.btn-white{background:#fff;color:var(--blue);font-size:13px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn-white:hover{background:var(--bluelt)}
+.btn-ghost-wh{background:transparent;color:#fff;font-size:13px;padding:9px 20px;border-radius:7px;text-decoration:none;border:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.btn-ghost-wh:hover{border-color:rgba(255,255,255,.6)}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);padding:32px 32px 18px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:0.5px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:14px}
+.ft-brand strong{font-family:'Playfair Display',serif;font-size:15px;color:#fff}
+.ft-brand p{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:#90caf9}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.masonry{columns:3}}
+@media(max-width:640px){
+  .masonry{columns:2}
+  .page-hero{grid-template-columns:1fr}
+  .ph-counts{display:none}
+  .nav-links{display:none}
+  .topbar-r{display:none}
+  .section{padding:28px 16px}
+  .breadcrumb,.navbar,.topbar{padding-left:16px;padding-right:16px}
+  .lb-prev{left:-8px} .lb-next{right:-8px}
+  .lb-inner{max-width:100%}
+  .cta-banner{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-l">DR. VEDIA, M.PD. &mdash; PENGAWAS SMA DINAS PENDIDIKAN PROVINSI BANTEN</span>
+  <div class="topbar-r">
+    <a href="https://dindikbud.bantenprov.go.id/">Portal Diddikbud Banten</a><a href="https://dindikbud.bantenprov.go.id/dilaplah">DINDIKBUD-BANTEN-DILAPLAH</a><a href="#">e-Rapor</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+    <div><div class="nb-name">DR. Vedia, M.Pd.</div><div class="nb-sub">Pengawas SMA &middot; Banten</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="kepengawasan.html">Kepengawasan</a>
+    <a href="artikel.html">Artikel &amp; Panduan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="galeri.html" class="act">Galeri</a>
+  </div>
+  <a href="profil.html#kontak" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Beranda</a><span class="sep">/</span>
+  <span>Galeri Kegiatan</span>
+</div>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero">
+  <div>
+    <div class="ph-eyebrow"><span></span>DOKUMENTASI KEGIATAN &middot; 2020&ndash;2026</div>
+    <div class="ph-title">Galeri <em>Kegiatan</em><br>DR. Vedia, M.Pd.</div>
+    <div class="ph-sub">Dokumentasi perjalanan pengabdian&mdash;dari supervisi di sekolah binaan, seminar nasional dan internasional, pendampingan Guru Penggerak, hingga momen penghargaan dan kebersamaan.</div>
+  </div>
+  <div class="ph-counts">
+    <div class="ph-count"><div class="n">60+</div><div class="l">Foto<br>Kegiatan</div></div>
+    <div class="ph-count"><div class="n">6</div><div class="l">Kategori<br>Kegiatan</div></div>
+    <div class="ph-count"><div class="n">5</div><div class="l">Tahun<br>Dokumentasi</div></div>
+  </div>
+</div>
+
+<!-- ══ GALERI UTAMA ══ -->
+<div class="section white">
+  <div class="sec-ey">Dokumentasi</div>
+  <div class="sec-h">Galeri Foto Kegiatan</div>
+
+  <!-- UPLOAD NOTICE -->
+  <div class="upload-notice">
+    <div class="icon">📷</div>
+    <h4>Cara Menambahkan Foto Anda</h4>
+    <p>Halaman galeri ini siap diisi dengan foto-foto kegiatan nyata DR. Vedia. Untuk menambahkan foto, letakkan file gambar di folder yang sama dengan website, lalu ganti atribut <code>data-src</code> pada setiap item galeri dengan nama file foto Anda.</p>
+    <div class="hint-steps">
+      <div class="hint-step"><div class="hint-num">1</div>Siapkan foto dalam format JPG/PNG</div>
+      <div class="hint-step"><div class="hint-num">2</div>Letakkan di folder <code>foto/</code></div>
+      <div class="hint-step"><div class="hint-num">3</div>Ganti <code>data-src</code> di kode HTML</div>
+      <div class="hint-step"><div class="hint-num">4</div>Simpan &amp; refresh browser</div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-tabs">
+      <div class="ftab active" onclick="filterGaleri('semua',this)">Semua</div>
+      <div class="ftab" onclick="filterGaleri('supervisi',this)">Supervisi</div>
+      <div class="ftab" onclick="filterGaleri('seminar',this)">Seminar &amp; Konferensi</div>
+      <div class="ftab" onclick="filterGaleri('workshop',this)">Workshop &amp; Pelatihan</div>
+	  <div class="ftab" onclick="filterGaleri('Raker',this)">Raker</div>
+      <div class="ftab" onclick="filterGaleri('Rakor',this)">Rakor</div>
+      <div class="ftab" onclick="filterGaleri('komunitas',this)">Komunitas</div>
+    </div>
+    <div class="view-btns">
+      <div class="view-btn active" id="btnGrid" onclick="setView('grid',this)" title="Grid view">&#9638;</div>
+      <div class="view-btn" id="btnList" onclick="setView('list',this)" title="List view">&#9776;</div>
+    </div>
+  </div>
+
+  <!-- MASONRY GRID VIEW -->
+  <div id="gridView">
+
+    <!-- 2026 -->
+    <div class="year-label">Januari 2026 <span class="year-badge">Terbaru</span></div>
+    <div class="masonry" id="masonryGrid">
+
+      <div class="gallery-item" data-cat="Raker" data-src="images/Raker MKPS Banten.png" data-title="Raker MKPS Prov. Banten Januari 2026" data-desc="Momen Perkenalan Delegasi Pengawas SMA Kota Tangerang." data-date="Januari 2026" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#4a148c,#7b1fa2);min-height:180px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🏆</div><div class="gi-ph-label">MKPS Provinsi Banten<br>Raker Januari 2026</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Raker MKPS Prov. Banten Januari 2026</div>
+          <div class="gi-meta"><span class="gi-date">Jan 2026</span><span class="gi-tag tag-raker">Raker</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="rakor" data-src="images/rakor-kcd.png" data-title="Rapat Koordinasi Pengawas dan KCD Kota Tangerang dan Tangsel." data-desc="Koordinasi dan Perkenalan Staf KCD dengan Pengawas Baru." data-date="Januari 2026" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#1565c0,#0288d1);min-height:140px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🎓</div><div class="gi-ph-label">Rapat Koordinasi<br>KCD dan Pengawas Kotangsel.</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Rapat Koordinasi KCD - Pengawas Kotangsel</div>
+          <div class="gi-meta"><span class="gi-date">Januari 2026</span><span class="gi-tag tag-rakor">Rakor</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="perkenalan" data-src="images/Perkenalan SMAN 5.png" data-title="Perkenalan dengan Kepala Sekolah dan Guru SMAN 5 Tangerang" data-desc="Perkenalan pengawas baru dengan Kepala Sekolah dan Guru SMA Negeri 13 Tangerang." data-date="Januari 2026" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#0f6e56,#00897b);min-height:160px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">📋</div><div class="gi-ph-label">Perkenalan<br>SMAN 5 Tangerang</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Perkenalan dengan Kepala Sekolah dan Guru SMAN 5 Tangerang</div>
+          <div class="gi-meta"><span class="gi-date">Apr 2026</span><span class="gi-tag tag-supervisi">Supervisi</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="rakor" data-src="images/rakor-mkps" data-title="Rakor Pengawas Kota Tangerang" data-desc="Rapat koordinasi pengawas SMA se-Kota Tangerang, evaluasi program semester gasal dan perencanaan semester baru." data-date="Januari 2026" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#1a2540,#2c3e6e);min-height:120px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🏛️</div><div class="gi-ph-label">Rakor Pengawas<br>Kota Tangerang</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Rakor Pengawas SMA Kota Tangerang</div>
+          <div class="gi-meta"><span class="gi-date">Januari 2026</span><span class="gi-tag tag-rakor">Rakor</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="perkenalan" data-src="images/Perkenalan SMAN 13.png" data-title="Perkenalan dengan Kepala Sekolah dan Guru SMAN 13 Tangerang" data-desc="Perkenalan pengawas baru dengan Kepala Sekolah dan Guru SMA Negeri 13 Tangerang." data-date="Januari 2026" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#0f6e56,#00897b);min-height:160px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">📋</div><div class="gi-ph-label">Perkenalan<br>SMAN 13 Tangerang</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Perkenalan dengan Kepala Sekolah dan Guru SMAN 13 Tangerang</div>
+          <div class="gi-meta"><span class="gi-date">Apr 2026</span><span class="gi-tag tag-supervisi">Supervisi</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="workshop" data-src="" data-title="Workshop Asesmen Formatif Guru SMA" data-desc="Pelatihan pengembangan instrumen asesmen formatif berbasis kompetensi untuk guru SMA se-Kota Tangerang." data-date="Februari 2026" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#283593,#3949ab);min-height:130px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">✏️</div><div class="gi-ph-label">Workshop<br>Asesmen Formatif</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Workshop Asesmen Formatif Guru SMA</div>
+          <div class="gi-meta"><span class="gi-date">Feb 2026</span><span class="gi-tag tag-workshop">Workshop</span></div>
+        </div>
+      </div>
+
+    </div><!-- /masonry 2026 -->
+
+    <!-- 2026 -->
+    <div class="year-label">Februari 2026</div>
+    <div class="masonry">
+
+      <div class="gallery-item" data-cat="seminar" data-src="" data-title="International Conference on Teaching &amp; Learning" data-desc="Pemakalah dalam International Conference on Teaching and Learning 2024 dengan makalah berjudul 'The Important Improving of Coaching and Computing Skill Teachers For Sustainable Education'." data-date="2024" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#00695c,#00897b);min-height:200px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🌏</div><div class="gi-ph-label">International<br>Conference<br>2024</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">International Conference on Teaching &amp; Learning</div>
+          <div class="gi-meta"><span class="gi-date">Februari 2026</span><span class="gi-tag tag-seminar">Konferensi</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="workshop" data-src="" data-title="Fasilitator Guru Penggerak Angkatan 9" data-desc="Mendampingi calon Guru Penggerak Angkatan 9 Provinsi Banten dalam lokakarya pengembangan diri dan komunitas belajar." data-date="2024" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#1565c0,#1e88e5);min-height:150px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">👩‍🏫</div><div class="gi-ph-label">Guru Penggerak<br>Angkatan 9</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Fasilitator Guru Penggerak Angkatan 9</div>
+          <div class="gi-meta"><span class="gi-date">2026</span><span class="gi-tag tag-workshop">Workshop</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="supervisi" data-src="" data-title="Supervisi Manajerial Sekolah Binaan" data-desc="Kunjungan supervisi manajerial ke salah satu sekolah binaan, pemantauan pengelolaan kurikulum, administrasi, dan tata kelola sekolah." data-date="2024" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#37474f,#546e7a);min-height:130px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🏫</div><div class="gi-ph-label">Supervisi<br>Manajerial</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Supervisi Manajerial Sekolah Binaan</div>
+          <div class="gi-meta"><span class="gi-date">2026</span><span class="gi-tag tag-supervisi">Supervisi</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="seminar" data-src="" data-title="Narasumber Seminar Pendidikan Nasional" data-desc="Tampil sebagai narasumber dalam seminar pendidikan nasional, berbagi wawasan tentang supervisi berbasis coaching dan implementasi Kurikulum Merdeka." data-date="2024" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#4527a0,#7b1fa2);min-height:160px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🎤</div><div class="gi-ph-label">Narasumber<br>Seminar Nasional</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Narasumber Seminar Pendidikan Nasional</div>
+          <div class="gi-meta"><span class="gi-date">2026</span><span class="gi-tag tag-seminar">Seminar</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="komunitas" data-src="" data-title="Komunitas Belajar IGI Kota Tangerang" data-desc="Kegiatan Komunitas Belajar Ikatan Guru Indonesia (IGI) Kota Tangerang, sharing praktik baik pembelajaran dan kepengawasan." data-date="2024" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#2e7d32,#43a047);min-height:140px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">👥</div><div class="gi-ph-label">Komunitas Belajar<br>IGI Tangerang</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Komunitas Belajar IGI Kota Tangerang</div>
+          <div class="gi-meta"><span class="gi-date">2026</span><span class="gi-tag tag-komunitas">Komunitas</span></div>
+        </div>
+      </div>
+
+    </div><!-- /masonry 2026 -->
+
+    <!-- 2026 -->
+    <div class="year-label">Maret 2026</div>
+    <div class="masonry">
+
+      <div class="gallery-item" data-cat="seminar" data-src="" data-title="Seminar Internasional di Malaysia" data-desc="Partisipasi dalam seminar internasional pendidikan di Malaysia, mempresentasikan riset tentang pembelajaran kreatif dan supervisi akademik." data-date="2023" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#b71c1c,#e53935);min-height:180px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">✈️</div><div class="gi-ph-label">Seminar Internasional<br>Malaysia</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Seminar Internasional di Malaysia</div>
+          <div class="gi-meta"><span class="gi-date">Maret 2026</span><span class="gi-tag tag-seminar">Konferensi Int'l</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="workshop" data-src="" data-title="Peluncuran Buku Sastra Maritim" data-desc="Acara peluncuran buku Sastra Maritim, karya terbaru DR. Vedia yang mengintegrasikan sastra kemaritiman dalam pembelajaran Bahasa Indonesia." data-date="2023" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#0277bd,#0288d1);min-height:140px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">📖</div><div class="gi-ph-label">Peluncuran Buku<br>Sastra Maritim</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Peluncuran Buku Sastra Maritim</div>
+          <div class="gi-meta"><span class="gi-date">2023</span><span class="gi-tag tag-kegiatan">Kegiatan</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="workshop" data-src="" data-title="Pengajar Praktik Guru Penggerak Angkatan 5" data-desc="Berperan sebagai Pengajar Praktik dalam Program Pendidikan Guru Penggerak Angkatan 5, mendampingi guru dalam lokakarya dan praktik mengajar." data-date="2023" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#4e342e,#6d4c41);min-height:150px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🌱</div><div class="gi-ph-label">Pengajar Praktik<br>Guru Penggerak 5</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Pengajar Praktik Guru Penggerak Angkatan 5</div>
+          <div class="gi-meta"><span class="gi-date">2023</span><span class="gi-tag tag-workshop">Workshop</span></div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="komunitas" data-src="" data-title="Majelis Ta'lim Nur Izzati" data-desc="Kegiatan rutin Majelis Ta'lim Nur Izzati yang didirikan dan dipimpin oleh DR. Vedia, sebagai wujud pengabdian sosial-keagamaan di komunitas." data-date="2023" onclick="openLightbox(this)">
+        <div class="gi-photo" style="background:linear-gradient(135deg,#1b5e20,#2e7d32);min-height:130px">
+          <div class="gi-placeholder"><div class="gi-ph-icon">🕌</div><div class="gi-ph-label">Majelis Ta'lim<br>Nur Izzati</div></div>
+          <div class="gi-overlay"><div class="gi-zoom">&#128269;</div></div>
+        </div>
+        <div class="gi-info">
+          <div class="gi-title">Majelis Ta'lim Nur Izzati</div>
+          <div class="gi-meta"><span class="gi-date">2023</span><span class="gi-tag tag-komunitas">Komunitas</span></div>
+        </div>
+      </div>
+
+    </div><!-- /masonry 2023 -->
+
+  </div><!-- /gridView -->
+
+  <!-- LIST VIEW (hidden by default) -->
+  <div id="listView" style="display:none">
+    <div class="list-view" id="listContainer">
+
+      <div class="list-item" data-cat="penghargaan" onclick="openLightboxById(0)">
+        <div class="li-photo" style="background:linear-gradient(135deg,#4a148c,#7b1fa2)"><div class="li-ph">🏆</div></div>
+        <div class="li-body">
+          <div class="li-title">Wardah Inspiring Teacher 2024</div>
+          <div class="li-desc">Momen penerimaan penghargaan Wardah Inspiring Teacher, penghargaan bergengsi untuk pendidik inspiratif Indonesia.</div>
+          <div class="li-meta"><span class="gi-date">Jan 2026</span><span class="gi-tag tag-penghargaan">Penghargaan</span></div>
+        </div>
+      </div>
+
+      <div class="list-item" data-cat="workshop" onclick="openLightboxById(1)">
+        <div class="li-photo" style="background:linear-gradient(135deg,#1565c0,#0288d1)"><div class="li-ph">🎓</div></div>
+        <div class="li-body">
+          <div class="li-title">Fasilitator Guru Penggerak Angkatan 11</div>
+          <div class="li-desc">Sesi fasilitasi program Pendidikan Guru Penggerak Angkatan 11 Provinsi Banten bersama para calon guru penggerak.</div>
+          <div class="li-meta"><span class="gi-date">Mar 2026</span><span class="gi-tag tag-workshop">Workshop</span></div>
+        </div>
+      </div>
+
+      <div class="list-item" data-cat="supervisi" onclick="openLightboxById(2)">
+        <div class="li-photo" style="background:linear-gradient(135deg,#0f6e56,#00897b)"><div class="li-ph">📋</div></div>
+        <div class="li-body">
+          <div class="li-title">Supervisi Akademik SMAN 1 Cirebon</div>
+          <div class="li-desc">Kunjungan supervisi akademik berbasis coaching di SMAN 1 Cirebon, observasi kelas dan sesi coaching pasca-observasi.</div>
+          <div class="li-meta"><span class="gi-date">Apr 2026</span><span class="gi-tag tag-supervisi">Supervisi</span></div>
+        </div>
+      </div>
+
+      <div class="list-item" data-cat="seminar" onclick="openLightboxById(3)">
+        <div class="li-photo" style="background:linear-gradient(135deg,#1a2540,#2c3e6e)"><div class="li-ph">🏛️</div></div>
+        <div class="li-body">
+          <div class="li-title">Rakor Pengawas Provinsi Banten</div>
+          <div class="li-desc">Rapat koordinasi pengawas SMA se-Provinsi Banten, evaluasi program semester genap dan perencanaan semester baru.</div>
+          <div class="li-meta"><span class="gi-date">Apr 2026</span><span class="gi-tag tag-seminar">Seminar</span></div>
+        </div>
+      </div>
+
+      <div class="list-item" data-cat="seminar" onclick="openLightboxById(6)">
+        <div class="li-photo" style="background:linear-gradient(135deg,#00695c,#00897b)"><div class="li-ph">🌏</div></div>
+        <div class="li-body">
+          <div class="li-title">International Conference on Teaching &amp; Learning</div>
+          <div class="li-desc">Pemakalah dalam International Conference on Teaching and Learning 2024 tentang Coaching and Computing Skill Teachers.</div>
+          <div class="li-meta"><span class="gi-date">2024</span><span class="gi-tag tag-seminar">Konferensi Int'l</span></div>
+        </div>
+      </div>
+
+      <div class="list-item" data-cat="seminar" onclick="openLightboxById(11)">
+        <div class="li-photo" style="background:linear-gradient(135deg,#b71c1c,#e53935)"><div class="li-ph">✈️</div></div>
+        <div class="li-body">
+          <div class="li-title">Seminar Internasional di Malaysia</div>
+          <div class="li-desc">Partisipasi dalam seminar internasional pendidikan di Malaysia, mempresentasikan riset tentang pembelajaran kreatif.</div>
+          <div class="li-meta"><span class="gi-date">2023</span><span class="gi-tag tag-seminar">Konferensi Int'l</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /section -->
+
+<!-- ══ CTA ══ -->
+<div class="section cream">
+  <div class="cta-banner">
+    <div class="cta-text">
+      <h3>Ingin Berkolaborasi atau Mengundang DR. Vedia?</h3>
+      <p>Sebagai narasumber seminar, fasilitator workshop, atau konsultan kepengawasan sekolah Anda.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="profil.html" class="btn-white">Lihat Profil</a>
+      <a href="profil.html#kontak" class="btn-ghost-wh">Hubungi Saya</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox()">&#10005;</button>
+    <div class="lb-nav lb-prev" onclick="navLightbox(-1)">&#8592;</div>
+    <div class="lb-nav lb-next" onclick="navLightbox(1)">&#8594;</div>
+    <div class="lb-photo" id="lbPhoto">
+      <div class="lb-ph-placeholder">
+        <div class="lb-ph-icon" id="lbIcon">📷</div>
+        <div class="lb-ph-label" id="lbLabel">Foto</div>
+      </div>
+    </div>
+    <div class="lb-caption">
+      <h4 id="lbTitle"></h4>
+      <p id="lbDesc"></p>
+      <div class="lb-caption-meta">
+        <span class="gi-date" id="lbDate"></span>
+      </div>
+    </div>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <strong>DR. Vedia, M.Pd.</strong>
+      <p>Pengawas SMA &nbsp;&middot;&nbsp; Dinas Pendidikan Provinsi Banten</p>
+    </div>
+    <div class="ft-links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="kepengawasan.html">Kepengawasan</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="jadwal.html">Jadwal</a>
+      <a href="profil.html#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2026 DR. Vedia, M.Pd. &mdash; &ldquo;Supervisi Bermakna, Pembelajaran Berkualitas&rdquo;</div>
+</footer>
+
+<script>
+// ── DATA ITEMS ──
+const items = [];
+document.querySelectorAll('.gallery-item').forEach(el => {
+  items.push({
+    src: el.dataset.src,
+    title: el.dataset.title,
+    desc: el.dataset.desc,
+    date: el.dataset.date,
+    icon: el.querySelector('.gi-ph-icon') ? el.querySelector('.gi-ph-icon').textContent : '📷',
+    label: el.querySelector('.gi-ph-label') ? el.querySelector('.gi-ph-label').innerHTML : ''
+  });
+});
+
+let currentIdx = 0;
+let filteredItems = [...items];
+
+// ── FILTER ──
+function filterGaleri(kat, btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(el => {
+    el.style.display = (kat === 'semua' || el.dataset.cat === kat) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.list-item').forEach(el => {
+    el.style.display = (kat === 'semua' || el.dataset.cat === kat) ? 'flex' : 'none';
+  });
+  filteredItems = kat === 'semua' ? [...items] : items.filter((_,i) => {
+    const els = document.querySelectorAll('.gallery-item');
+    return els[i] && els[i].dataset.cat === kat;
+  });
+}
+
+// ── VIEW TOGGLE ──
+function setView(type, btn) {
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('gridView').style.display = type === 'grid' ? 'block' : 'none';
+  document.getElementById('listView').style.display = type === 'list' ? 'block' : 'none';
+}
+
+// ── LIGHTBOX ──
+function openLightbox(el) {
+  const allItems = document.querySelectorAll('.gallery-item');
+  const idx = [...allItems].indexOf(el);
+  showLightbox(idx);
+}
+function openLightboxById(idx) { showLightbox(idx); }
+
+function showLightbox(idx) {
+  currentIdx = idx;
+  const item = items[idx];
+  if (!item) return;
+  document.getElementById('lbIcon').textContent = item.icon;
+  document.getElementById('lbLabel').innerHTML = item.label;
+  document.getElementById('lbTitle').textContent = item.title;
+  document.getElementById('lbDesc').textContent = item.desc;
+  document.getElementById('lbDate').textContent = item.date;
+  document.getElementById('lbCounter').textContent = (idx + 1) + ' / ' + items.length;
+
+  const lbPhoto = document.getElementById('lbPhoto');
+  if (item.src) {
+    lbPhoto.innerHTML = '<img src="' + item.src + '" style="width:100%;border-radius:12px;display:block" alt="' + item.title + '">';
+  } else {
+    lbPhoto.innerHTML = '<div class="lb-ph-placeholder"><div class="lb-ph-icon">' + item.icon + '</div><div class="lb-ph-label">' + item.label + '</div></div>';
+  }
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeLightboxOutside(e) {
+  if (e.target.id === 'lightbox') closeLightbox();
+}
+function navLightbox(dir) {
+  let next = currentIdx + dir;
+  if (next < 0) next = items.length - 1;
+  if (next >= items.length) next = 0;
+  showLightbox(next);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>

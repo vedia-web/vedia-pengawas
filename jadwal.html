@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal Kegiatan — Dr. Vedia, M.Pd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1565c0;--blue2:#1976d2;--bluelt:#e3f2fd;--bluemed:#90caf9;
+  --navy:#1a2540;--white:#fff;--cream:#f4f8fd;
+  --text:#1a2540;--textsub:#4a6080;--textmute:#8aa4c2;
+  --border:#d0e4f7;--borderl:rgba(208,228,247,.6);
+  --teal:#0f6e56;--tealt:#e1f5ee;--tealb:#9fe1cb;
+  --amber:#854f0b;--ambert:#faeeda;--amberb:#fac775;
+  --purple:#534ab7;--purplet:#eeedfe;
+  --green:#3b6d11;--greent:#eaf3de;
+  --coral:#993c1d;--coralt:#faece7;
+  --red:#b71c1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);padding:7px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar-l{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.topbar-r{display:flex;gap:18px}
+.topbar-r a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.topbar-r a:hover{color:#90caf9}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:#fff}
+.nb-name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.2}
+.nb-sub{font-size:10.5px;color:var(--textmute);letter-spacing:.3px}
+.nav-links{display:flex}
+.nav-links a{padding:18px 11px;font-size:12.5px;font-weight:500;color:#4a6080;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:'';position:absolute;bottom:0;left:11px;right:11px;height:2px;background:var(--blue2);border-radius:2px 2px 0 0}
+.nav-cta{background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--blue2)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{background:var(--white);border-bottom:0.5px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--textmute)}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border)}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--blue);padding:44px 32px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.2);color:#b5d4f4;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.7px}
+.ph-eyebrow span{width:5px;height:5px;background:#b5d4f4;border-radius:50%}
+.ph-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:10px}
+.ph-title em{color:#90caf9;font-style:italic}
+.ph-sub{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.75;max-width:520px}
+.ph-counts{display:flex;gap:14px;flex-wrap:wrap}
+.ph-count{background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 18px;text-align:center}
+.ph-count .n{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;line-height:1}
+.ph-count .l{font-size:11px;color:rgba(255,255,255,.55);margin-top:4px;line-height:1.3}
+
+/* ── SECTION ── */
+.section{padding:36px 32px}
+.section.white{background:var(--white)}
+.section.cream{background:var(--cream)}
+.sec-ey{font-size:10.5px;font-weight:600;color:var(--blue);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}
+.sec-h{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.sec-s{font-size:13px;color:var(--textsub);line-height:1.7;max-width:560px;margin-bottom:24px}
+
+/* ── LEGEND ── */
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--textsub)}
+.leg-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.ld-s{background:#1565c0} .ld-r{background:#283593} .ld-p{background:#0f6e56}
+.ld-w{background:#854f0b} .ld-k{background:#534ab7} .ld-d{background:#b71c1c}
+
+/* ── FILTER TABS ── */
+.filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ftab{background:var(--white);border:0.5px solid var(--border);color:var(--textsub);font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .2s;user-select:none}
+.ftab:hover{border-color:var(--bluemed);color:var(--blue)}
+.ftab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.view-toggle{display:flex;gap:4px}
+.vbtn{width:32px;height:32px;border-radius:7px;border:0.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--textmute);transition:all .2s}
+.vbtn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.vbtn:hover:not(.active){border-color:var(--bluemed);color:var(--blue)}
+
+/* ── CALENDAR WIDGET ── */
+.cal-wrap{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start;margin-bottom:0}
+.calendar{background:var(--white);border:0.5px solid var(--border);border-radius:14px;overflow:hidden}
+.cal-header{background:var(--blue);padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
+.cal-nav{background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:7px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cal-nav:hover{background:rgba(255,255,255,.25)}
+.cal-month{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:#fff}
+.cal-grid{padding:14px}
+.cal-days-header{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:6px}
+.cal-days-header span{text-align:center;font-size:11px;font-weight:600;color:var(--textmute);padding:4px 0}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--textsub);cursor:pointer;position:relative;transition:all .2s}
+.cal-day:hover{background:var(--bluelt);color:var(--blue)}
+.cal-day.other{color:var(--border)}
+.cal-day.today{background:var(--blue);color:#fff;font-weight:600}
+.cal-day.today:hover{background:var(--blue2)}
+.cal-day.has-event::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--amber)}
+.cal-day.has-event.today::after{background:#fff}
+.cal-day.selected{background:var(--bluelt);color:var(--blue);font-weight:600;border:1.5px solid var(--bluemed)}
+.cal-day.has-event.selected{background:var(--bluelt)}
+
+/* ── EVENT DETAIL ── */
+.event-detail{background:var(--white);border:0.5px solid var(--border);border-radius:14px;padding:18px;min-height:200px}
+.ed-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:180px;color:var(--textmute);font-size:13px;gap:8px}
+.ed-empty .icon{font-size:32px;opacity:.4}
+.ed-title{font-size:12px;font-weight:600;color:var(--textmute);letter-spacing:.8px;text-transform:uppercase;margin-bottom:14px}
+.ed-list{display:flex;flex-direction:column;gap:10px}
+.ed-item{border-left:3px solid var(--blue);padding-left:12px;padding-bottom:10px;border-bottom:0.5px solid var(--borderl)}
+.ed-item:last-child{border-bottom:none;padding-bottom:0}
+.ed-item-title{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:3px}
+.ed-item-time{font-size:12px;color:var(--textmute);display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.ed-item-loc{font-size:12px;color:var(--textsub);display:flex;align-items:center;gap:5px}
+.ed-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:8px;font-weight:500;margin-top:5px}
+
+/* ── AGENDA LIST VIEW ── */
+.agenda-wrap{display:flex;flex-direction:column;gap:0}
+.month-group{margin-bottom:28px}
+.month-label{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.month-count{font-size:12px;color:var(--textmute);font-family:'Plus Jakarta Sans',sans-serif;font-weight:400}
+.agenda-list{display:flex;flex-direction:column;gap:10px}
+.ag-item{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,box-shadow .2s;cursor:pointer}
+.ag-item:hover{border-color:var(--bluemed);box-shadow:0 3px 14px rgba(21,101,192,.08)}
+.ag-item.past{opacity:.65}
+.ag-date-box{background:var(--blue);border-radius:10px;padding:8px 10px;text-align:center;min-width:46px;flex-shrink:0}
+.ag-item.past .ag-date-box{background:var(--textmute)}
+.ag-day{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;line-height:1}
+.ag-dow{font-size:9px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.ag-mon{font-size:9px;color:rgba(255,255,255,.6);text-transform:uppercase;margin-top:2px;letter-spacing:.5px}
+.ag-body{flex:1;min-width:0}
+.ag-title{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:4px;line-height:1.35}
+.ag-sub{font-size:12.5px;color:var(--textsub);line-height:1.6;margin-bottom:8px}
+.ag-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ag-time{font-size:11.5px;color:var(--textmute);display:flex;align-items:center;gap:4px}
+.ag-loc{font-size:11.5px;color:var(--textmute);display:flex;align-items:center;gap:4px}
+.ag-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:10px}
+.ap-s{background:var(--bluelt);color:#0c447c}
+.ap-r{background:#e8eaf6;color:#283593}
+.ap-p{background:var(--tealt);color:#085041}
+.ap-w{background:var(--ambert);color:#633806}
+.ap-k{background:var(--purplet);color:#3c3489}
+.ap-d{background:var(--redlt);color:var(--red)}
+.ap-past{background:var(--cream);color:var(--textmute)}
+.ag-status{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;flex-shrink:0;align-self:flex-start;margin-left:auto}
+.as-today{background:#fff3e0;color:#e65100}
+.as-upcoming{background:var(--tealt);color:var(--teal)}
+.as-past{background:var(--cream);color:var(--textmute)}
+.as-deadline{background:var(--redlt);color:var(--red)}
+
+/* ── SIDEBAR INFO ── */
+.jadwal-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.sidebar-sticky{position:sticky;top:80px}
+.side-card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.side-card h4{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:12px;padding-bottom:9px;border-bottom:0.5px solid var(--borderl)}
+.stat-mini{display:flex;flex-direction:column;gap:10px}
+.sm-row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.sm-label{color:var(--textsub)}
+.sm-val{font-weight:500;color:var(--navy);font-family:'Playfair Display',serif;font-size:15px}
+.progress-bar{height:5px;background:var(--cream);border-radius:3px;overflow:hidden;margin-top:14px}
+.progress-fill{height:100%;background:var(--blue);border-radius:3px;transition:width .5s}
+.progress-label{font-size:11px;color:var(--textmute);margin-top:5px}
+.school-list{display:flex;flex-direction:column;gap:7px}
+.school-item{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--textsub);padding:6px 8px;border-radius:7px;background:var(--cream)}
+.school-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.upcoming-next{background:var(--blue);border-radius:10px;padding:14px 16px}
+.un-label{font-size:10.5px;color:rgba(255,255,255,.5);letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}
+.un-title{font-size:13.5px;font-weight:500;color:#fff;margin-bottom:5px;line-height:1.3}
+.un-meta{font-size:12px;color:rgba(255,255,255,.6)}
+.un-date-big{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;color:#fff;margin-bottom:2px;line-height:1}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:var(--blue);border-radius:14px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.cta-text h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:5px}
+.cta-text p{font-size:13px;color:rgba(255,255,255,.7)}
+.cta-btns{display:flex;gap:8px;flex-shrink:0}
+.btn-white{background:#fff;color:var(--blue);font-size:13px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;white-space:nowrap}
+.btn-white:hover{background:var(--bluelt)}
+.btn-ghost-wh{background:transparent;color:#fff;font-size:13px;padding:9px 20px;border-radius:7px;text-decoration:none;border:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.btn-ghost-wh:hover{border-color:rgba(255,255,255,.6)}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,22,40,.7);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:14px;padding:24px;max-width:480px;width:100%;animation:mdIn .2s ease;position:relative}
+@keyframes mdIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--cream);border:none;width:28px;height:28px;border-radius:7px;cursor:pointer;font-size:14px;color:var(--textsub);display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--border);color:var(--navy)}
+.modal-type{font-size:10.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--navy);margin-bottom:14px;line-height:1.3}
+.modal-rows{display:flex;flex-direction:column;gap:10px}
+.modal-row{display:flex;gap:12px;align-items:flex-start}
+.mr-ic{width:32px;height:32px;border-radius:8px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.mr-body{font-size:13px;color:var(--textsub);line-height:1.6}
+.mr-body strong{color:var(--navy);display:block;font-size:11px;font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px;color:var(--textmute)}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);padding:32px 32px 18px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:0.5px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:14px}
+.ft-brand strong{font-family:'Playfair Display',serif;font-size:15px;color:#fff}
+.ft-brand p{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:#90caf9}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cal-wrap{grid-template-columns:1fr}
+  .jadwal-layout{grid-template-columns:1fr}
+  .sidebar-sticky{display:none}
+}
+@media(max-width:640px){
+  .page-hero{grid-template-columns:1fr}.ph-counts{display:none}
+  .nav-links,.topbar-r{display:none}
+  .section{padding:24px 16px}
+  .breadcrumb,.navbar,.topbar,.footer{padding-left:16px;padding-right:16px}
+  .cta-banner{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-l">DR. VEDIA, M.PD. &mdash; PENGAWAS SMA DINAS PENDIDIKAN PROVINSI BANTEN</span>
+  <div class="topbar-r">
+    <a href="https://dindikbud.bantenprov.go.id/">Portal Dindikbud Banten</a><a href="https://dindikbud.bantenprov.go.id/dilaplah/">Dindikbud Banten - Dilaplah</a><a href="https://kinerja.bkn.go.id/login">e-Kinerja BKN</a><a href="https://asndigital.bkn.go.id/">ASN Digital</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+    <div><div class="nb-name">Dr. Vedia, M.Pd.</div><div class="nb-sub">Pengawas SMA &middot; Banten</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="kepengawasan.html">Kepengawasan</a>
+    <a href="artikel.html">Artikel &amp; Panduan</a>
+    <a href="jadwal.html" class="act">Jadwal</a>
+    <a href="galeri.html">Galeri</a>
+  </div>
+  <a href="profil.html#kontak" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Beranda</a><span class="sep">/</span>
+  <span>Jadwal Kegiatan</span>
+</div>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero">
+  <div>
+    <div class="ph-eyebrow"><span></span>PROGRAM KERJA 2026 &middot; SEMESTER GENAP</div>
+    <div class="ph-title">Jadwal <em>Kegiatan</em><br>Dr. Vedia, M.Pd.</div>
+    <div class="ph-sub">Agenda supervisi, pendampingan, rapat koordinasi, pelatihan, dan kegiatan kepengawasan sepanjang tahun ajaran 2024/2026.</div>
+  </div>
+  <div class="ph-counts">
+    <div class="ph-count"><div class="n" id="totalKegiatan">32</div><div class="l">Total<br>Kegiatan</div></div>
+    <div class="ph-count"><div class="n" id="kegiatanSelesai">18</div><div class="l">Sudah<br>Selesai</div></div>
+    <div class="ph-count"><div class="n" id="kegiatanMendatang">14</div><div class="l">Akan<br>Datang</div></div>
+  </div>
+</div>
+
+<!-- ══ JADWAL SECTION ══ -->
+<div class="section white">
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot ld-s"></div>Supervisi Akademik</div>
+    <div class="leg-item"><div class="leg-dot ld-r"></div>Rapat / Rakor</div>
+    <div class="leg-item"><div class="leg-dot ld-p"></div>Pendampingan</div>
+    <div class="leg-item"><div class="leg-dot ld-w"></div>Workshop / Pelatihan</div>
+    <div class="leg-item"><div class="leg-dot ld-k"></div>Kegiatan Lain</div>
+    <div class="leg-item"><div class="leg-dot ld-d"></div>Deadline / Laporan</div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-row">
+    <div class="filter-tabs">
+      <div class="ftab active" onclick="filterJadwal('semua',this)">Semua</div>
+      <div class="ftab" onclick="filterJadwal('supervisi',this)">Supervisi</div>
+      <div class="ftab" onclick="filterJadwal('rakor',this)">Rakor</div>
+      <div class="ftab" onclick="filterJadwal('pendampingan',this)">Pendampingan</div>
+      <div class="ftab" onclick="filterJadwal('workshop',this)">Workshop</div>
+      <div class="ftab" onclick="filterJadwal('deadline',this)">Deadline</div>
+    </div>
+    <div class="view-toggle">
+      <div class="vbtn active" id="btnList" onclick="setView('list',this)" title="Daftar">&#9776;</div>
+      <div class="vbtn" id="btnCal" onclick="setView('cal',this)" title="Kalender">&#9638;</div>
+    </div>
+  </div>
+
+  <!-- ══ CALENDAR VIEW ══ -->
+  <div id="calView" style="display:none">
+    <div class="cal-wrap">
+      <div class="calendar">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="navMonth(-1)">&#8592;</button>
+          <div class="cal-month" id="calMonthLabel">Mei 2026</div>
+          <button class="cal-nav" onclick="navMonth(1)">&#8594;</button>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-days-header">
+            <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+        </div>
+      </div>
+      <div class="event-detail" id="eventDetail">
+        <div class="ed-empty">
+          <div class="icon">📅</div>
+          <div>Klik tanggal untuk melihat kegiatan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LIST VIEW ══ -->
+  <div id="listView">
+    <div class="jadwal-layout">
+      <div class="agenda-wrap" id="agendaList">
+
+        <!-- ── APRIL 2026 ── -->
+        <div class="month-group" data-month="april">
+          <div class="month-label">April 2026 <span class="month-count">10 kegiatan</span></div>
+          <div class="agenda-list">
+
+            <div class="ag-item past" data-type="supervisi" onclick="openModal('Supervisi Akademik — SMAN 1 Tangerang','supervisi','Senin, 7 April 2026','08.00 – 14.00 WIB','SMAN 1 Tangerang, Kota Tangerang','Supervisi akademik berbasis coaching, observasi kelas XI MIPA 2 (mata pelajaran Bahasa Indonesia). Sesi coaching pascaobservasi bersama guru Ibu Rini Handayani, M.Pd.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">07</div><div class="ag-dow">Sen</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Supervisi Akademik &mdash; SMAN 1 Tangerang</div>
+                <div class="ag-sub">Observasi kelas XI MIPA dan sesi coaching pascaobservasi bersama guru Bahasa Indonesia</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–14.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 1 Tangerang</span>
+                  <span class="ag-pill ap-s">&#9679; Supervisi</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+            <div class="ag-item past" data-type="pendampingan" onclick="openModal('Pendampingan Penyusunan KOSP — SMAN 3 Tangerang','pendampingan','Rabu, 9 April 2026','08.00 – 15.00 WIB','SMAN 3 Tangerang, Kota Tangerang','Pendampingan tim kurikulum dalam penyusunan Kurikulum Operasional Satuan Pendidikan (KOSP) sesuai regulasi Kurikulum Merdeka terbaru.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">09</div><div class="ag-dow">Rab</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Pendampingan Penyusunan KOSP &mdash; SMAN 3 Tangerang</div>
+                <div class="ag-sub">Pendampingan tim kurikulum menyusun Kurikulum Operasional Satuan Pendidikan sesuai regulasi terbaru</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–15.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 3 Tangerang</span>
+                  <span class="ag-pill ap-p">&#9679; Pendampingan</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+            <div class="ag-item past" data-type="supervisi" onclick="openModal('Supervisi Manajerial — SMAN 5 Tangerang','supervisi','Jumat, 11 April 2026','08.00 – 13.00 WIB','SMAN 5 Tangerang, Kota Tangerang','Supervisi manajerial mencakup telaah dokumen RKAS, RKS, administrasi guru, dan wawancara dengan kepala sekolah. Verifikasi data DAPODIK dan laporan BOS.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">11</div><div class="ag-dow">Jum</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Supervisi Manajerial &mdash; SMAN 5 Tangerang</div>
+                <div class="ag-sub">Telaah dokumen RKAS, RKS, administrasi guru, wawancara kepala sekolah, verifikasi DAPODIK</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–13.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 5 Tangerang</span>
+                  <span class="ag-pill ap-s">&#9679; Supervisi</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+            <div class="ag-item past" data-type="rakor" onclick="openModal('Rakor Pengawas SMA Prov. Banten','rakor','Senin, 14 April 2026','09.00 – 16.00 WIB','Dinas Pendidikan Prov. Banten, Serang (Hybrid)','Rapat koordinasi pengawas SMA seluruh Provinsi Banten. Agenda: evaluasi program semester genap, pembahasan tindak lanjut ANBK 2024, dan penyusunan program semester ganjil 2026/2026.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">14</div><div class="ag-dow">Sen</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Rakor Pengawas SMA Provinsi Banten</div>
+                <div class="ag-sub">Evaluasi program semester genap dan penyusunan program semester ganjil 2026/2026 (Hybrid)</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 09.00–16.00 WIB</span>
+                  <span class="ag-loc">&#128205; Disdik Prov. Banten, Serang</span>
+                  <span class="ag-pill ap-r">&#9679; Rakor</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+            <div class="ag-item past" data-type="workshop" onclick="openModal('Fasilitator Workshop Asesmen Formatif','workshop','Rabu, 16 April 2026','08.00 – 16.00 WIB','SMAN 2 Tangerang, Kota Tangerang','Workshop pengembangan instrumen asesmen formatif berbasis kompetensi untuk guru SMA se-Kota Tangerang. Dr. Vedia bertindak sebagai fasilitator utama.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">16</div><div class="ag-dow">Rab</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Fasilitator Workshop Asesmen Formatif Guru SMA</div>
+                <div class="ag-sub">Workshop pengembangan instrumen asesmen formatif untuk guru SMA se-Kota Tangerang</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–16.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 2 Tangerang</span>
+                  <span class="ag-pill ap-w">&#9679; Workshop</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+            <div class="ag-item past" data-type="supervisi" onclick="openModal('Supervisi Akademik — SMAN 7 Tangerang','supervisi','Senin, 21 April 2026','08.00 – 14.00 WIB','SMAN 7 Tangerang, Kota Tangerang','Observasi pembelajaran kelas X dan XII. Sesi coaching bersama guru Matematika dan IPS. Pembahasan hasil ANBK 2024 dengan kepala sekolah.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">21</div><div class="ag-dow">Sen</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Supervisi Akademik &mdash; SMAN 7 Tangerang</div>
+                <div class="ag-sub">Observasi kelas X dan XII, sesi coaching guru Matematika dan IPS, pembahasan ANBK</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–14.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 7 Tangerang</span>
+                  <span class="ag-pill ap-s">&#9679; Supervisi</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+            <div class="ag-item past" data-type="pendampingan" onclick="openModal('Pendampingan Analisis Rapor Pendidikan','pendampingan','Kamis, 24 April 2026','09.00 – 13.00 WIB','SMAN 4 Tangerang, Kota Tangerang','Sesi fasilitasi analisis data Rapor Pendidikan bersama kepala sekolah dan wakil kepala bidang kurikulum. Penyusunan rencana tindak lanjut berbasis data ANBK 2024.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">24</div><div class="ag-dow">Kam</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Pendampingan Analisis Rapor Pendidikan</div>
+                <div class="ag-sub">Fasilitasi analisis data Rapor Pendidikan dan penyusunan tindak lanjut berbasis ANBK 2024</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 09.00–13.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 4 Tangerang</span>
+                  <span class="ag-pill ap-p">&#9679; Pendampingan</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+            <div class="ag-item past" data-type="deadline" onclick="openModal('Deadline: Laporan Triwulan I Pengawas','deadline','Rabu, 30 April 2026','17.00 WIB','Dinas Pendidikan Prov. Banten (Online)','Batas akhir pengumpulan laporan triwulan I program pengawasan semester genap 2024/2026 ke Dinas Pendidikan Provinsi Banten melalui sistem pelaporan online.','Selesai')">
+              <div class="ag-date-box"><div class="ag-day">30</div><div class="ag-dow">Rab</div><div class="ag-mon">Apr</div></div>
+              <div class="ag-body">
+                <div class="ag-title">&#128198; Deadline Laporan Triwulan I Pengawas</div>
+                <div class="ag-sub">Batas akhir pengumpulan laporan triwulan I program pengawasan ke Dinas Pendidikan</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 17.00 WIB</span>
+                  <span class="ag-loc">&#128205; Online / Disdik Prov. Banten</span>
+                  <span class="ag-pill ap-d">&#9679; Deadline</span>
+                </div>
+              </div>
+              <span class="ag-status as-past">Selesai</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── MEI 2026 ── -->
+        <div class="month-group" data-month="mei">
+          <div class="month-label">Mei 2026 <span class="month-count">12 kegiatan</span></div>
+          <div class="agenda-list">
+
+            <div class="ag-item" data-type="supervisi" onclick="openModal('Supervisi Akademik — SMAN 2 Tangerang','supervisi','Kamis, 8 Mei 2026','08.00 – 14.00 WIB','SMAN 2 Tangerang, Kota Tangerang','Observasi kelas XII IPS fokus pada pembelajaran berdiferensiasi. Sesi coaching bersama 2 guru Ekonomi dan Geografi. Pembahasan persiapan penilaian akhir tahun.','Akan Datang')">
+              <div class="ag-date-box"><div class="ag-day">08</div><div class="ag-dow">Kam</div><div class="ag-mon">Mei</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Supervisi Akademik &mdash; SMAN 2 Tangerang</div>
+                <div class="ag-sub">Observasi kelas XII IPS, coaching guru Ekonomi dan Geografi, persiapan penilaian akhir tahun</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–14.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 2 Tangerang</span>
+                  <span class="ag-pill ap-s">&#9679; Supervisi</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+            <div class="ag-item" data-type="pendampingan" onclick="openModal('Pendampingan Persiapan Akreditasi — SMAN 9 Tangerang','pendampingan','Senin, 12 Mei 2026','08.00 – 16.00 WIB','SMAN 9 Tangerang, Kota Tangerang','Pendampingan intensif persiapan akreditasi BAN-S/M. Agenda: review dokumen EDS, simulasi visitasi, penguatan bukti fisik 8 standar nasional pendidikan.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">12</div><div class="ag-dow">Sen</div><div class="ag-mon">Mei</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Pendampingan Persiapan Akreditasi &mdash; SMAN 9 Tangerang</div>
+                <div class="ag-sub">Pendampingan intensif: review EDS, simulasi visitasi, penguatan bukti fisik 8 standar</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–16.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 9 Tangerang</span>
+                  <span class="ag-pill ap-p">&#9679; Pendampingan</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+            <div class="ag-item" data-type="deadline" onclick="openModal('Deadline: Laporan Akhir Semester Genap','deadline','Selasa, 13 Mei 2026','17.00 WIB','Dinas Pendidikan Prov. Banten (Online)','Batas akhir pengumpulan seluruh instrumen supervisi, laporan kunjungan, dan dokumen pendukung program pengawasan semester genap 2024/2026.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">13</div><div class="ag-dow">Sel</div><div class="ag-mon">Mei</div></div>
+              <div class="ag-body">
+                <div class="ag-title">&#128198; Deadline Laporan Akhir Semester Genap</div>
+                <div class="ag-sub">Pengumpulan semua instrumen supervisi dan laporan kunjungan semester genap 2024/2026</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 17.00 WIB</span>
+                  <span class="ag-loc">&#128205; Online / Disdik Prov. Banten</span>
+                  <span class="ag-pill ap-d">&#9679; Deadline</span>
+                </div>
+              </div>
+              <span class="ag-status as-deadline">&#128198; Deadline</span>
+            </div>
+
+            <div class="ag-item" data-type="workshop" onclick="openModal('Narasumber Seminar Kurikulum Merdeka','workshop','Sabtu, 17 Mei 2026','08.00 – 16.00 WIB','Hotel Aryaduta Tangerang','Dr. Vedia sebagai narasumber dalam Seminar Nasional Implementasi Kurikulum Merdeka yang diselenggarakan oleh MGMP Bahasa Indonesia Kab/Kota Tangerang.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">17</div><div class="ag-dow">Sab</div><div class="ag-mon">Mei</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Narasumber Seminar Nasional Kurikulum Merdeka</div>
+                <div class="ag-sub">Seminar MGMP Bahasa Indonesia Kab/Kota Tangerang, topik: Supervisi Coaching dalam Kurikulum Merdeka</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–16.00 WIB</span>
+                  <span class="ag-loc">&#128205; Hotel Aryaduta Tangerang</span>
+                  <span class="ag-pill ap-w">&#9679; Workshop</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+            <div class="ag-item" data-type="supervisi" onclick="openModal('Supervisi Akademik — SMAN 6 & 8 Tangerang','supervisi','Selasa, 20 Mei 2026','08.00 – 15.30 WIB','SMAN 6 dan SMAN 8 Tangerang','Kunjungan supervisi dua sekolah dalam satu hari. Pagi: SMAN 6 (observasi kelas X). Siang: SMAN 8 (sesi coaching guru MIPA). Koordinasi persiapan asesmen akhir tahun.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">20</div><div class="ag-dow">Sel</div><div class="ag-mon">Mei</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Supervisi Akademik &mdash; SMAN 6 &amp; SMAN 8 Tangerang</div>
+                <div class="ag-sub">Kunjungan dua sekolah: pagi SMAN 6 (kelas X), siang SMAN 8 (coaching guru MIPA)</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–15.30 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 6 &amp; SMAN 8 Tangerang</span>
+                  <span class="ag-pill ap-s">&#9679; Supervisi</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+            <div class="ag-item" data-type="rakor" onclick="openModal('Rapat Kerja Akhir Semester Genap','rakor','Jumat, 23 Mei 2026','09.00 – 15.00 WIB','Dinas Pendidikan Kota Tangerang','Rapat kerja persiapan akhir semester genap bersama kepala sekolah SMA se-Kota Tangerang. Pembahasan kisi-kisi asesmen sumatif akhir tahun, teknis pengolahan nilai, dan pelaporan.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">23</div><div class="ag-dow">Jum</div><div class="ag-mon">Mei</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Rapat Kerja Akhir Semester Genap</div>
+                <div class="ag-sub">Bersama kepala sekolah SMA se-Kota Tangerang: kisi-kisi asesmen sumatif, pengolahan nilai, pelaporan</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 09.00–15.00 WIB</span>
+                  <span class="ag-loc">&#128205; Disdik Kota Tangerang</span>
+                  <span class="ag-pill ap-r">&#9679; Rakor</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── JUNI 2026 ── -->
+        <div class="month-group" data-month="juni">
+          <div class="month-label">Juni 2026 <span class="month-count">7 kegiatan</span></div>
+          <div class="agenda-list">
+
+            <div class="ag-item" data-type="supervisi" onclick="openModal('Supervisi Pasca-Asesmen Akhir Tahun','supervisi','Senin, 9 Juni 2026','08.00 – 14.00 WIB','SMAN 10 & 11 Tangerang','Supervisi pasca-asesmen sumatif akhir tahun: telaah proses pengolahan nilai, analisis capaian pembelajaran, dan diskusi rencana program remedial/pengayaan semester ganjil.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">09</div><div class="ag-dow">Sen</div><div class="ag-mon">Jun</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Supervisi Pasca-Asesmen Akhir Tahun</div>
+                <div class="ag-sub">Telaah pengolahan nilai, analisis capaian pembelajaran, rencana remedial/pengayaan semester ganjil</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–14.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN 10 &amp; 11 Tangerang</span>
+                  <span class="ag-pill ap-s">&#9679; Supervisi</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+            <div class="ag-item" data-type="deadline" onclick="openModal('Deadline: Laporan Akhir Tahun Program Pengawasan','deadline','Jumat, 20 Juni 2026','17.00 WIB','Dinas Pendidikan Prov. Banten (Online)','Batas akhir pengumpulan Laporan Akhir Tahun Program Pengawasan TA 2024/2026, termasuk rekap PKG, rekap kunjungan supervisi, dan evaluasi program tahunan.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">20</div><div class="ag-dow">Jum</div><div class="ag-mon">Jun</div></div>
+              <div class="ag-body">
+                <div class="ag-title">&#128198; Deadline Laporan Akhir Tahun Pengawasan 2024/2026</div>
+                <div class="ag-sub">Laporan akhir tahun: rekap PKG, rekap supervisi, dan evaluasi program tahunan ke Dinas Provinsi</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 17.00 WIB</span>
+                  <span class="ag-loc">&#128205; Online / Disdik Prov. Banten</span>
+                  <span class="ag-pill ap-d">&#9679; Deadline</span>
+                </div>
+              </div>
+              <span class="ag-status as-deadline">&#128198; Deadline</span>
+            </div>
+
+            <div class="ag-item" data-type="rakor" onclick="openModal('Rakor Persiapan TA 2026/2026','rakor','Senin, 23 Juni 2026','09.00 – 16.00 WIB','Dinas Pendidikan Prov. Banten, Serang','Rapat koordinasi pengawas SMA provinsi Banten dalam rangka penyusunan program pengawasan tahun ajaran 2026/2026. Pembagian sekolah binaan dan target capaian.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">23</div><div class="ag-dow">Sen</div><div class="ag-mon">Jun</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Rakor Persiapan Tahun Ajaran 2026/2026</div>
+                <div class="ag-sub">Penyusunan program pengawasan, pembagian sekolah binaan, dan penetapan target capaian TA baru</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 09.00–16.00 WIB</span>
+                  <span class="ag-loc">&#128205; Disdik Prov. Banten, Serang</span>
+                  <span class="ag-pill ap-r">&#9679; Rakor</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+            <div class="ag-item" data-type="workshop" onclick="openModal('Workshop Guru Penggerak Angkatan 11 — Lokakarya 7','workshop','Sabtu, 28 Juni 2026','08.00 – 17.00 WIB','SMA Negeri Unggulan, Tangerang','Dr. Vedia sebagai Fasilitator dalam Lokakarya 7 Guru Penggerak Angkatan 11 Provinsi Banten. Agenda: presentasi aksi nyata dan refleksi akhir program.','Mendatang')">
+              <div class="ag-date-box"><div class="ag-day">28</div><div class="ag-dow">Sab</div><div class="ag-mon">Jun</div></div>
+              <div class="ag-body">
+                <div class="ag-title">Lokakarya 7 Guru Penggerak Angkatan 11</div>
+                <div class="ag-sub">Fasilitator: presentasi aksi nyata dan refleksi akhir program Guru Penggerak Angkatan 11 Prov. Banten</div>
+                <div class="ag-meta">
+                  <span class="ag-time">&#9200; 08.00–17.00 WIB</span>
+                  <span class="ag-loc">&#128205; SMAN Unggulan Tangerang</span>
+                  <span class="ag-pill ap-w">&#9679; Workshop</span>
+                </div>
+              </div>
+              <span class="ag-status as-upcoming">Mendatang</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /agenda-wrap -->
+
+      <!-- SIDEBAR -->
+      <div class="sidebar-sticky">
+        <div class="upcoming-next">
+          <div class="un-label">Kegiatan Berikutnya</div>
+          <div class="un-date-big">08 Mei</div>
+          <div class="un-title">Supervisi Akademik SMAN 2 Tangerang</div>
+          <div class="un-meta">&#9200; 08.00–14.00 WIB &nbsp;|&nbsp; &#128205; Kota Tangerang</div>
+        </div>
+
+        <div class="side-card" style="margin-top:14px">
+          <h4>Progres Kegiatan 2026</h4>
+          <div class="stat-mini">
+            <div class="sm-row"><span class="sm-label">Total kegiatan</span><span class="sm-val">32</span></div>
+            <div class="sm-row"><span class="sm-label">Selesai</span><span class="sm-val">18</span></div>
+            <div class="sm-row"><span class="sm-label">Mendatang</span><span class="sm-val">14</span></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:56%"></div></div>
+          <div class="progress-label">56% kegiatan semester genap selesai</div>
+        </div>
+
+        <div class="side-card">
+          <h4>Sekolah Binaan</h4>
+          <div class="school-list">
+            <div class="school-item"><div class="school-dot"></div>SMAN 1 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 2 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 3 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 4 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 5 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 6 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 7 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 8 Tangerang</div>
+            <div class="school-item"><div class="school-dot"></div>SMAN 9 Tangerang</div>
+            <div class="school-item" style="color:var(--textmute);font-size:12px;font-style:italic">+ 14 sekolah lainnya</div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h4>Koordinasi Jadwal</h4>
+          <div style="font-size:12.5px;color:var(--textsub);line-height:1.7;margin-bottom:10px">Kepala sekolah yang ingin mengajukan jadwal supervisi atau pendampingan dapat menghubungi langsung:</div>
+          <div style="font-size:13px;color:var(--navy);font-weight:500;margin-bottom:4px">WhatsApp</div>
+          <a href="https://wa.me/6281315642851" style="font-size:13px;color:var(--blue);text-decoration:none">081315642851</a>
+          <div style="margin-top:10px;font-size:11.5px;color:var(--textmute)">Senin–Jumat, 07.00–16.00 WIB</div>
+        </div>
+      </div>
+
+    </div><!-- /jadwal-layout -->
+
+    <div class="cta-banner">
+      <div class="cta-text">
+        <h3>Ingin Menjadwalkan Supervisi atau Pendampingan?</h3>
+        <p>Hubungi Dr. Vedia untuk koordinasi jadwal kunjungan supervisi, workshop, atau konsultasi kepengawasan sekolah Anda.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="kepengawasan.html" class="btn-white">Lihat Program</a>
+        <a href="profil.html#kontak" class="btn-ghost-wh">Hubungi Saya</a>
+      </div>
+    </div>
+
+  </div><!-- /listView -->
+
+</div><!-- /section -->
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="modal-type" id="modalType"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-rows" id="modalRows"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <strong>Dr. Vedia, M.Pd.</strong>
+      <p>Pengawas SMA &nbsp;&middot;&nbsp; Dinas Pendidikan Provinsi Banten</p>
+    </div>
+    <div class="ft-links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="kepengawasan.html">Kepengawasan</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="jadwal.html">Jadwal</a>
+      <a href="profil.html#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2026 Dr. Vedia, M.Pd. &mdash; &ldquo;Supervisi Bermakna, Pembelajaran Berkualitas&rdquo;</div>
+</footer>
+
+<script>
+/* ── EVENT DATA FOR CALENDAR ── */
+const events = {
+  '2026-04-07':[{title:'Supervisi SMAN 1 Tangerang',type:'supervisi',time:'08.00–14.00',loc:'SMAN 1 Tangerang'}],
+  '2026-04-09':[{title:'Pendampingan KOSP SMAN 3',type:'pendampingan',time:'08.00–15.00',loc:'SMAN 3 Tangerang'}],
+  '2026-04-11':[{title:'Supervisi Manajerial SMAN 5',type:'supervisi',time:'08.00–13.00',loc:'SMAN 5 Tangerang'}],
+  '2026-04-14':[{title:'Rakor Pengawas SMA Prov. Banten',type:'rakor',time:'09.00–16.00',loc:'Disdik Prov. Banten'}],
+  '2026-04-16':[{title:'Workshop Asesmen Formatif',type:'workshop',time:'08.00–16.00',loc:'SMAN 2 Tangerang'}],
+  '2026-04-21':[{title:'Supervisi Akademik SMAN 7',type:'supervisi',time:'08.00–14.00',loc:'SMAN 7 Tangerang'}],
+  '2026-04-24':[{title:'Pendampingan Rapor Pendidikan SMAN 4',type:'pendampingan',time:'09.00–13.00',loc:'SMAN 4 Tangerang'}],
+  '2026-04-30':[{title:'Deadline Laporan Triwulan I',type:'deadline',time:'17.00 WIB',loc:'Online'}],
+  '2026-05-08':[{title:'Supervisi Akademik SMAN 2 Tangerang',type:'supervisi',time:'08.00–14.00',loc:'SMAN 2 Tangerang'}],
+  '2026-05-12':[{title:'Pendampingan Akreditasi SMAN 9',type:'pendampingan',time:'08.00–16.00',loc:'SMAN 9 Tangerang'}],
+  '2026-05-13':[{title:'Deadline Laporan Akhir Semester Genap',type:'deadline',time:'17.00 WIB',loc:'Online'}],
+  '2026-05-17':[{title:'Narasumber Seminar Nasional KM',type:'workshop',time:'08.00–16.00',loc:'Hotel Aryaduta'}],
+  '2026-05-20':[{title:'Supervisi SMAN 6 & SMAN 8',type:'supervisi',time:'08.00–15.30',loc:'SMAN 6 & 8 Tangerang'}],
+  '2026-05-23':[{title:'Rapat Kerja Akhir Semester',type:'rakor',time:'09.00–15.00',loc:'Disdik Kota Tangerang'}],
+  '2026-06-09':[{title:'Supervisi Pasca-Asesmen Akhir Tahun',type:'supervisi',time:'08.00–14.00',loc:'SMAN 10 & 11'}],
+  '2026-06-20':[{title:'Deadline Laporan Akhir Tahun',type:'deadline',time:'17.00 WIB',loc:'Online'}],
+  '2026-06-23':[{title:'Rakor Persiapan TA 2026/2026',type:'rakor',time:'09.00–16.00',loc:'Disdik Prov. Banten'}],
+  '2026-06-28':[{title:'Lokakarya 7 Guru Penggerak A11',type:'workshop',time:'08.00–17.00',loc:'SMAN Unggulan'}],
+};
+
+const typeColor = {supervisi:'#1565c0',rakor:'#283593',pendampingan:'#0f6e56',workshop:'#854f0b',deadline:'#b71c1c',kegiatan:'#534ab7'};
+const typeLabel = {supervisi:'Supervisi Akademik',rakor:'Rapat / Rakor',pendampingan:'Pendampingan',workshop:'Workshop / Pelatihan',deadline:'Deadline / Laporan',kegiatan:'Kegiatan Lain'};
+
+/* ── CALENDAR ── */
+let calYear = 2026, calMonth = 4; // 0-indexed, 4 = Mei
+
+const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const dayNames = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+
+function renderCalendar() {
+  document.getElementById('calMonthLabel').textContent = monthNames[calMonth] + ' ' + calYear;
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const daysInPrev = new Date(calYear, calMonth, 0).getDate();
+  const today = new Date();
+  const grid = document.getElementById('calDays');
+  grid.innerHTML = '';
+  // Prev month days
+  for(let i = firstDay-1; i >= 0; i--) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other';
+    d.textContent = daysInPrev - i;
+    grid.appendChild(d);
+  }
+  // Current month days
+  for(let d = 1; d <= daysInMonth; d++) {
+    const div = document.createElement('div');
+    const dateKey = calYear+'-'+(String(calMonth+1).padStart(2,'0'))+'-'+(String(d).padStart(2,'0'));
+    let cls = 'cal-day';
+    if(d === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear()) cls += ' today';
+    if(events[dateKey]) cls += ' has-event';
+    div.className = cls;
+    div.textContent = d;
+    div.onclick = () => selectDay(d, dateKey, div);
+    grid.appendChild(div);
+  }
+  // Next month days
+  const total = firstDay + daysInMonth;
+  const remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+  for(let d = 1; d <= remaining; d++) {
+    const div = document.createElement('div');
+    div.className = 'cal-day other';
+    div.textContent = d;
+    grid.appendChild(div);
+  }
+}
+
+function selectDay(d, dateKey, el) {
+  document.querySelectorAll('.cal-day').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const detail = document.getElementById('eventDetail');
+  if(!events[dateKey]) {
+    detail.innerHTML = '<div class="ed-empty"><div class="icon">📅</div><div>Tidak ada kegiatan pada tanggal ini</div></div>';
+    return;
+  }
+  const evs = events[dateKey];
+  detail.innerHTML = '<div class="ed-title">Kegiatan ' + d + ' ' + monthNames[calMonth] + ' ' + calYear + '</div><div class="ed-list">' +
+    evs.map(ev => `<div class="ed-item" style="border-left-color:${typeColor[ev.type]||'#1565c0'}">
+      <div class="ed-item-title">${ev.title}</div>
+      <div class="ed-item-time">&#9200; ${ev.time}</div>
+      <div class="ed-item-loc">&#128205; ${ev.loc}</div>
+      <span class="ed-pill" style="background:${typeColor[ev.type]}22;color:${typeColor[ev.type]};border:0.5px solid ${typeColor[ev.type]}44">${typeLabel[ev.type]||ev.type}</span>
+    </div>`).join('') + '</div>';
+}
+
+function navMonth(dir) {
+  calMonth += dir;
+  if(calMonth < 0){calMonth=11;calYear--;}
+  if(calMonth > 11){calMonth=0;calYear++;}
+  renderCalendar();
+  document.getElementById('eventDetail').innerHTML = '<div class="ed-empty"><div class="icon">📅</div><div>Klik tanggal untuk melihat kegiatan</div></div>';
+}
+
+/* ── VIEW TOGGLE ── */
+function setView(type, btn) {
+  document.querySelectorAll('.vbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('listView').style.display = type === 'list' ? 'block' : 'none';
+  document.getElementById('calView').style.display = type === 'cal' ? 'block' : 'none';
+  if(type === 'cal') renderCalendar();
+}
+
+/* ── FILTER ── */
+function filterJadwal(type, btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.ag-item').forEach(item => {
+    item.style.display = (type==='semua' || item.dataset.type===type) ? 'flex' : 'none';
+  });
+  // Hide empty month groups
+  document.querySelectorAll('.month-group').forEach(mg => {
+    const vis = [...mg.querySelectorAll('.ag-item')].some(i => i.style.display !== 'none');
+    mg.style.display = vis ? 'block' : 'none';
+  });
+}
+
+/* ── MODAL ── */
+function openModal(title, type, date, time, loc, desc, status) {
+  document.getElementById('modalType').textContent = typeLabel[type] || type;
+  document.getElementById('modalType').style.color = typeColor[type] || '#1565c0';
+  document.getElementById('modalTitle').textContent = title.replace(/&#8212;/g,'—').replace(/&amp;/g,'&');
+  document.getElementById('modalRows').innerHTML = `
+    <div class="modal-row"><div class="mr-ic">&#128197;</div><div class="mr-body"><strong>Tanggal</strong>${date}</div></div>
+    <div class="modal-row"><div class="mr-ic">&#9200;</div><div class="mr-body"><strong>Waktu</strong>${time}</div></div>
+    <div class="modal-row"><div class="mr-ic">&#128205;</div><div class="mr-body"><strong>Lokasi</strong>${loc}</div></div>
+    <div class="modal-row"><div class="mr-ic">&#128196;</div><div class="mr-body"><strong>Keterangan</strong>${desc}</div></div>
+    <div class="modal-row"><div class="mr-ic">&#9989;</div><div class="mr-body"><strong>Status</strong><span style="color:${status==='Selesai'?'#0f6e56':status==='Mendatang'?'#1565c0':'#b71c1c'};font-weight:600">${status}</span></div></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target.id==='modalOverlay')closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>

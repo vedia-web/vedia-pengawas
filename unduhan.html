@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unduhan Dokumen — Dr. Vedia, M.Pd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1565c0;--blue2:#1976d2;--bluelt:#e3f2fd;--bluemed:#90caf9;
+  --navy:#1a2540;--white:#fff;--cream:#f4f8fd;
+  --text:#1a2540;--textsub:#4a6080;--textmute:#8aa4c2;
+  --border:#d0e4f7;--borderl:rgba(208,228,247,.6);
+  --teal:#0f6e56;--tealt:#e1f5ee;--tealb:#9fe1cb;
+  --amber:#854f0b;--ambert:#faeeda;--amberb:#fac775;
+  --purple:#534ab7;--purplet:#eeedfe;
+  --green:#3b6d11;--greent:#eaf3de;
+  --coral:#993c1d;--coralt:#faece7;
+  --red:#b71c1c;--redlt:#ffebee;
+  --slate:#37474f;--slatelt:#eceff1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);padding:7px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar-l{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.topbar-r{display:flex;gap:18px}
+.topbar-r a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.topbar-r a:hover{color:#90caf9}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:#fff}
+.nb-name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.2}
+.nb-sub{font-size:10.5px;color:var(--textmute);letter-spacing:.3px}
+.nav-links{display:flex}
+.nav-links a{padding:18px 11px;font-size:12.5px;font-weight:500;color:#4a6080;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:'';position:absolute;bottom:0;left:11px;right:11px;height:2px;background:var(--blue2);border-radius:2px 2px 0 0}
+.nav-cta{background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--blue2)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{background:var(--white);border-bottom:0.5px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--textmute)}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border)}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--blue);padding:44px 32px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.2);color:#b5d4f4;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.7px}
+.ph-eyebrow span{width:5px;height:5px;background:#b5d4f4;border-radius:50%}
+.ph-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:10px}
+.ph-title em{color:#90caf9;font-style:italic}
+.ph-sub{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.75;max-width:520px}
+.ph-counts{display:flex;gap:14px;flex-wrap:wrap}
+.ph-count{background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 18px;text-align:center}
+.ph-count .n{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;line-height:1}
+.ph-count .l{font-size:11px;color:rgba(255,255,255,.55);margin-top:4px;line-height:1.3}
+
+/* ── SECTIONS ── */
+.section{padding:40px 32px}
+.section.white{background:var(--white)}
+.section.cream{background:var(--cream)}
+.sec-ey{font-size:10.5px;font-weight:600;color:var(--blue);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}
+.sec-h{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.sec-s{font-size:13px;color:var(--textsub);line-height:1.7;max-width:560px;margin-bottom:24px}
+
+/* ── FILTER & SEARCH ── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ftab{background:var(--white);border:0.5px solid var(--border);color:var(--textsub);font-size:12.5px;font-weight:500;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s;user-select:none}
+.ftab:hover{border-color:var(--bluemed);color:var(--blue)}
+.ftab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--white);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;min-width:220px}
+.search-box input{border:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--text);background:transparent;width:100%}
+.search-box input::placeholder{color:var(--textmute)}
+
+/* ── CATEGORY HEADERS ── */
+.cat-header{display:flex;align-items:center;gap:12px;margin:32px 0 16px}
+.cat-header:first-child{margin-top:0}
+.cat-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.ci-blue{background:var(--bluelt)} .ci-teal{background:var(--tealt)} .ci-amber{background:var(--ambert)}
+.ci-purple{background:var(--purplet)} .ci-green{background:var(--greent)} .ci-coral{background:var(--coralt)}
+.ci-slate{background:var(--slatelt)}
+.cat-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--navy)}
+.cat-count{font-size:11.5px;color:var(--textmute);background:var(--cream);border:0.5px solid var(--border);padding:2px 9px;border-radius:10px;margin-left:4px}
+.cat-line{flex:1;height:0.5px;background:var(--border)}
+
+/* ── DOKUMEN GRID ── */
+.dok-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px}
+.dok-card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,box-shadow .2s,transform .2s;cursor:pointer;text-decoration:none}
+.dok-card:hover{border-color:var(--bluemed);box-shadow:0 4px 18px rgba(21,101,192,.1);transform:translateY(-2px)}
+.dok-file-icon{width:44px;height:54px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;position:relative;font-size:11px;font-weight:700;letter-spacing:.3px}
+.fi-pdf{background:var(--redlt);color:var(--red);border:0.5px solid #ef9a9a}
+.fi-docx{background:var(--bluelt);color:#0c447c;border:0.5px solid var(--bluemed)}
+.fi-xlsx{background:var(--greent);color:var(--green);border:0.5px solid #a5d6a7}
+.fi-pptx{background:var(--ambert);color:var(--amber);border:0.5px solid var(--amberb)}
+.fi-zip{background:var(--slatelt);color:var(--slate);border:0.5px solid #b0bec5}
+.dok-file-icon .fi-ext{font-size:10px;font-weight:700;letter-spacing:.5px;margin-top:4px}
+.dok-file-icon .fi-lines{width:24px;height:3px;background:currentColor;border-radius:1px;margin-bottom:2px;opacity:.25}
+.dok-body{flex:1;min-width:0}
+.dok-title{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:5px;line-height:1.4}
+.dok-desc{font-size:12px;color:var(--textsub);line-height:1.6;margin-bottom:10px}
+.dok-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dok-size{font-size:11px;color:var(--textmute);display:flex;align-items:center;gap:4px}
+.dok-date{font-size:11px;color:var(--textmute)}
+.dok-new{font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px;background:var(--tealt);color:var(--teal)}
+.dok-dl{display:flex;align-items:center;gap:5px;margin-top:10px;background:var(--blue);color:#fff;font-size:12px;font-weight:500;padding:7px 14px;border-radius:7px;transition:background .2s;width:fit-content;text-decoration:none}
+.dok-dl:hover{background:var(--blue2)}
+.dok-dl-outline{background:transparent;color:var(--blue);border:1px solid var(--border);margin-left:6px}
+.dok-dl-outline:hover{background:var(--bluelt);border-color:var(--bluemed)}
+
+/* ── FEATURED DOK ── */
+.featured-dok{background:var(--navy);border-radius:14px;padding:24px 28px;display:flex;gap:24px;align-items:center;margin-bottom:32px;flex-wrap:wrap}
+.fd-icon{width:64px;height:76px;border-radius:10px;background:#90caf9;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:#0c447c;font-size:13px;font-weight:700;gap:4px}
+.fd-body{flex:1}
+.fd-badge{display:inline-block;background:rgba(144,202,249,.2);border:0.5px solid rgba(144,202,249,.3);color:#90caf9;font-size:10.5px;font-weight:500;padding:3px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:.5px}
+.fd-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:6px;line-height:1.3}
+.fd-desc{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:14px}
+.fd-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.fd-meta span{font-size:12px;color:rgba(255,255,255,.5)}
+.fd-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--blue);font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-white:hover{background:var(--bluelt)}
+.btn-ghost-wh{background:transparent;color:rgba(255,255,255,.8);font-size:12.5px;padding:9px 20px;border-radius:7px;text-decoration:none;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;gap:6px}
+.btn-ghost-wh:hover{border-color:rgba(255,255,255,.5)}
+
+/* ── HOWTO STEPS ── */
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:0}
+.ht-item{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.ht-num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.ht-icon{font-size:22px;margin-bottom:8px}
+.ht-title{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.ht-desc{font-size:12px;color:var(--textsub);line-height:1.6}
+
+/* ── INFO BANNER ── */
+.info-banner{background:var(--bluelt);border:0.5px solid var(--bluemed);border-radius:10px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;margin-bottom:24px}
+.ib-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.ib-text{font-size:13px;color:var(--textsub);line-height:1.7}
+.ib-text strong{color:var(--navy)}
+
+/* ── NO RESULT ── */
+#noResult{display:none;text-align:center;padding:48px;color:var(--textmute);font-size:13.5px}
+
+/* ── CTA ── */
+.cta-banner{background:var(--blue);border-radius:14px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-text h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:5px}
+.cta-text p{font-size:13px;color:rgba(255,255,255,.7)}
+.cta-btns{display:flex;gap:8px;flex-shrink:0}
+.btn-ghost-wh2{background:transparent;color:#fff;font-size:13px;padding:9px 20px;border-radius:7px;text-decoration:none;border:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.btn-ghost-wh2:hover{border-color:rgba(255,255,255,.6)}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);padding:32px 32px 18px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:0.5px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:14px}
+.ft-brand strong{font-family:'Playfair Display',serif;font-size:15px;color:#fff}
+.ft-brand p{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:#90caf9}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.dok-grid{grid-template-columns:1fr}.howto{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+  .page-hero{grid-template-columns:1fr}.ph-counts{display:none}
+  .nav-links,.topbar-r{display:none}
+  .section{padding:28px 16px}
+  .breadcrumb,.navbar,.topbar,.footer{padding-left:16px;padding-right:16px}
+  .featured-dok{flex-direction:column}
+  .cta-banner{flex-direction:column}
+  .howto{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-l">DR. VEDIA, M.PD. &mdash; PENGAWAS SMA DINAS PENDIDIKAN PROVINSI BANTEN</span>
+  <div class="topbar-r">
+    <a href="#">Portal Dinas</a><a href="#">DAPODIK</a><a href="#">e-Rapor</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+    <div><div class="nb-name">Dr. Vedia, M.Pd.</div><div class="nb-sub">Pengawas SMA &middot; Banten</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="kepengawasan.html">Kepengawasan</a>
+    <a href="artikel.html">Artikel &amp; Panduan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="galeri.html">Galeri</a>
+  </div>
+  <a href="profil.html#kontak" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Beranda</a><span class="sep">/</span>
+  <span>Unduhan Dokumen</span>
+</div>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero">
+  <div>
+    <div class="ph-eyebrow"><span></span>GRATIS &middot; SIAP PAKAI &middot; SELALU DIPERBARUI</div>
+    <div class="ph-title">Pusat <em>Unduhan</em><br>Dokumen Kepengawasan</div>
+    <div class="ph-sub">Kumpulan instrumen, template, panduan, regulasi, dan karya tulis Dr. Vedia yang dapat diunduh secara gratis untuk mendukung tugas kepengawasan dan pembelajaran.</div>
+  </div>
+  <div class="ph-counts">
+    <div class="ph-count"><div class="n">35+</div><div class="l">Total<br>Dokumen</div></div>
+    <div class="ph-count"><div class="n">7</div><div class="l">Kategori<br>Dokumen</div></div>
+    <div class="ph-count"><div class="n">100%</div><div class="l">Gratis<br>Diunduh</div></div>
+  </div>
+</div>
+
+<!-- ══ CARA UNDUH ══ -->
+<div class="section white">
+  <div class="howto">
+    <div class="ht-item">
+      <div class="ht-num">1</div>
+      <div class="ht-icon">&#128269;</div>
+      <div class="ht-title">Temukan Dokumen</div>
+      <div class="ht-desc">Gunakan filter kategori atau kotak pencarian untuk menemukan dokumen yang Anda butuhkan</div>
+    </div>
+    <div class="ht-item">
+      <div class="ht-num">2</div>
+      <div class="ht-icon">&#128203;</div>
+      <div class="ht-title">Baca Deskripsi</div>
+      <div class="ht-desc">Baca deskripsi singkat untuk memastikan dokumen sesuai dengan kebutuhan Anda</div>
+    </div>
+    <div class="ht-item">
+      <div class="ht-num">3</div>
+      <div class="ht-icon">&#8659;</div>
+      <div class="ht-title">Klik Unduh</div>
+      <div class="ht-desc">Klik tombol Unduh pada kartu dokumen, file akan langsung tersimpan ke perangkat Anda</div>
+    </div>
+    <div class="ht-item">
+      <div class="ht-num">4</div>
+      <div class="ht-icon">&#9999;</div>
+      <div class="ht-title">Adaptasi &amp; Gunakan</div>
+      <div class="ht-desc">Sesuaikan dokumen dengan kebutuhan dan konteks sekolah atau kegiatan Anda</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN CONTENT ══ -->
+<div class="section cream">
+
+  <!-- Featured -->
+  <div class="featured-dok">
+    <div class="fd-icon">
+      <div class="fi-lines"></div>
+      <div class="fi-lines" style="width:18px"></div>
+      <div class="fi-ext">PDF</div>
+    </div>
+    <div class="fd-body">
+      <div class="fd-badge">&#11088; DOKUMEN UNGGULAN TERBARU</div>
+      <div class="fd-title">Panduan Supervisi Akademik Berbasis Coaching<br>untuk Kurikulum Merdeka</div>
+      <div class="fd-desc">Panduan lengkap implementasi supervisi akademik berbasis coaching bagi pengawas sekolah. Mencakup model GROW, siklus 5 fase supervisi, bank pertanyaan reflektif, dan template rencana aksi guru. Siap digunakan langsung di lapangan.</div>
+      <div class="fd-meta">
+        <span>&#128197; April 2025</span>
+        <span>&#128196; PDF &middot; 2.4 MB</span>
+        <span>&#128100; Dr. Vedia, M.Pd.</span>
+      </div>
+      <div class="fd-btns">
+        <a href="#" class="btn-white" onclick="downloadDoc(this,'Panduan-Supervisi-Coaching.pdf')">&#8659; Unduh Sekarang</a>
+        <a href="artikel-supervisi-coaching.html" class="btn-ghost-wh">&#128065; Baca Artikel</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter & Search -->
+  <div class="toolbar">
+    <div class="filter-tabs">
+      <div class="ftab active" onclick="filterDok('semua',this)">Semua</div>
+      <div class="ftab" onclick="filterDok('supervisi',this)">Supervisi</div>
+      <div class="ftab" onclick="filterDok('kurikulum',this)">Kurikulum</div>
+      <div class="ftab" onclick="filterDok('pkg',this)">PKG &amp; PKB</div>
+      <div class="ftab" onclick="filterDok('asesmen',this)">Asesmen</div>
+      <div class="ftab" onclick="filterDok('regulasi',this)">Regulasi</div>
+      <div class="ftab" onclick="filterDok('karya',this)">Karya Tulis</div>
+    </div>
+    <div class="search-box">
+      <span style="color:var(--textmute);font-size:14px">&#9906;</span>
+      <input type="text" id="searchInput" placeholder="Cari dokumen..." oninput="searchDok(this.value)">
+    </div>
+  </div>
+
+  <div id="noResult">Tidak ada dokumen yang cocok dengan pencarian Anda.</div>
+
+  <!-- ── KATEGORI 1: SUPERVISI ── -->
+  <div class="cat-section" data-cat="supervisi">
+    <div class="cat-header">
+      <div class="cat-icon ci-blue">📋</div>
+      <div class="cat-title">Supervisi Akademik <span class="cat-count">5 dokumen</span></div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="dok-grid">
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Lembar-Observasi-KM.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Lembar Observasi Pembelajaran Kurikulum Merdeka</div>
+          <div class="dok-desc">Instrumen pengamatan kelas berbasis indikator Kurikulum Merdeka dan kompetensi pedagogik, siap pakai untuk supervisi akademik.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.2 MB</span>
+            <span class="dok-date">&#128197; Apr 2025</span>
+            <span class="dok-new">Baru</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Panduan-Pertanyaan-GROW.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Bank Pertanyaan Coaching Model GROW</div>
+          <div class="dok-desc">40+ pertanyaan reflektif terstruktur untuk sesi pasca-observasi yang efektif, dikategorikan per fase GROW.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 680 KB</span>
+            <span class="dok-date">&#128197; Mar 2025</span>
+            <span class="dok-new">Baru</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Template-Rencana-Aksi-Guru.docx')">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Template Rencana Aksi Guru Pascacoaching</div>
+          <div class="dok-desc">Format rencana pengembangan diri yang diisi guru secara mandiri, lengkap dengan indikator keberhasilan dan jadwal tindak lanjut.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 320 KB</span>
+            <span class="dok-date">&#128197; Mar 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Instrumen-Supervisi-Manajerial.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Instrumen Supervisi Manajerial Sekolah</div>
+          <div class="dok-desc">Checklist pemantauan pengelolaan satuan pendidikan meliputi KOSP, administrasi, sarana, dan tata kelola sekolah.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.0 MB</span>
+            <span class="dok-date">&#128197; Feb 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Template-Laporan-Pengawasan-Tahunan.docx')">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Template Laporan Program Pengawasan Tahunan</div>
+          <div class="dok-desc">Struktur laporan pengawasan yang lengkap dan sistematis sesuai ketentuan Dinas Pendidikan Provinsi Banten.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 540 KB</span>
+            <span class="dok-date">&#128197; Jan 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Panduan-Akreditasi-BAN-SM.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Panduan Persiapan Akreditasi BAN-S/M</div>
+          <div class="dok-desc">Langkah persiapan akreditasi, daftar dokumen, dan tips lolos visitasi dengan nilai Unggul untuk sekolah binaan.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.8 MB</span>
+            <span class="dok-date">&#128197; Des 2024</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── KATEGORI 2: KURIKULUM ── -->
+  <div class="cat-section" data-cat="kurikulum">
+    <div class="cat-header">
+      <div class="cat-icon ci-teal">📚</div>
+      <div class="cat-title">Kurikulum Merdeka <span class="cat-count">4 dokumen</span></div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="dok-grid">
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Panduan-IKM-Pengawas.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Panduan Implementasi Kurikulum Merdeka untuk Pengawas</div>
+          <div class="dok-desc">Ringkasan kebijakan dan panduan praktis mendampingi sekolah dalam implementasi Kurikulum Merdeka secara menyeluruh.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 2.1 MB</span>
+            <span class="dok-date">&#128197; Agt 2024</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Template-KOSP.docx')">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Template Kurikulum Operasional Satuan Pendidikan (KOSP)</div>
+          <div class="dok-desc">Kerangka penyusunan KOSP lengkap dengan petunjuk pengisian per komponen, sesuai regulasi Kurikulum Merdeka terbaru.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 780 KB</span>
+            <span class="dok-date">&#128197; Jan 2025</span>
+            <span class="dok-new">Baru</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Panduan-P5.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Panduan Merancang Projek Profil Pelajar Pancasila (P5)</div>
+          <div class="dok-desc">Panduan pemilihan tema, perancangan aktivitas, dan pelaksanaan asesmen P5 yang autentik di jenjang SMA.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.4 MB</span>
+            <span class="dok-date">&#128197; Mar 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Template-Modul-Ajar.docx')">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Template Modul Ajar Berbasis Profil Pelajar Pancasila</div>
+          <div class="dok-desc">Format modul ajar yang sudah mengintegrasikan elemen Profil Pelajar Pancasila, diferensiasi, dan asesmen formatif.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 460 KB</span>
+            <span class="dok-date">&#128197; Feb 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── KATEGORI 3: PKG & PKB ── -->
+  <div class="cat-section" data-cat="pkg">
+    <div class="cat-header">
+      <div class="cat-icon ci-amber">⭐</div>
+      <div class="cat-title">PKG &amp; PKB <span class="cat-count">4 dokumen</span></div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="dok-grid">
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Instrumen-PKG-2025.xlsx')">
+        <div class="dok-file-icon fi-xlsx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">XLSX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Instrumen PKG Terbaru 2025 (Perdirjen GTK 2023)</div>
+          <div class="dok-desc">Format penilaian kinerja guru disesuaikan dengan regulasi terbaru, lengkap dengan petunjuk pengisian dan rekap otomatis.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 890 KB</span>
+            <span class="dok-date">&#128197; Jan 2025</span>
+            <span class="dok-new">Baru</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Panduan-PKG-2025.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Panduan Teknis PKG: Memahami Perdirjen GTK No. 2626/2023</div>
+          <div class="dok-desc">Ringkasan dan panduan implementasi peraturan PKG terbaru yang wajib dipahami pengawas dan kepala sekolah.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.1 MB</span>
+            <span class="dok-date">&#128197; Feb 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Template-PKB-Guru.docx')">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Template Perencanaan PKB Guru Berbasis Hasil PKG</div>
+          <div class="dok-desc">Format perencanaan pengembangan keprofesian berkelanjutan (PKB) yang ditautkan langsung dengan hasil penilaian PKG.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 380 KB</span>
+            <span class="dok-date">&#128197; Jan 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Rekap-PKG-Sekolah.xlsx')">
+        <div class="dok-file-icon fi-xlsx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">XLSX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Rekap PKG Tingkat Sekolah (Dashboard Otomatis)</div>
+          <div class="dok-desc">Spreadsheet rekap hasil PKG seluruh guru dalam satu sekolah dengan grafik otomatis dan analisis distribusi kompetensi.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 560 KB</span>
+            <span class="dok-date">&#128197; Jan 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── KATEGORI 4: ASESMEN ── -->
+  <div class="cat-section" data-cat="asesmen">
+    <div class="cat-header">
+      <div class="cat-icon ci-purple">📊</div>
+      <div class="cat-title">Asesmen &amp; Rapor Pendidikan <span class="cat-count">4 dokumen</span></div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="dok-grid">
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Panduan-Rapor-Pendidikan.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Panduan Membaca &amp; Menganalisis Rapor Pendidikan</div>
+          <div class="dok-desc">Panduan langkah demi langkah menginterpretasi data Rapor Pendidikan dan menyusun rekomendasi tindak lanjut berbasis bukti.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.5 MB</span>
+            <span class="dok-date">&#128197; Mar 2025</span>
+            <span class="dok-new">Baru</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Template-Analisis-ANBK.xlsx')">
+        <div class="dok-file-icon fi-xlsx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">XLSX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Template Analisis Hasil ANBK &amp; Tindak Lanjut</div>
+          <div class="dok-desc">Spreadsheet analisis data ANBK per sekolah, termasuk perbandingan dengan rata-rata kab/kota dan nasional.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 720 KB</span>
+            <span class="dok-date">&#128197; Mar 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Panduan-Asesmen-Formatif.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Panduan Asesmen Formatif untuk Guru SMA</div>
+          <div class="dok-desc">Kumpulan teknik asesmen formatif ringan namun bermakna yang dapat diterapkan setiap hari di kelas tanpa membebani guru.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 950 KB</span>
+            <span class="dok-date">&#128197; Feb 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Template-Asesmen-Sumatif.docx')">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Pedoman Asesmen Sumatif Akhir Semester SMA</div>
+          <div class="dok-desc">Panduan penyusunan instrumen asesmen sumatif yang valid, reliabel, dan sesuai capaian pembelajaran Kurikulum Merdeka.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 680 KB</span>
+            <span class="dok-date">&#128197; Des 2024</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── KATEGORI 5: REGULASI ── -->
+  <div class="cat-section" data-cat="regulasi">
+    <div class="cat-header">
+      <div class="cat-icon ci-coral">⚖️</div>
+      <div class="cat-title">Regulasi &amp; Kebijakan <span class="cat-count">4 dokumen</span></div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="dok-grid">
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Permendikbudristek-12-2024.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Permendikbudristek No. 12 Tahun 2024 tentang Kurikulum</div>
+          <div class="dok-desc">Peraturan terbaru tentang kurikulum pada pendidikan anak usia dini, jenjang dasar, dan jenjang menengah.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 2.4 MB</span>
+            <span class="dok-date">&#128197; 2024</span>
+            <span class="dok-new">Terbaru</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Perdirjen-GTK-2626-2023.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Perdirjen GTK No. 2626 Tahun 2023 tentang PKG</div>
+          <div class="dok-desc">Petunjuk teknis pengelolaan kinerja guru dan kepala sekolah yang menjadi landasan pelaksanaan PKG saat ini.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.8 MB</span>
+            <span class="dok-date">&#128197; 2023</span>
+            <span class="dok-new">Berlaku</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Juknis-BOS-2025.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Juknis Bantuan Operasional Sekolah (BOS) 2025</div>
+          <div class="dok-desc">Petunjuk teknis penggunaan dana BOS tahun 2025, mencakup komponen pembiayaan, pelaporan, dan pertanggungjawaban.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 3.1 MB</span>
+            <span class="dok-date">&#128197; Jan 2025</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Ringkasan-Regulasi-Kepengawasan.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Ringkasan Regulasi Kepengawasan SMA 2024&ndash;2025</div>
+          <div class="dok-desc">Kompilasi peraturan pokok yang wajib dikuasai pengawas SMA, disusun dalam format ringkasan yang mudah dipahami.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 1.3 MB</span>
+            <span class="dok-date">&#128197; Des 2024</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── KATEGORI 6: KARYA TULIS ── -->
+  <div class="cat-section" data-cat="karya">
+    <div class="cat-header">
+      <div class="cat-icon ci-green">📝</div>
+      <div class="cat-title">Karya Tulis Dr. Vedia <span class="cat-count">4 dokumen</span></div>
+      <div class="cat-line"></div>
+    </div>
+
+    <div class="info-banner">
+      <div class="ib-icon">ℹ️</div>
+      <div class="ib-text"><strong>Hak Cipta:</strong> Seluruh karya tulis di bawah ini adalah milik Dr. Vedia, M.Pd. Dokumen boleh digunakan untuk keperluan pendidikan non-komersial dengan menyebutkan sumber. Dilarang memperbanyak atau mendistribusikan ulang untuk tujuan komersial tanpa izin tertulis.</div>
+    </div>
+
+    <div class="dok-grid">
+
+      <a href="artikel-supervisi-coaching.html" class="dok-card">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Essay: Supervisi Akademik Berbasis Coaching untuk Guru Kurikulum Merdeka</div>
+          <div class="dok-desc">Essay argumentatif dan deskriptif tentang pendekatan coaching dalam supervisi akademik di era Kurikulum Merdeka.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 165 KB</span>
+            <span class="dok-date">&#128197; Apr 2025</span>
+            <span class="dok-new">Baru</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div class="dok-dl" onclick="event.preventDefault();downloadDoc(this,'Essay-Supervisi-Coaching.docx')">&#8659; Unduh</div>
+            <a href="artikel-supervisi-coaching.html" class="dok-dl dok-dl-outline" onclick="event.stopPropagation()">&#128065; Baca</a>
+          </div>
+        </div>
+      </a>
+
+      <a href="artikel-rapor-pendidikan-anbk.html" class="dok-card">
+        <div class="dok-file-icon fi-docx">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">DOCX</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Artikel: Membaca Rapor Pendidikan &amp; Analisis ANBK untuk Pengawas</div>
+          <div class="dok-desc">Panduan praktis interpretasi data Rapor Pendidikan dan penyusunan rekomendasi tindak lanjut berbasis bukti.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 145 KB</span>
+            <span class="dok-date">&#128197; Mar 2025</span>
+            <span class="dok-new">Baru</span>
+          </div>
+          <div style="display:flex;gap:6px">
+            <div class="dok-dl" onclick="event.preventDefault();downloadDoc(this,'Artikel-Rapor-Pendidikan.docx')">&#8659; Unduh</div>
+            <a href="artikel-rapor-pendidikan-anbk.html" class="dok-dl dok-dl-outline" onclick="event.stopPropagation()">&#128065; Baca</a>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Prosiding-Coaching-Computing-2024.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Prosiding: The Important Improving of Coaching and Computing Skill Teachers</div>
+          <div class="dok-desc">Makalah International Conference on Teaching &amp; Learning 2024 tentang peningkatan kompetensi coaching dan komputasi guru.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 890 KB</span>
+            <span class="dok-date">&#128197; 2024</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+      <a href="#" class="dok-card" onclick="downloadDoc(this,'Jurnal-Permainan-Kata.pdf')">
+        <div class="dok-file-icon fi-pdf">
+          <div class="fi-lines"></div><div class="fi-lines" style="width:18px"></div>
+          <div class="fi-ext">PDF</div>
+        </div>
+        <div class="dok-body">
+          <div class="dok-title">Jurnal: Permainan Kata Berpasangan Efektif Meningkatkan Keterampilan Menulis</div>
+          <div class="dok-desc">Artikel jurnal nasional Bale Literasi tentang teknik permainan kata yang meningkatkan kemampuan menulis siswa SMA.</div>
+          <div class="dok-meta">
+            <span class="dok-size">&#128196; 620 KB</span>
+            <span class="dok-date">&#128197; 2023</span>
+          </div>
+          <div class="dok-dl">&#8659; Unduh</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</div><!-- /section -->
+
+<!-- ══ CTA ══ -->
+<div class="section white" style="padding-top:0">
+  <div class="cta-banner">
+    <div class="cta-text">
+      <h3>Tidak Menemukan Dokumen yang Dicari?</h3>
+      <p>Hubungi Dr. Vedia langsung untuk meminta dokumen spesifik atau instrumen yang disesuaikan dengan kebutuhan sekolah Anda.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="artikel.html" class="btn-white">Lihat Semua Artikel</a>
+      <a href="profil.html#kontak" class="btn-ghost-wh2">Hubungi Saya</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <strong>Dr. Vedia, M.Pd.</strong>
+      <p>Pengawas SMA &nbsp;&middot;&nbsp; Dinas Pendidikan Provinsi Banten</p>
+    </div>
+    <div class="ft-links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="kepengawasan.html">Kepengawasan</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="jadwal.html">Jadwal</a>
+      <a href="profil.html#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2025 Dr. Vedia, M.Pd. &mdash; &ldquo;Supervisi Bermakna, Pembelajaran Berkualitas&rdquo;</div>
+</footer>
+
+<script>
+/* ── FILTER ── */
+function filterDok(kat, btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.cat-section').forEach(sec => {
+    sec.style.display = (kat === 'semua' || sec.dataset.cat === kat) ? 'block' : 'none';
+  });
+  cekKosong();
+}
+
+/* ── SEARCH ── */
+function searchDok(q) {
+  const key = q.toLowerCase().trim();
+  let anyVisible = false;
+  document.querySelectorAll('.dok-card').forEach(card => {
+    const txt = card.innerText.toLowerCase();
+    const show = !key || txt.includes(key);
+    card.style.display = show ? 'flex' : 'none';
+    if(show) anyVisible = true;
+  });
+  // Show/hide category headers based on visible cards
+  document.querySelectorAll('.cat-section').forEach(sec => {
+    const visCards = [...sec.querySelectorAll('.dok-card')].filter(c => c.style.display !== 'none');
+    sec.style.display = visCards.length ? 'block' : 'none';
+  });
+  document.getElementById('noResult').style.display = anyVisible ? 'none' : 'block';
+}
+
+function cekKosong() {
+  const visible = [...document.querySelectorAll('.cat-section')].filter(s => s.style.display !== 'none');
+  document.getElementById('noResult').style.display = visible.length === 0 ? 'block' : 'none';
+}
+
+/* ── DOWNLOAD HANDLER ── */
+function downloadDoc(el, filename) {
+  // Prevent navigation for <a> tags
+  if(el && el.tagName === 'A' && el.getAttribute('href') === '#') {
+    event.preventDefault();
+  }
+  // Show notification
+  const toast = document.createElement('div');
+  toast.textContent = '⬇ Mengunduh: ' + filename;
+  toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#1a2540;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-family:Plus Jakarta Sans,sans-serif;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2);animation:fadeIn .3s ease';
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity .3s';
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+
+/* ── ANIMATION ── */
+const style = document.createElement('style');
+style.textContent = '@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}';
+document.head.appendChild(style);
+</script>
+</body>
+</html>

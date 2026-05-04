@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membaca Rapor Pendidikan: Panduan Analisis Hasil ANBK untuk Pengawas — Dr. Vedia, M.Pd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1565c0;--blue2:#1976d2;--bluelt:#e3f2fd;--bluemed:#90caf9;
+  --navy:#1a2540;--white:#fff;--cream:#f4f8fd;
+  --text:#1a2540;--textsub:#4a6080;--textmute:#8aa4c2;
+  --border:#d0e4f7;--borderl:rgba(208,228,247,.6);
+  --teal:#0f6e56;--tealt:#e1f5ee;--tealb:#9fe1cb;
+  --amber:#854f0b;--ambert:#faeeda;
+  --purple:#534ab7;--purplet:#eeedfe;
+  --green:#3b6d11;--greent:#eaf3de;
+  --coral:#993c1d;--coralt:#faece7;
+  --red:#b71c1c;--redlt:#ffebee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+.topbar{background:var(--navy);padding:7px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar-l{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.topbar-r{display:flex;gap:18px}
+.topbar-r a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none}
+.topbar-r a:hover{color:#90caf9}
+
+.navbar{background:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:#fff}
+.nb-name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.2}
+.nb-sub{font-size:10.5px;color:var(--textmute);letter-spacing:.3px}
+.nav-links{display:flex}
+.nav-links a{padding:18px 11px;font-size:12.5px;font-weight:500;color:#4a6080;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:'';position:absolute;bottom:0;left:11px;right:11px;height:2px;background:var(--blue2);border-radius:2px 2px 0 0}
+.nav-cta{background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none}
+.nav-cta:hover{background:var(--blue2)}
+
+.breadcrumb{background:var(--white);border-bottom:0.5px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--textmute)}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border)}
+
+/* ── ARTICLE HERO ── */
+.art-hero{background:var(--blue);padding:48px 32px 0;overflow:hidden;position:relative}
+.art-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--cream);border-radius:24px 24px 0 0}
+.hero-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.art-cat-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.2);color:#b5d4f4;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:18px;letter-spacing:.6px}
+.art-cat-tag span{width:5px;height:5px;background:#b5d4f4;border-radius:50%}
+.art-hero-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#fff;line-height:1.25;margin-bottom:8px}
+.art-hero-subtitle{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:rgba(255,255,255,.75);line-height:1.55;margin-bottom:24px}
+.art-meta-bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:48px}
+.meta-author{display:flex;align-items:center;gap:10px}
+.meta-avatar{width:36px;height:36px;border-radius:50%;background:#90caf9;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--navy);flex-shrink:0}
+.meta-name{font-size:13px;font-weight:500;color:#fff}
+.meta-role{font-size:11px;color:rgba(255,255,255,.55)}
+.meta-sep{width:1px;height:28px;background:rgba(255,255,255,.2)}
+.meta-item{font-size:12px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px}
+
+/* ── LAYOUT ── */
+.art-wrap{max-width:900px;margin:0 auto;padding:8px 32px 80px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start}
+.art-content{padding-top:8px}
+
+/* ── ABSTRAK ── */
+.abstract{background:var(--bluelt);border-left:4px solid var(--blue2);border-radius:0 10px 10px 0;padding:18px 20px;margin-bottom:32px}
+.abstract-label{font-size:10.5px;font-weight:600;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.abstract p{font-size:13.5px;color:var(--textsub);line-height:1.8;font-style:italic}
+.keywords{margin-top:10px;font-size:12px;color:var(--textmute)}
+.keywords strong{color:var(--textsub)}
+
+/* ── TYPOGRAPHY ── */
+.art-section{margin-bottom:36px}
+.art-h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px}
+.art-h1 .sec-num{background:var(--blue);color:#fff;font-size:12px;font-weight:500;padding:3px 10px;border-radius:5px;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif}
+.art-h2{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--blue);margin:22px 0 10px;padding-left:14px;border-left:3px solid var(--bluemed)}
+.art-p{font-size:14px;color:var(--textsub);line-height:1.9;margin-bottom:14px;text-align:justify}
+.art-p:last-child{margin-bottom:0}
+
+/* ── PULL QUOTE ── */
+.pullquote{border-left:4px solid var(--blue);background:var(--bluelt);border-radius:0 10px 10px 0;padding:16px 20px;margin:20px 0;position:relative}
+.pullquote p{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--navy);line-height:1.65}
+.pullquote::before{content:'\201C';font-family:'Playfair Display',serif;font-size:48px;color:var(--bluemed);position:absolute;top:-8px;left:14px;line-height:1}
+
+/* ── INFO BOX ── */
+.info-box{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:16px 18px;margin:20px 0}
+.info-box.blue{background:var(--bluelt);border-color:var(--bluemed)}
+.info-box.amber{background:var(--ambert);border-color:#fac775}
+.info-box.teal{background:var(--tealt);border-color:var(--tealb)}
+.info-box.red{background:var(--redlt);border-color:#ef9a9a}
+.info-box-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.ibt-blue{color:var(--blue)} .ibt-amber{color:var(--amber)} .ibt-teal{color:var(--teal)} .ibt-red{color:var(--red)}
+.info-list{display:flex;flex-direction:column;gap:8px}
+.info-item{display:flex;gap:10px;align-items:flex-start}
+.info-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.id-blue{background:var(--blue)} .id-teal{background:var(--teal)} .id-amber{background:var(--amber)} .id-red{background:var(--red)}
+.info-text{font-size:13px;color:var(--textsub);line-height:1.6}
+.info-text strong{color:var(--navy)}
+
+/* ── STEP CARDS ── */
+.step-cards{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.step-card{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+.step-card.highlight{border-color:var(--bluemed);background:var(--bluelt)}
+.sc-num{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0;font-family:'Playfair Display',serif}
+.sc-body h4{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.sc-body p{font-size:13px;color:var(--textsub);line-height:1.65}
+
+/* ── DIMENSION TABLE ── */
+.dim-table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;border:0.5px solid var(--border);margin:20px 0;font-size:13px}
+.dim-table th{background:var(--navy);color:#fff;padding:11px 14px;text-align:left;font-weight:500;font-size:12px;letter-spacing:.3px}
+.dim-table td{padding:10px 14px;border-bottom:0.5px solid var(--borderl);color:var(--textsub);line-height:1.5;vertical-align:top}
+.dim-table tr:last-child td{border-bottom:none}
+.dim-table tr:hover td{background:#f9fbff}
+.dim-table td:first-child{font-weight:500;color:var(--navy);width:30%}
+.dim-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:8px;font-weight:500;margin-left:6px;white-space:nowrap}
+.db-merah{background:var(--redlt);color:var(--red)}
+.db-kuning{background:#fff9c4;color:#f57f17}
+.db-hijau{background:var(--greent);color:var(--green)}
+
+/* ── LEVEL INDICATOR ── */
+.level-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.level-card{border-radius:10px;padding:14px 16px;text-align:center}
+.lc-merah{background:var(--redlt);border:0.5px solid #ef9a9a}
+.lc-kuning{background:#fff9c4;border:0.5px solid #ffe082}
+.lc-hijau{background:var(--greent);border:0.5px solid #a5d6a7}
+.level-card .lc-label{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px}
+.lr-merah{color:var(--red)} .lr-kuning{color:#f57f17} .lr-hijau{color:var(--green)}
+.level-card .lc-score{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin-bottom:4px}
+.level-card .lc-desc{font-size:12px;color:var(--textsub);line-height:1.4}
+
+/* ── CHECKLIST ── */
+.checklist{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.check-item{display:flex;gap:10px;align-items:flex-start}
+.check-ic{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.ci-yes{background:var(--tealt);color:var(--teal)}
+.ci-no{background:var(--redlt);color:var(--red)}
+.check-text{font-size:13px;color:var(--textsub);line-height:1.55}
+.check-text strong{color:var(--navy)}
+
+/* ── REKOMENDASI GRID ── */
+.rek-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.rek-card{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px}
+.rek-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rek-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ri-blue{background:var(--bluelt)} .ri-teal{background:var(--tealt)}
+.ri-amber{background:var(--ambert)} .ri-purple{background:var(--purplet)}
+.rek-head h5{font-size:13px;font-weight:500;color:var(--navy)}
+.rek-body{font-size:12.5px;color:var(--textsub);line-height:1.65}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:28px 0}
+
+/* ── BUL LIST ── */
+.bul-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.bul-item{display:flex;gap:10px;align-items:flex-start}
+.bul-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:7px}
+.bul-text{font-size:13.5px;color:var(--textsub);line-height:1.7}
+.bul-text strong{color:var(--navy)}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:80px}
+.sb-card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.sb-title{font-size:12.5px;font-weight:500;color:var(--navy);margin-bottom:12px;padding-bottom:9px;border-bottom:0.5px solid var(--borderl)}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-item{font-size:12.5px;color:var(--textsub);padding:5px 8px;border-radius:6px;cursor:pointer;text-decoration:none;display:block;line-height:1.4;transition:all .2s}
+.toc-item:hover,.toc-item.active{background:var(--bluelt);color:var(--blue)}
+.toc-item.active{font-weight:500}
+.toc-sub{font-size:11.5px;color:var(--textmute);padding:3px 8px 3px 18px;border-radius:6px;display:block;text-decoration:none}
+.toc-sub:hover{background:var(--cream);color:var(--textsub)}
+.art-share{display:flex;gap:8px;flex-wrap:wrap}
+.share-btn{flex:1;text-align:center;padding:8px 6px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;border:none;transition:opacity .2s}
+.share-btn:hover{opacity:.85}
+.sb-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sb-tag{background:var(--cream);border:0.5px solid var(--border);color:var(--textsub);font-size:11.5px;padding:4px 10px;border-radius:16px}
+
+/* ── AUTHOR CARD ── */
+.author-card{background:var(--navy);border-radius:12px;padding:20px;margin-top:32px}
+.ac-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ac-avatar{width:52px;height:52px;border-radius:50%;background:#90caf9;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--navy);flex-shrink:0;border:2px solid rgba(144,202,249,.4)}
+.ac-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#fff}
+.ac-role{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px}
+.ac-bio{font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:14px}
+.ac-links{display:flex;gap:8px}
+.ac-link{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:12px;padding:6px 14px;border-radius:6px;text-decoration:none;border:0.5px solid rgba(255,255,255,.15)}
+.ac-link:hover{background:rgba(255,255,255,.18);color:#fff}
+
+/* ── NAV ARTIKEL ── */
+.art-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.art-nav-item{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color .2s}
+.art-nav-item:hover{border-color:var(--bluemed)}
+.art-nav-label{font-size:10.5px;color:var(--textmute);margin-bottom:4px;font-weight:500;letter-spacing:.5px}
+.art-nav-title{font-size:13px;font-weight:500;color:var(--navy);line-height:1.4}
+.art-nav-item.next{text-align:right}
+
+/* ── REFERENCES ── */
+.references{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:18px 20px;margin-top:32px}
+.ref-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:0.5px solid var(--borderl)}
+.ref-list{display:flex;flex-direction:column;gap:8px}
+.ref-item{font-size:12.5px;color:var(--textsub);line-height:1.6;padding-left:20px;text-indent:-20px}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);padding:32px 32px 18px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:0.5px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:14px}
+.ft-brand strong{font-family:'Playfair Display',serif;font-size:15px;color:#fff}
+.ft-brand p{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none}
+.ft-links a:hover{color:#90caf9}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+@media(max-width:768px){
+  .art-wrap{grid-template-columns:1fr;padding:0 16px 60px}
+  .sidebar{display:none}
+  .art-hero{padding:36px 16px 0}
+  .art-hero-title{font-size:24px}
+  .nav-links,.topbar-r{display:none}
+  .art-nav{grid-template-columns:1fr}
+  .rek-grid{grid-template-columns:1fr}
+  .level-wrap{grid-template-columns:1fr}
+  .breadcrumb,.navbar,.topbar,.footer{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-l">DR. VEDIA, M.PD. &mdash; PENGAWAS SMA DINAS PENDIDIKAN PROVINSI BANTEN</span>
+  <div class="topbar-r">
+    <a href="https://dindikbud.bantenprov.go.id/">Portal Dindikbud Banten</a>
+    <a href="https://dindikbud.bantenprov.go.id/dilaplah/">Dindikbud Banten-Dilaplah</a>
+    <a href="https://kinerja.bkn.go.id/login">e-Kinerja BKN</a>
+	<a href="https://asndigital.bkn.go.id/">ASN Digital</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+    <div><div class="nb-name">Dr. Vedia, M.Pd.</div><div class="nb-sub">Pengawas SMA &middot; Banten</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="kepengawasan.html">Kepengawasan</a>
+    <a href="artikel.html" class="act">Artikel &amp; Panduan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="galeri.html">Galeri</a>
+  </div>
+  <a href="profil.html#kontak" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Beranda</a><span class="sep">/</span>
+  <a href="artikel.html">Artikel &amp; Panduan</a><span class="sep">/</span>
+  <span>Membaca Rapor Pendidikan</span>
+</div>
+
+<!-- ══ ARTICLE HERO ══ -->
+<div class="art-hero">
+  <div class="hero-inner">
+    <div class="art-cat-tag"><span></span>ASESMEN &nbsp;&middot;&nbsp; ANALISIS DATA &nbsp;&middot;&nbsp; PANDUAN PRAKTIS</div>
+    <div class="art-hero-title">Membaca Rapor Pendidikan:<br>Panduan Analisis Hasil ANBK untuk Pengawas</div>
+    <div class="art-hero-subtitle">Cara menginterpretasi data Rapor Pendidikan dan menyusun<br>rekomendasi tindak lanjut berbasis bukti</div>
+    <div class="art-meta-bar">
+      <div class="meta-author">
+        <div class="meta-avatar">VD</div>
+        <div>
+          <div class="meta-name">Dr. Vedia, M.Pd.</div>
+          <div class="meta-role">Pengawas SMA &middot; Disdik Prov. Banten</div>
+        </div>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#128197; 28 Maret 2026</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#9200; 10 menit baca</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#128202; Panduan Praktis</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ARTICLE BODY ══ -->
+<div class="art-wrap">
+<div class="art-content">
+
+  <!-- ABSTRAK -->
+  <div class="abstract">
+    <div class="abstract-label">Ringkasan</div>
+    <p>Rapor Pendidikan adalah instrumen evaluasi berbasis data yang dihasilkan dari Asesmen Nasional Berbasis Komputer (ANBK). Artikel ini menyajikan panduan praktis bagi pengawas sekolah dalam membaca, menginterpretasi, dan memanfaatkan data Rapor Pendidikan sebagai landasan penyusunan program pembinaan yang tepat sasaran, terukur, dan berbasis bukti. Dengan memahami setiap indikator dan dimensi yang ada, pengawas dapat mendampingi kepala sekolah dan guru dalam merancang tindak lanjut yang konkret untuk peningkatan mutu pendidikan secara berkelanjutan.</p>
+    <div class="keywords"><strong>Kata kunci:</strong> Rapor Pendidikan, ANBK, analisis data, tindak lanjut, pengawas sekolah, mutu pendidikan</div>
+  </div>
+
+  <!-- I. PENGANTAR -->
+  <div class="art-section" id="pengantar">
+    <div class="art-h1"><span class="sec-num">I</span> Mengapa Rapor Pendidikan Penting bagi Pengawas?</div>
+    <p class="art-p">Selama bertahun-tahun, penilaian mutu pendidikan di Indonesia bergantung pada nilai ujian nasional yang sering kali hanya mencerminkan kemampuan kognitif sempit dan rentan terhadap praktik kecurangan. Hadirnya Asesmen Nasional Berbasis Komputer (ANBK) sejak 2021 menandai perubahan paradigma yang fundamental: dari penilaian berbasis nilai angka semata menuju penilaian holistik yang mencakup literasi, numerasi, karakter, dan kualitas lingkungan belajar.</p>
+    <p class="art-p">Rapor Pendidikan adalah wujud konkret dari perubahan paradigma itu. Ia bukan laporan nilai siswa, melainkan potret komprehensif mutu sekolah yang disusun dari berbagai sumber data&mdash;hasil AKM (Asesmen Kompetensi Minimum), Survei Karakter, Survei Lingkungan Belajar, hingga data DAPODIK dan BOS. Bagi pengawas sekolah, Rapor Pendidikan adalah kompas&mdash;alat navigasi yang menunjukkan ke mana pembinaan harus diarahkan.</p>
+    <p class="art-p">Namun, kompas yang canggih tidak ada gunanya jika penggunanya tidak tahu cara membacanya. Inilah tantangan nyata di lapangan: banyak pengawas dan kepala sekolah yang telah menerima Rapor Pendidikan tetapi belum mampu menggunakannya secara optimal sebagai basis perencanaan program. Artikel ini hadir untuk menjawab tantangan tersebut dengan panduan yang praktis, terstruktur, dan langsung dapat diterapkan.</p>
+
+    <div class="pullquote">
+      <p>Rapor Pendidikan bukan dokumen untuk diarsipkan. Ia adalah peta jalan menuju sekolah yang lebih baik&mdash;jika kita tahu cara membacanya.</p>
+    </div>
+  </div>
+
+  <!-- II. MEMAHAMI STRUKTUR -->
+  <div class="art-section" id="struktur">
+    <div class="art-h1"><span class="sec-num">II</span> Memahami Struktur Rapor Pendidikan</div>
+    <p class="art-p">Sebelum menganalisis data, pengawas perlu memahami arsitektur Rapor Pendidikan secara menyeluruh. Rapor Pendidikan untuk jenjang SMA terdiri dari tiga kelompok indikator utama yang saling berkaitan dan membentuk gambaran mutu sekolah secara menyeluruh.</p>
+
+    <div class="art-h2">2.1 Tiga Kelompok Indikator Utama</div>
+    <table class="dim-table">
+      <thead>
+        <tr><th>Kelompok Indikator</th><th>Dimensi yang Diukur</th><th>Sumber Data</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A. Mutu &amp; Relevansi Hasil Belajar</td>
+          <td>Literasi membaca, numerasi, karakter (Beriman, Mandiri, Gotong Royong, Bernalar Kritis, Kreatif, Kebhinekaan)</td>
+          <td>AKM, Survei Karakter</td>
+        </tr>
+        <tr>
+          <td>B. Pemerataan Pendidikan</td>
+          <td>Inklusivitas, kesenjangan antarkelompok (gender, sosial-ekonomi, wilayah)</td>
+          <td>DAPODIK, AKM</td>
+        </tr>
+        <tr>
+          <td>C. Mutu &amp; Relevansi Proses</td>
+          <td>Kualitas pembelajaran, iklim keamanan, iklim inklusivitas, iklim kebhinekaan, refleksi guru</td>
+          <td>Survei Lingkungan Belajar</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="art-h2">2.2 Sistem Warna dan Kategori Capaian</div>
+    <p class="art-p">Rapor Pendidikan menggunakan sistem kategorisasi berwarna untuk memudahkan pembacaan capaian setiap indikator. Pengawas perlu memahami makna setiap kategori agar dapat memprioritaskan area yang membutuhkan intervensi paling mendesak.</p>
+    <div class="level-wrap">
+      <div class="level-card lc-merah">
+        <div class="lc-label lr-merah">&#9679; Merah / Perlu Intervensi Khusus</div>
+        <div class="lc-score lr-merah">Di Bawah</div>
+        <div class="lc-desc">Capaian jauh di bawah standar. Membutuhkan program remedial intensif dan pendampingan khusus dari pengawas.</div>
+      </div>
+      <div class="level-card lc-kuning">
+        <div class="lc-label lr-kuning">&#9679; Kuning / Berkembang</div>
+        <div class="lc-score lr-kuning">Dasar &amp; Cakap</div>
+        <div class="lc-desc">Capaian sedang, ada perkembangan namun belum optimal. Perlu penguatan program dan pemantauan berkelanjutan.</div>
+      </div>
+      <div class="level-card lc-hijau">
+        <div class="lc-label lr-hijau">&#9679; Hijau / Baik &amp; Unggul</div>
+        <div class="lc-score lr-hijau">Mahir</div>
+        <div class="lc-desc">Capaian baik hingga sangat baik. Fokus pada mempertahankan dan menyebarkan praktik baik ke sekolah lain.</div>
+      </div>
+    </div>
+
+    <div class="art-h2">2.3 Indikator Prioritas yang Wajib Dicermati</div>
+    <div class="info-box blue">
+      <div class="info-box-title ibt-blue">Lima Indikator Kunci yang Harus Menjadi Fokus Pengawas</div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Kemampuan Literasi Membaca</strong> &mdash; Kemampuan siswa memahami, menggunakan, dan merefleksikan teks dalam berbagai konteks</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Kemampuan Numerasi</strong> &mdash; Kemampuan berpikir menggunakan konsep, prosedur, fakta, dan alat matematika</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Karakter Siswa</strong> &mdash; Enam dimensi Profil Pelajar Pancasila yang diukur melalui survei persepsi siswa</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Kualitas Pembelajaran</strong> &mdash; Praktik pembelajaran guru yang berpusat pada siswa, diferensiasi, dan umpan balik formatif</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Iklim Keamanan Sekolah</strong> &mdash; Tingkat perundungan, kekerasan seksual, dan diskriminasi di lingkungan sekolah</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- III. LANGKAH MEMBACA -->
+  <div class="art-section" id="langkah">
+    <div class="art-h1"><span class="sec-num">III</span> Langkah-Langkah Membaca Rapor Pendidikan</div>
+    <p class="art-p">Membaca Rapor Pendidikan secara efektif bukan sekadar melihat warna dan angka. Dibutuhkan pendekatan yang sistematis&mdash;dari gambaran umum menuju analisis mendalam&mdash;agar data dapat diterjemahkan menjadi program pembinaan yang tepat sasaran.</p>
+
+    <div class="step-cards">
+      <div class="step-card highlight">
+        <div class="sc-num">1</div>
+        <div class="sc-body">
+          <h4>Baca Halaman Ringkasan Eksekutif</h4>
+          <p>Mulailah dari halaman pertama yang menyajikan gambaran umum capaian sekolah. Identifikasi berapa banyak indikator yang berwarna merah, kuning, dan hijau. Ini memberi gambaran cepat tentang kondisi keseluruhan mutu sekolah sebelum masuk ke detail.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">2</div>
+        <div class="sc-body">
+          <h4>Identifikasi Indikator Merah (Prioritas Utama)</h4>
+          <p>Tandai semua indikator berkategori merah atau &ldquo;Perlu Intervensi Khusus&rdquo;. Ini adalah area yang membutuhkan perhatian segera. Tuliskan daftar indikator merah beserta angka capaiannya untuk dijadikan bahan diskusi dengan kepala sekolah.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">3</div>
+        <div class="sc-body">
+          <h4>Baca Data Tren Historis (Perbandingan Tahun)</h4>
+          <p>Rapor Pendidikan menampilkan data historis 2&ndash;3 tahun ke belakang. Perhatikan apakah capaian suatu indikator mengalami kenaikan, stagnan, atau penurunan. Tren penurunan yang konsisten memerlukan analisis lebih mendalam tentang faktor penyebabnya.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">4</div>
+        <div class="sc-body">
+          <h4>Bandingkan dengan Rata-Rata Kabupaten/Kota dan Nasional</h4>
+          <p>Rapor Pendidikan menyediakan data pembanding: rata-rata kabupaten/kota, provinsi, dan nasional. Bandingkan capaian sekolah binaan dengan ketiga referensi ini untuk memposisikan sekolah secara akurat dalam peta mutu pendidikan yang lebih luas.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">5</div>
+        <div class="sc-body">
+          <h4>Gali Akar Masalah dengan Analisis Silang</h4>
+          <p>Jangan berhenti pada indikator yang rendah&mdash;gali mengapa. Misalnya, jika literasi membaca rendah, periksa juga indikator &ldquo;Kualitas Pembelajaran&rdquo;: apakah guru sudah menerapkan strategi membaca yang efektif? Analisis silang antara indikator hasil dan indikator proses ini sangat krusial.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">6</div>
+        <div class="sc-body">
+          <h4>Dokumentasikan Temuan dalam Lembar Kerja Analisis</h4>
+          <p>Buat tabel sederhana yang merangkum: indikator bermasalah, capaian saat ini, tren, perbandingan dengan rata-rata, dan dugaan faktor penyebab. Dokumentasi ini menjadi dasar diskusi dengan kepala sekolah dan guru dalam sesi coaching.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IV. INTERPRETASI -->
+  <div class="art-section" id="interpretasi">
+    <div class="art-h1"><span class="sec-num">IV</span> Menginterpretasi Data Secara Kontekstual</div>
+    <p class="art-p">Data Rapor Pendidikan harus selalu diinterpretasi dalam konteks. Angka yang sama bisa memiliki makna berbeda di sekolah yang berbeda. Pengawas yang efektif tidak hanya membaca angka, tetapi memahami cerita di balik angka tersebut.</p>
+
+    <div class="art-h2">4.1 Faktor Kontekstual yang Mempengaruhi Capaian</div>
+    <div class="info-box amber">
+      <div class="info-box-title ibt-amber">⚠ Pertimbangkan Faktor-Faktor Ini Sebelum Menyimpulkan</div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot id-amber"></div><div class="info-text"><strong>Karakteristik sosial-ekonomi siswa</strong> &mdash; Sekolah dengan siswa dari latar belakang kurang mampu cenderung memiliki capaian literasi dan numerasi lebih rendah, bukan karena kualitas guru buruk, tetapi karena faktor eksternal yang perlu diatasi bersama.</div></div>
+        <div class="info-item"><div class="info-dot id-amber"></div><div class="info-text"><strong>Lokasi geografis</strong> &mdash; Sekolah di daerah terpencil menghadapi tantangan akses terhadap buku, internet, dan guru berkualitas yang berbeda dengan sekolah perkotaan.</div></div>
+        <div class="info-item"><div class="info-dot id-amber"></div><div class="info-text"><strong>Ukuran sampel ANBK</strong> &mdash; Sekolah kecil dengan peserta ANBK di bawah 30 siswa memiliki margin kesalahan statistik yang lebih besar. Interpretasi data harus lebih hati-hati.</div></div>
+        <div class="info-item"><div class="info-dot id-amber"></div><div class="info-text"><strong>Perubahan kebijakan sekolah</strong> &mdash; Pergantian kepala sekolah, perubahan kurikulum, atau renovasi sarana pada tahun tertentu dapat memengaruhi capaian secara signifikan.</div></div>
+        <div class="info-item"><div class="info-dot id-amber"></div><div class="info-text"><strong>Tingkat partisipasi survei</strong> &mdash; Capaian indikator karakter dan lingkungan belajar bergantung pada kejujuran dan kesungguhan siswa mengisi survei. Tingkat partisipasi rendah mengurangi validitas data.</div></div>
+      </div>
+    </div>
+
+    <div class="art-h2">4.2 Pola yang Perlu Diwaspadai</div>
+    <p class="art-p">Dalam pengalaman mendampingi sekolah binaan, terdapat beberapa pola data yang sering muncul dan memiliki implikasi pembinaan yang spesifik:</p>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-ic ci-no">!</div>
+        <div class="check-text"><strong>Literasi rendah + Kualitas Pembelajaran rendah:</strong> Mengindikasikan masalah pada strategi mengajar guru. Supervisi akademik dengan fokus pada pedagogi literasi perlu diprioritaskan.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-ic ci-no">!</div>
+        <div class="check-text"><strong>Karakter baik + Hasil belajar rendah:</strong> Siswa memiliki karakter positif tetapi lemah secara akademis. Kemungkinan ada masalah pada kualitas konten pembelajaran atau kurikulum yang tidak selaras.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-ic ci-no">!</div>
+        <div class="check-text"><strong>Iklim keamanan rendah:</strong> Ini sinyal serius. Perundungan atau kekerasan mengganggu proses belajar secara fundamental. Intervensi iklim sekolah harus menjadi prioritas utama sebelum program akademis lainnya.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-ic ci-yes">✓</div>
+        <div class="check-text"><strong>Satu indikator menonjol tinggi:</strong> Identifikasi apa yang membuat indikator tersebut berhasil dan jadikan sebagai praktik baik yang dapat direplikasi untuk indikator lain yang masih rendah.</div>
+      </div>
+      <div class="check-item">
+        <div class="check-ic ci-yes">✓</div>
+        <div class="check-text"><strong>Tren naik konsisten meskipun masih di zona merah:</strong> Ini adalah tanda kemajuan yang perlu diapresiasi dan didukung. Sekolah sedang bergerak ke arah yang benar&mdash;tugas pengawas adalah mempercepat laju perubahan tersebut.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V. MENYUSUN REKOMENDASI -->
+  <div class="art-section" id="rekomendasi">
+    <div class="art-h1"><span class="sec-num">V</span> Menyusun Rekomendasi Tindak Lanjut Berbasis Bukti</div>
+    <p class="art-p">Analisis data yang baik tidak bermakna jika tidak diterjemahkan menjadi tindakan nyata. Berikut adalah kerangka penyusunan rekomendasi tindak lanjut yang sistematis, terukur, dan dapat diimplementasikan oleh sekolah binaan.</p>
+
+    <div class="art-h2">5.1 Kerangka SMART dalam Menyusun Rekomendasi</div>
+    <p class="art-p">Setiap rekomendasi tindak lanjut harus memenuhi kriteria SMART agar dapat dijalankan dan dievaluasi secara efektif:</p>
+    <div class="info-box teal">
+      <div class="info-box-title ibt-teal">Kriteria SMART untuk Rekomendasi Tindak Lanjut</div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text"><strong>Specific (Spesifik)</strong> &mdash; Sebutkan indikator mana yang dituju, program apa yang akan dijalankan, dan siapa yang bertanggung jawab</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text"><strong>Measurable (Terukur)</strong> &mdash; Tetapkan target capaian yang konkret, misalnya &ldquo;meningkatkan skor literasi dari 45 menjadi minimal 55 dalam satu semester&rdquo;</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text"><strong>Achievable (Dapat Dicapai)</strong> &mdash; Rekomendasi harus realistis sesuai dengan kapasitas sumber daya manusia dan anggaran sekolah</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text"><strong>Relevant (Relevan)</strong> &mdash; Program yang direkomendasikan harus benar-benar menyasar akar masalah, bukan sekadar kegiatan seremonial</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text"><strong>Time-bound (Berbatas Waktu)</strong> &mdash; Tetapkan jadwal pelaksanaan, tonggak evaluasi, dan target penyelesaian yang jelas</div></div>
+      </div>
+    </div>
+
+    <div class="art-h2">5.2 Contoh Rekomendasi Berdasarkan Indikator</div>
+    <p class="art-p">Berikut adalah contoh konkret penyusunan rekomendasi tindak lanjut untuk beberapa indikator yang umum ditemukan dalam kondisi merah atau kuning:</p>
+    <div class="rek-grid">
+      <div class="rek-card">
+        <div class="rek-head">
+          <div class="rek-icon ri-blue">📖</div>
+          <h5>Literasi Membaca Rendah</h5>
+        </div>
+        <div class="rek-body">Wajibkan 15 menit membaca harian sebelum KBM. Bentuk komunitas literasi guru lintas mata pelajaran. Integrasikan teks nonfiksi dalam setiap mata pelajaran. Jadwalkan supervisi coaching dengan fokus strategi membaca terpadu dalam 2 bulan pertama.</div>
+      </div>
+      <div class="rek-card">
+        <div class="rek-head">
+          <div class="rek-icon ri-teal">🔢</div>
+          <h5>Numerasi Rendah</h5>
+        </div>
+        <div class="rek-body">Lakukan pelatihan diferensiasi pembelajaran matematika bagi seluruh guru MIPA. Integrasikan konteks numerasi dalam mata pelajaran non-matematika (ekonomi, geografi). Bentuk komunitas belajar guru matematika antar-sekolah binaan untuk berbagi strategi.</div>
+      </div>
+      <div class="rek-card">
+        <div class="rek-head">
+          <div class="rek-icon ri-amber">🏫</div>
+          <h5>Iklim Keamanan Rendah</h5>
+        </div>
+        <div class="rek-body">Bentuk tim satuan tugas anti-perundungan. Laksanakan sosialisasi dan pelatihan KSE (Kompetensi Sosial Emosional) bagi seluruh guru. Buat mekanisme pelaporan yang aman dan rahasia bagi siswa. Libatkan orang tua dalam program pencegahan.</div>
+      </div>
+      <div class="rek-card">
+        <div class="rek-head">
+          <div class="rek-icon ri-purple">👩‍🏫</div>
+          <h5>Kualitas Pembelajaran Rendah</h5>
+        </div>
+        <div class="rek-body">Prioritaskan supervisi coaching dengan fokus pembelajaran berpusat siswa. Wajibkan penggunaan asesmen formatif minimal 2x per minggu. Dorong guru mengikuti Pelatihan Mandiri di Platform Merdeka Mengajar topik diferensiasi dan umpan balik.</div>
+      </div>
+    </div>
+
+    <div class="art-h2">5.3 Menyusun Dokumen Rekomendasi yang Efektif</div>
+    <p class="art-p">Rekomendasi tindak lanjut sebaiknya disusun dalam dokumen tertulis yang dibagikan kepada kepala sekolah usai sesi diskusi analisis data. Dokumen ini setidaknya memuat enam komponen berikut:</p>
+    <div class="bul-list">
+      <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Ringkasan kondisi saat ini</strong> &mdash; Indikator apa yang merah, kuning, dan hijau beserta angka capaiannya</div></div>
+      <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Analisis akar masalah</strong> &mdash; Dugaan penyebab berdasarkan analisis silang data Rapor Pendidikan</div></div>
+      <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Prioritas intervensi</strong> &mdash; Urutan program berdasarkan tingkat urgensi dan dampak potensial</div></div>
+      <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Rencana aksi</strong> &mdash; Kegiatan spesifik, penanggung jawab, jadwal, dan sumber daya yang dibutuhkan</div></div>
+      <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Indikator keberhasilan</strong> &mdash; Tolok ukur yang akan digunakan untuk menilai apakah program berjalan efektif</div></div>
+      <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Jadwal monitoring</strong> &mdash; Kapan pengawas akan melakukan kunjungan tindak lanjut untuk memantau pelaksanaan</div></div>
+    </div>
+  </div>
+
+  <!-- VI. PERAN PENGAWAS -->
+  <div class="art-section" id="peran">
+    <div class="art-h1"><span class="sec-num">VI</span> Peran Strategis Pengawas dalam Siklus Rapor Pendidikan</div>
+    <p class="art-p">Rapor Pendidikan bukan dokumen tahunan yang hanya dibaca sekali lalu disimpan. Ia adalah bagian dari siklus perbaikan berkelanjutan (continuous improvement) yang harus digerakkan secara aktif oleh pengawas sekolah. Berikut adalah peran strategis pengawas dalam setiap fase siklus tersebut.</p>
+
+    <div class="info-box blue">
+      <div class="info-box-title ibt-blue">Siklus Pemanfaatan Rapor Pendidikan oleh Pengawas</div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Fase 1 &mdash; Sosialisasi (Juli&ndash;Agustus):</strong> Bantu kepala sekolah dan guru memahami cara mengakses dan membaca Rapor Pendidikan. Lakukan sesi orientasi khusus jika diperlukan.</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Fase 2 &mdash; Analisis Bersama (Agustus&ndash;September):</strong> Fasilitasi rapat kerja sekolah (RKS) berbasis data Rapor Pendidikan. Gunakan teknik coaching untuk mendorong kepala sekolah menemukan akar masalah sendiri.</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Fase 3 &mdash; Perencanaan Program (September&ndash;Oktober):</strong> Dampingi penyusunan Rencana Kerja Sekolah (RKS) dan RKAS yang benar-benar berbasis temuan Rapor Pendidikan, bukan sekadar rutinitas tahunan.</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Fase 4 &mdash; Pemantauan (Sepanjang Tahun):</strong> Lakukan kunjungan supervisi dengan agenda pemantauan ketercapaian program tindak lanjut. Gunakan data sebagai bahan diskusi coaching, bukan sebagai alat menghakimi.</div></div>
+        <div class="info-item"><div class="info-dot id-blue"></div><div class="info-text"><strong>Fase 5 &mdash; Evaluasi (Juni&ndash;Juli):</strong> Menjelang rilis Rapor Pendidikan baru, lakukan evaluasi bersama: apa yang berhasil, apa yang belum, dan apa yang perlu diubah strateginya untuk tahun berikutnya.</div></div>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      <p>Pengawas yang mendampingi sekolah hanya saat Rapor Pendidikan rilis ibarat dokter yang menemui pasien hanya saat hasil laboratorium keluar. Yang membuat perbedaan adalah apa yang terjadi di antara kedua momen itu.</p>
+    </div>
+  </div>
+
+  <!-- VII. KESIMPULAN -->
+  <div class="art-section" id="kesimpulan">
+    <div class="art-h1"><span class="sec-num">VII</span> Kesimpulan</div>
+    <p class="art-p">Rapor Pendidikan adalah salah satu instrumen terpenting yang dimiliki pengawas sekolah untuk menjalankan tugas pembinaan yang berbasis bukti. Dengan memahami strukturnya, membaca datanya secara kontekstual, dan menerjemahkannya menjadi rekomendasi yang konkret dan terukur, pengawas dapat menjadi agen perubahan yang nyata&mdash;bukan sekadar pelaksana tugas administratif.</p>
+    <p class="art-p">Yang paling penting untuk diingat: Rapor Pendidikan adalah alat, bukan tujuan. Tujuan sesungguhnya adalah murid yang belajar dengan baik, guru yang mengajar dengan bermakna, dan sekolah yang menjadi ekosistem tumbuh bagi semua warganya. Data ada untuk melayani tujuan mulia itu&mdash;dan pengawas adalah jembatan yang menghubungkan data dengan perubahan nyata di kelas.</p>
+    <p class="art-p">Mulailah dari satu sekolah, satu sesi analisis data yang jujur, dan satu rencana tindak lanjut yang realistis. Konsistensi dalam siklus ini, dikalikan dengan seluruh sekolah binaan, adalah kontribusi pengawas yang paling bermakna bagi kemajuan pendidikan Indonesia.</p>
+
+    <div class="info-box teal" style="margin-top:20px">
+      <div class="info-box-title ibt-teal">&#9989; Daftar Periksa Cepat untuk Pengawas</div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text">Sudahkah saya mengakses Rapor Pendidikan semua sekolah binaan melalui <strong>raporpendidikan.kemdikbud.go.id</strong>?</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text">Sudahkah saya mengidentifikasi indikator merah prioritas di setiap sekolah?</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text">Sudahkah saya memfasilitasi sesi analisis data bersama kepala sekolah?</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text">Apakah RKS dan RKAS sekolah sudah benar-benar mencerminkan temuan Rapor Pendidikan?</div></div>
+        <div class="info-item"><div class="info-dot id-teal"></div><div class="info-text">Apakah saya memiliki jadwal kunjungan tindak lanjut yang spesifik untuk memantau implementasi?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REFERENSI -->
+  <div class="references" id="referensi">
+    <div class="ref-title">Daftar Referensi</div>
+    <div class="ref-list">
+      <div class="ref-item">Kemendikbudristek. (2023). <em>Panduan Penggunaan Rapor Pendidikan untuk Satuan Pendidikan.</em> Pusat Standar dan Kebijakan Pendidikan.</div>
+      <div class="ref-item">Kemendikbudristek. (2024). <em>Panduan Asesmen Nasional 2024.</em> Badan Standar, Kurikulum, dan Asesmen Pendidikan (BSKAP).</div>
+      <div class="ref-item">Kemendikbudristek. (2022). <em>Keputusan Kepala BSKAP No. 033/H/KR/2022 tentang Capaian Pembelajaran pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.</em></div>
+      <div class="ref-item">Fullan, M. (2015). <em>The New Meaning of Educational Change</em> (5th ed.). Teachers College Press.</div>
+      <div class="ref-item">Datnow, A., &amp; Park, V. (2014). <em>Data-Driven Leadership.</em> Jossey-Bass.</div>
+      <div class="ref-item">Zepeda, S. J. (2017). <em>Instructional Supervision: Applying Tools and Concepts</em> (4th ed.). Routledge.</div>
+      <div class="ref-item">Permendikbudristek No. 12 Tahun 2024 tentang Kurikulum pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.</div>
+    </div>
+  </div>
+
+  <!-- AUTHOR CARD -->
+  <div class="author-card">
+    <div class="ac-top">
+      <div class="ac-avatar">VD</div>
+      <div>
+        <div class="ac-name">Dr. Vedia, M.Pd.</div>
+        <div class="ac-role">Pengawas SMA &middot; Dinas Pendidikan Provinsi Banten</div>
+      </div>
+    </div>
+    <div class="ac-bio">Doktor Pendidikan dari Universitas Negeri Jakarta. Fasilitator Guru Penggerak Angkatan 9 &amp; 11, Instruktur Nasional Kurikulum 2013. Aktif mendampingi sekolah binaan dalam analisis Rapor Pendidikan dan penyusunan program tindak lanjut berbasis data. Penerima Wardah Inspiring Teacher 2024 dan Guru Berprestasi Nasional 2010.</div>
+    <div class="ac-links">
+      <a href="profil.html" class="ac-link">Lihat Profil Lengkap</a>
+      <a href="artikel.html" class="ac-link">Artikel Lainnya</a>
+      <a href="profil.html#kontak" class="ac-link">Hubungi</a>
+    </div>
+  </div>
+
+  <!-- NAVIGASI ARTIKEL -->
+  <div class="art-nav">
+    <a href="artikel-supervisi-coaching.html" class="art-nav-item">
+      <div class="art-nav-label">&#8592; ARTIKEL SEBELUMNYA</div>
+      <div class="art-nav-title">Supervisi Akademik Berbasis Coaching untuk Guru Kurikulum Merdeka</div>
+    </a>
+    <a href="artikel.html" class="art-nav-item next">
+      <div class="art-nav-label">KEMBALI KE &#8594;</div>
+      <div class="art-nav-title">Semua Artikel &amp; Panduan</div>
+    </a>
+  </div>
+
+</div><!-- /art-content -->
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-card">
+    <div class="sb-title">Daftar Isi</div>
+    <div class="toc-list">
+      <a href="#pengantar" class="toc-item">I. Mengapa Rapor Pendidikan Penting?</a>
+      <a href="#struktur" class="toc-item">II. Memahami Struktur</a>
+      <a href="#langkah" class="toc-item">III. Langkah Membaca</a>
+      <a href="#interpretasi" class="toc-item">IV. Interpretasi Kontekstual</a>
+      <a href="#rekomendasi" class="toc-item">V. Menyusun Rekomendasi</a>
+      <a href="#peran" class="toc-item">VI. Peran Strategis Pengawas</a>
+      <a href="#kesimpulan" class="toc-item">VII. Kesimpulan</a>
+      <a href="#referensi" class="toc-item">Daftar Referensi</a>
+    </div>
+  </div>
+  <div class="sb-card">
+    <div class="sb-title">Informasi Artikel</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Penulis</span>Dr. Vedia, M.Pd.</div>
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Diterbitkan</span>28 Maret 2026</div>
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Jenis</span>Panduan Praktis</div>
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Estimasi baca</span>10 menit</div>
+    </div>
+  </div>
+  <div class="sb-card">
+    <div class="sb-title">Bagikan</div>
+    <div class="art-share">
+      <div class="share-btn" style="background:#25d366;color:#fff" onclick="shareWA()">WhatsApp</div>
+      <div class="share-btn" style="background:var(--bluelt);color:var(--blue)" onclick="copyLink()">Salin Tautan</div>
+    </div>
+  </div>
+  <div class="sb-card">
+    <div class="sb-title">Tag</div>
+    <div class="sb-tags">
+      <span class="sb-tag">Rapor Pendidikan</span>
+      <span class="sb-tag">ANBK</span>
+      <span class="sb-tag">Analisis Data</span>
+      <span class="sb-tag">Literasi</span>
+      <span class="sb-tag">Numerasi</span>
+      <span class="sb-tag">Tindak Lanjut</span>
+      <span class="sb-tag">Pengawas</span>
+    </div>
+  </div>
+</div>
+</div><!-- /art-wrap -->
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <strong>Dr. Vedia, M.Pd.</strong>
+      <p>Pengawas SMA &nbsp;&middot;&nbsp; Dinas Pendidikan Provinsi Banten</p>
+    </div>
+    <div class="ft-links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="kepengawasan.html">Kepengawasan</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="jadwal.html">Jadwal</a>
+      <a href="profil.html#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2026 Dr. Vedia, M.Pd. &mdash; &ldquo;Supervisi Bermakna, Pembelajaran Berkualitas&rdquo;</div>
+</footer>
+
+<script>
+const sections = ['pengantar','struktur','langkah','interpretasi','rekomendasi','peran','kesimpulan','referensi'];
+window.addEventListener('scroll', function(){
+  let cur = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  document.querySelectorAll('.toc-item').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+cur);
+  });
+});
+function shareWA(){
+  window.open('https://wa.me/?text=Panduan+dari+Dr.+Vedia%3A+Membaca+Rapor+Pendidikan+%26+Analisis+ANBK+untuk+Pengawas+' + encodeURIComponent(window.location.href));
+}
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(()=>{ alert('Tautan berhasil disalin!'); });
+}
+</script>
+</body>
+</html>

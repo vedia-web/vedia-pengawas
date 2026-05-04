@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Penyusunan Modul Ajar dengan Pembelajaran Mendalam — Dr. Vedia, M.Pd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+.img-wrap{
+  margin:18px 0;
+  text-align:center;
+}
+.img-wrap img{
+  max-width:100%;
+  border-radius:10px;
+  border:0.5px solid var(--border);
+}
+
+<style>
+:root{
+  --blue:#1565c0;--blue2:#1976d2;--bluelt:#e3f2fd;--bluemed:#90caf9;
+  --navy:#1a2540;--white:#fff;--cream:#f4f8fd;
+  --text:#1a2540;--textsub:#4a6080;--textmute:#8aa4c2;
+  --border:#d0e4f7;--borderl:rgba(208,228,247,.6);
+  --teal:#0f6e56;--tealt:#e1f5ee;
+  --amber:#854f0b;--ambert:#faeeda;
+  --purple:#534ab7;--purplet:#eeedfe;
+  --red:#c0392b;--redlt:#fdecea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);padding:7px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar-l{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.topbar-r{display:flex;gap:18px}
+.topbar-r a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none}
+.topbar-r a:hover{color:#90caf9}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:#fff}
+.nb-name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.2}
+.nb-sub{font-size:10.5px;color:var(--textmute);letter-spacing:.3px}
+.nav-links{display:flex}
+.nav-links a{padding:18px 11px;font-size:12.5px;font-weight:500;color:#4a6080;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:'';position:absolute;bottom:0;left:11px;right:11px;height:2px;background:var(--blue2);border-radius:2px 2px 0 0}
+.nav-cta{background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none}
+.nav-cta:hover{background:var(--blue2)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{background:var(--white);border-bottom:0.5px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--textmute)}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border)}
+
+/* ── ARTICLE HERO ── */
+.art-hero{background:var(--blue);padding:48px 32px 0;overflow:hidden;position:relative}
+.art-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--cream);border-radius:24px 24px 0 0}
+.hero-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.art-cat-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.2);color:#b5d4f4;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:18px;letter-spacing:.6px}
+.art-cat-tag span{width:5px;height:5px;background:#b5d4f4;border-radius:50%}
+.art-hero-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;color:#fff;line-height:1.25;margin-bottom:8px}
+.art-hero-subtitle{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:rgba(255,255,255,.75);line-height:1.5;margin-bottom:24px}
+.art-meta-bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:48px}
+.meta-author{display:flex;align-items:center;gap:10px}
+.meta-avatar{width:36px;height:36px;border-radius:50%;background:#90caf9;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--navy);flex-shrink:0}
+.meta-name{font-size:13px;font-weight:500;color:#fff}
+.meta-role{font-size:11px;color:rgba(255,255,255,.55)}
+.meta-sep{width:1px;height:28px;background:rgba(255,255,255,.2)}
+.meta-item{font-size:12px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px}
+
+/* ── ARTICLE LAYOUT ── */
+.art-wrap{max-width:900px;margin:0 auto;padding:0 32px 80px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start}
+.art-content{padding-top:8px}
+
+/* ── ABSTRACT ── */
+.abstract{background:var(--bluelt);border-left:4px solid var(--blue2);border-radius:0 10px 10px 0;padding:18px 20px;margin-bottom:32px}
+.abstract-label{font-size:10.5px;font-weight:600;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.abstract p{font-size:13.5px;color:var(--textsub);line-height:1.8;font-style:italic}
+.keywords{margin-top:10px;font-size:12px;color:var(--textmute)}
+.keywords strong{color:var(--textsub)}
+
+/* ── REGULASI BOX ── */
+.reg-box{background:var(--ambert);border:0.5px solid #d4a055;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0}
+.reg-box-title{font-size:11px;font-weight:600;color:var(--amber);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.reg-box p{font-size:13px;color:#5a3a08;line-height:1.7}
+.reg-box ul{padding-left:0;display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.reg-box li{font-size:13px;color:#5a3a08;line-height:1.6;list-style:none;display:flex;gap:8px}
+.reg-box li::before{content:'▸';color:var(--amber);flex-shrink:0}
+
+/* ── PERBEDAAN BOX (baru vs lama) ── */
+.update-box{background:var(--tealt);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.update-box-title{font-size:11px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.update-box p{font-size:13px;color:#0d4a38;line-height:1.7}
+
+/* ── ARTICLE BODY TYPOGRAPHY ── */
+.art-section{margin-bottom:36px}
+.art-h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px}
+.art-h1 .sec-num{background:var(--blue);color:#fff;font-size:12px;font-weight:500;padding:3px 10px;border-radius:5px;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif}
+.art-h2{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--blue);margin:20px 0 10px;padding-left:14px;border-left:3px solid var(--bluemed)}
+.art-h3{font-size:14px;font-weight:600;color:var(--navy);margin:14px 0 8px}
+.art-p{font-size:14px;color:var(--textsub);line-height:1.9;margin-bottom:14px;text-align:justify}
+.art-p:last-child{margin-bottom:0}
+
+/* ── PULL QUOTE ── */
+.pullquote{border-left:4px solid var(--blue);background:var(--bluelt);border-radius:0 10px 10px 0;padding:16px 20px;margin:20px 0;position:relative}
+.pullquote p{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--navy);line-height:1.65}
+.pullquote::before{content:'\201C';font-family:'Playfair Display',serif;font-size:48px;color:var(--bluemed);position:absolute;top:-8px;left:14px;line-height:1}
+
+/* ── INFO BOX ── */
+.info-box{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:16px 18px;margin:20px 0}
+.info-box-title{font-size:12px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.info-list{display:flex;flex-direction:column;gap:8px}
+.info-item{display:flex;gap:10px;align-items:flex-start}
+.info-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:6px}
+.info-text{font-size:13px;color:var(--textsub);line-height:1.6}
+.info-text strong{color:var(--navy)}
+
+/* ── COMPARISON TABLE ── */
+.comp-table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;border:0.5px solid var(--border);margin:20px 0;font-size:13px}
+.comp-table th{background:var(--navy);color:#fff;padding:11px 14px;text-align:left;font-weight:500;font-size:12.5px}
+.comp-table th:first-child{width:35%}
+.comp-table td{padding:10px 14px;border-bottom:0.5px solid var(--borderl);color:var(--textsub);line-height:1.55;vertical-align:top}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:#f9fbff}
+.comp-table td:first-child{color:var(--navy);font-weight:500;border-right:0.5px solid var(--borderl);background:#fafcff}
+
+/* ── FULL TABLE (struktur modul ajar) ── */
+.full-table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;border:0.5px solid var(--border);margin:20px 0;font-size:13px}
+.full-table th{background:var(--blue);color:#fff;padding:10px 14px;text-align:left;font-weight:500;font-size:12.5px}
+.full-table td{padding:9px 14px;border-bottom:0.5px solid var(--borderl);color:var(--textsub);line-height:1.55;vertical-align:top}
+.full-table tr:last-child td{border-bottom:none}
+.full-table tr:hover td{background:#f9fbff}
+.full-table td:first-child{color:var(--navy);font-weight:500;width:36%;border-right:0.5px solid var(--borderl);background:#fafcff}
+.full-table .group-row td{background:var(--bluelt);color:var(--blue);font-weight:600;font-size:12px;letter-spacing:.4px;text-transform:uppercase;padding:7px 14px}
+
+/* ── NUMBERED LIST ── */
+.num-list{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.num-item{display:flex;gap:12px;align-items:flex-start}
+.num-badge{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.num-badge.teal{background:var(--teal)}
+.num-badge.amber{background:var(--amber)}
+.num-content{font-size:13.5px;color:var(--textsub);line-height:1.7}
+.num-content strong{color:var(--navy);display:block;margin-bottom:2px}
+
+/* ── BULLET LIST ── */
+.bul-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.bul-item{display:flex;gap:10px;align-items:flex-start}
+.bul-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:7px}
+.bul-dot.teal{background:var(--teal)}
+.bul-dot.amber{background:var(--amber)}
+.bul-text{font-size:13.5px;color:var(--textsub);line-height:1.7}
+.bul-text strong{color:var(--navy)}
+
+/* ── STEP VISUAL (siklus) ── */
+.siklus{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.sik-item{display:flex;gap:14px;align-items:flex-start}
+.sik-left{display:flex;flex-direction:column;align-items:center;width:38px;flex-shrink:0}
+.sik-circle{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:600}
+.sik-circle.teal{background:var(--teal)}
+.sik-circle.amber{background:var(--amber)}
+.sik-circle.purple{background:var(--purple)}
+.sik-line{width:2px;background:var(--border);flex:1;min-height:20px;margin:3px 0}
+.sik-item:last-child .sik-line{display:none}
+.sik-body{padding-bottom:22px}
+.sik-body h4{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.sik-body p{font-size:13px;color:var(--textsub);line-height:1.65}
+.sik-pill{display:inline-block;font-size:10px;padding:2px 9px;border-radius:8px;margin-top:5px;background:var(--bluelt);color:#0c447c;font-weight:500}
+.sik-pill.teal{background:var(--tealt);color:var(--teal)}
+.sik-pill.amber{background:var(--ambert);color:var(--amber)}
+
+/* ── KOMPONEN MODUL CARDS ── */
+.komponen-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.komp-card{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.komp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue)}
+.komp-card.teal::before{background:var(--teal)}
+.komp-card.amber::before{background:var(--amber)}
+.komp-card.purple::before{background:var(--purple)}
+.komp-num{font-size:10px;font-weight:600;color:var(--textmute);letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px}
+.komp-title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.komp-desc{font-size:12.5px;color:var(--textsub);line-height:1.6}
+.komp-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:6px;margin-top:7px;font-weight:500;background:var(--bluelt);color:#0c447c}
+.komp-card.teal .komp-pill{background:var(--tealt);color:var(--teal)}
+.komp-card.amber .komp-pill{background:var(--ambert);color:var(--amber)}
+.komp-card.purple .komp-pill{background:var(--purplet);color:var(--purple)}
+
+/* ── DIMENSI LULUSAN CARDS ── */
+.dimensi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.dim-card{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:13px 14px;text-align:center}
+.dim-icon{font-size:22px;margin-bottom:7px}
+.dim-title{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:4px;line-height:1.35}
+.dim-desc{font-size:11.5px;color:var(--textsub);line-height:1.5}
+
+/* ── CONTOH BOX ── */
+.contoh-box{background:var(--purplet);border-left:4px solid var(--purple);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.contoh-label{font-size:10.5px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.contoh-box p{font-size:13px;color:#2e2a7a;line-height:1.7}
+.contoh-box strong{color:#1e1a5e}
+
+/* ── TEMPLATE BOX ── */
+.template-box{background:var(--white);border:1px solid var(--border);border-radius:10px;margin:20px 0;overflow:hidden}
+.template-header{background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.template-header span{font-size:12px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.3px}
+.template-dots{display:flex;gap:5px}
+.template-dot{width:10px;height:10px;border-radius:50%}
+.template-body{padding:16px}
+.tmpl-row{display:flex;gap:0;border-bottom:0.5px solid var(--borderl);margin-bottom:0}
+.tmpl-row:last-child{border-bottom:none}
+.tmpl-label{font-size:12px;font-weight:600;color:var(--navy);min-width:180px;padding:8px 12px 8px 0;flex-shrink:0;border-right:0.5px solid var(--borderl)}
+.tmpl-value{font-size:12.5px;color:var(--textsub);padding:8px 0 8px 12px;line-height:1.5;flex:1}
+.tmpl-section{font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;padding:8px 0 4px;margin-top:6px;border-top:1.5px solid var(--border)}
+.tmpl-section:first-child{border-top:none;margin-top:0}
+
+/* ── CHECKLIST ── */
+.checklist{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.check-item{display:flex;gap:10px;align-items:flex-start}
+.check-box{width:18px;height:18px;border-radius:4px;background:var(--bluelt);border:1.5px solid var(--bluemed);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;color:var(--blue)}
+.check-text{font-size:13px;color:var(--textsub);line-height:1.6}
+.check-text strong{color:var(--navy)}
+
+/* ── REFERENCES ── */
+.references{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:18px 20px;margin-top:32px}
+.ref-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:0.5px solid var(--borderl)}
+.ref-list{display:flex;flex-direction:column;gap:8px}
+.ref-item{font-size:12.5px;color:var(--textsub);line-height:1.6;padding-left:20px;text-indent:-20px}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:28px 0}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:80px}
+.sb-card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.sb-title{font-size:12.5px;font-weight:500;color:var(--navy);margin-bottom:12px;padding-bottom:9px;border-bottom:0.5px solid var(--borderl)}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-item{font-size:12.5px;color:var(--textsub);padding:5px 8px;border-radius:6px;cursor:pointer;text-decoration:none;display:block;line-height:1.4;transition:all .2s}
+.toc-item:hover{background:var(--bluelt);color:var(--blue)}
+.toc-item.active{background:var(--bluelt);color:var(--blue);font-weight:500}
+.toc-sub{font-size:11.5px;color:var(--textmute);padding:3px 8px 3px 18px;border-radius:6px;display:block;text-decoration:none;transition:all .2s}
+.toc-sub:hover{background:var(--cream);color:var(--textsub)}
+.art-share{display:flex;gap:8px;flex-wrap:wrap}
+.share-btn{flex:1;text-align:center;padding:8px 6px;border-radius:7px;font-size:12px;font-weight:500;text-decoration:none;transition:opacity .2s;cursor:pointer;border:none}
+.share-btn:hover{opacity:.85}
+.sb-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sb-tag{background:var(--cream);border:0.5px solid var(--border);color:var(--textsub);font-size:11.5px;padding:4px 10px;border-radius:16px}
+
+/* ── AUTHOR CARD ── */
+.author-card{background:var(--navy);border-radius:12px;padding:20px;margin-top:32px}
+.ac-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ac-avatar{width:52px;height:52px;border-radius:50%;background:#90caf9;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--navy);flex-shrink:0;border:2px solid rgba(144,202,249,.4)}
+.ac-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#fff}
+.ac-role{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px}
+.ac-bio{font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:14px}
+.ac-links{display:flex;gap:8px}
+.ac-link{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:12px;padding:6px 14px;border-radius:6px;text-decoration:none;border:0.5px solid rgba(255,255,255,.15)}
+.ac-link:hover{background:rgba(255,255,255,.18);color:#fff}
+
+/* ── NAV ARTIKEL ── */
+.art-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.art-nav-item{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color .2s}
+.art-nav-item:hover{border-color:var(--bluemed)}
+.art-nav-label{font-size:10.5px;color:var(--textmute);margin-bottom:4px;font-weight:500;letter-spacing:.5px}
+.art-nav-title{font-size:13px;font-weight:500;color:var(--navy);line-height:1.4}
+.art-nav-item.next{text-align:right}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);padding:32px 32px 18px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:0.5px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:14px}
+.ft-brand strong{font-family:'Playfair Display',serif;font-size:15px;color:#fff}
+.ft-brand p{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none}
+.ft-links a:hover{color:#90caf9}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .art-wrap{grid-template-columns:1fr;padding:0 16px 60px}
+  .sidebar{display:none}
+  .art-hero{padding:36px 16px 0}
+  .art-hero-title{font-size:24px}
+  .nav-links{display:none}
+  .topbar-r{display:none}
+  .art-nav{grid-template-columns:1fr}
+  .breadcrumb,.navbar,.topbar{padding-left:16px;padding-right:16px}
+  .footer{padding:24px 16px 16px}
+  .komponen-grid{grid-template-columns:1fr}
+  .dimensi-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="topbar-l">DR. VEDIA, M.PD. &mdash; PENGAWAS SMA DINAS PENDIDIKAN PROVINSI BANTEN</span>
+  <div class="topbar-r">
+    <a href="#">Portal Dinas</a><a href="#">DAPODIK</a><a href="#">e-Rapor</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+    </div>
+    <div><div class="nb-name">Dr. Vedia, M.Pd.</div><div class="nb-sub">Pengawas SMA &middot; Banten</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="kepengawasan.html">Kepengawasan</a>
+    <a href="artikel.html" class="act">Artikel &amp; Panduan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="galeri.html">Galeri</a>
+  </div>
+  <a href="profil.html#kontak" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Beranda</a><span class="sep">/</span>
+  <a href="artikel.html">Artikel &amp; Panduan</a><span class="sep">/</span>
+  <span>Panduan Penyusunan Modul Ajar dengan Pembelajaran Mendalam 2025</span>
+</div>
+
+<!-- ARTICLE HERO -->
+<div class="art-hero">
+  <div class="hero-inner">
+    <div class="art-cat-tag"><span></span>KURIKULUM MERDEKA 2025 &nbsp;&middot;&nbsp; MODUL AJAR &nbsp;&middot;&nbsp; PANDUAN PRAKTIS</div>
+    <div class="art-hero-title">Panduan Penyusunan Modul Ajar<br>dengan Pembelajaran Mendalam</div>
+    <div class="art-hero-subtitle">Sesuai Regulasi Kurikulum Merdeka Tahun 2025:<br><em>Kokurikuler, Dimensi Lulusan, dan Pendekatan Deep Learning</em></div>
+    <div class="art-meta-bar">
+      <div class="meta-author">
+        <div class="meta-avatar">VD</div>
+        <div>
+          <div class="meta-name">Dr. Vedia, M.Pd.</div>
+          <div class="meta-role">Pengawas SMA &middot; Disdik Prov. Banten</div>
+        </div>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#128197; 4 Mei 2026</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#9200; 18 menit baca</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#128221; Panduan Teknis</div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE BODY -->
+<div class="art-wrap">
+<div class="art-content">
+
+  <!-- ABSTRAK -->
+  <div class="abstract">
+    <div class="abstract-label">Abstrak</div>
+    <p>Panduan ini menyajikan tata cara penyusunan Modul Ajar atau Rencana Pelaksanaan Pembelajaran (RPP) yang sesuai dengan regulasi Kurikulum Merdeka tahun 2025. Perubahan signifikan pada kurikulum ini mencakup penggantian kegiatan Projek Penguatan Profil Pelajar Pancasila (P5) menjadi kegiatan Kokurikuler, serta pergeseran istilah Profil Pelajar Pancasila menjadi Dimensi Lulusan. Panduan ini juga mengintegrasikan pendekatan Pembelajaran Mendalam (<em>Deep Learning</em>) sebagai ruh pedagogis yang harus menjiwai setiap komponen modul ajar. Dilengkapi dengan penjelasan setiap komponen, contoh pengisian, tabel struktur lengkap, dan daftar periksa penyusunan.</p>
+    <div class="keywords"><strong>Kata kunci:</strong> Modul Ajar, RPP, Kurikulum Merdeka 2025, Pembelajaran Mendalam, Kokurikuler, Dimensi Lulusan</div>
+  </div>
+
+  <!-- I. PENDAHULUAN -->
+  <div class="art-section" id="pendahuluan">
+    <div class="art-h1"><span class="sec-num">I</span> Pendahuluan: Arah Baru Kurikulum Merdeka 2025</div>
+    <p class="art-p">Kurikulum Merdeka yang bergulir sejak 2022 terus mengalami penyempurnaan. Tahun 2025 menandai babak baru dengan dua perubahan regulasi yang paling berdampak langsung pada perangkat pembelajaran guru: pertama, penggantian nama dan paradigma kegiatan P5 menjadi <strong>Kokurikuler</strong>; dan kedua, penggantian istilah Profil Pelajar Pancasila menjadi <strong>Dimensi Lulusan</strong> sebagai acuan pembentukan karakter peserta didik.</p>
+    <p class="art-p">Di sisi pedagogis, Kurikulum Merdeka 2025 secara tegas mendorong implementasi <strong>Pembelajaran Mendalam</strong> (<em>Deep Learning</em>)&mdash;sebuah pendekatan yang menuntut guru merancang pengalaman belajar yang tidak sekadar mentransfer informasi, tetapi membangun pemahaman bermakna, kemampuan berpikir kritis, kreativitas, dan karakter secara terintegrasi.</p>
+
+    <div class="reg-box">
+      <div class="reg-box-title">&#128204; Dasar Regulasi</div>
+      <p>Perubahan ini mengacu pada:</p>
+      <ul>
+        <li>Permendikbudristek No. 12 Tahun 2024 tentang Kurikulum pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah</li>
+        <li>Keputusan Kepala BSKAP No. 009 Tahun 2025 tentang Dimensi, Elemen, dan Subelemen Kurikulum Merdeka</li>
+        <li>Panduan Implementasi Kurikulum Merdeka Tahun 2025, Kemendikbudristek</li>
+        <li>Panduan Pembelajaran Mendalam (<em>Deep Learning</em>) untuk Satuan Pendidikan, 2024&ndash;2025</li>
+      </ul>
+    </div>
+
+    <p class="art-p">Panduan ini disusun untuk membantu guru, terutama di jenjang SMA, menyesuaikan Modul Ajar atau RPP mereka agar selaras dengan regulasi terbaru sekaligus mengintegrasikan prinsip Pembelajaran Mendalam dalam setiap tahapan perencanaan.</p>
+  </div>
+
+  <!-- II. PERUBAHAN REGULASI -->
+  <div class="art-section" id="perubahan">
+    <div class="art-h1"><span class="sec-num">II</span> Perubahan Regulasi yang Perlu Dipahami Guru</div>
+
+    <div class="art-h2">2.1 Dari P5 ke Kokurikuler</div>
+    <p class="art-p">Projek Penguatan Profil Pelajar Pancasila (P5) yang selama ini dikenal sebagai kegiatan berbasis projek di luar jam intrakurikuler kini resmi berganti nama dan diperluas cakupannya menjadi <strong>Kegiatan Kokurikuler</strong>. Perubahan ini bukan sekadar pergantian nama&mdash;ia membawa pergeseran paradigma yang cukup mendasar.</p>
+
+    <table class="comp-table">
+      <thead><tr><th>Aspek</th><th>P5 (Sebelum 2025)</th><th>Kokurikuler (2025)</th></tr></thead>
+      <tbody>
+        <tr><td>Nama resmi</td><td>Projek Penguatan Profil Pelajar Pancasila</td><td>Kegiatan Kokurikuler</td></tr>
+        <tr><td>Sifat kegiatan</td><td>Berbasis projek kolaboratif lintas mapel</td><td>Dapat berbasis projek, pengabdian masyarakat, eksplorasi budaya, atau kegiatan bermakna lainnya</td></tr>
+        <tr><td>Acuan karakter</td><td>Profil Pelajar Pancasila (6 dimensi)</td><td>Dimensi Lulusan (disesuaikan)</td></tr>
+        <tr><td>Alokasi waktu</td><td>20&ndash;30% dari total JP per tahun</td><td>Disesuaikan per jenjang, minimal 20% JP</td></tr>
+        <tr><td>Tema</td><td>Tema tertentu yang ditetapkan BSKAP</td><td>Tema lebih fleksibel, kontekstual, dan dapat dikembangkan satuan pendidikan</td></tr>
+        <tr><td>Posisi dalam struktur</td><td>Terpisah dari intrakurikuler</td><td>Terintegrasi dan sinergis dengan intrakurikuler</td></tr>
+        <tr><td>Dokumentasi</td><td>Modul Projek P5</td><td>Modul Kokurikuler (format lebih fleksibel)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="update-box">
+      <div class="update-box-title">&#9989; Implikasi bagi Guru</div>
+      <p>Dalam Modul Ajar, kolom yang sebelumnya diisi &ldquo;Relevansi dengan P5&rdquo; atau &ldquo;Penguatan Profil Pelajar Pancasila&rdquo; kini diganti menjadi <strong>&ldquo;Relevansi dengan Kegiatan Kokurikuler&rdquo;</strong> dan <strong>&ldquo;Dimensi Lulusan yang Dikembangkan&rdquo;</strong>. Guru tidak lagi hanya merujuk pada tema P5, tetapi menjelaskan bagaimana mata pelajaran mereka berkontribusi pada kegiatan kokurikuler yang lebih luas.</p>
+    </div>
+
+    <div class="art-h2">2.2 Dari Profil Pelajar Pancasila ke Dimensi Lulusan</div>
+    <p class="art-p">Perubahan kedua yang signifikan adalah penggantian istilah <strong>Profil Pelajar Pancasila</strong> menjadi <strong>Dimensi Lulusan</strong>. Secara substantif, nilai-nilai yang ingin dibentuk tetap berlandaskan Pancasila dan cita-cita pendidikan nasional, namun kerangka dan penjabaran dimensinya mengalami pembaruan untuk lebih selaras dengan kebutuhan abad ke-21 dan konteks lokal yang beragam.</p>
+
+    <div class="dimensi-grid">
+      <div class="dim-card">
+        <div class="dim-icon">&#127757;</div>
+        <div class="dim-title">Beriman &amp; Bertakwa</div>
+        <div class="dim-desc">Berakhlak mulia, menghayati ajaran agama dan kepercayaannya dalam kehidupan sehari-hari</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-icon">&#129309;</div>
+        <div class="dim-title">Berkebinekaan Global</div>
+        <div class="dim-desc">Menghargai keberagaman budaya, terbuka terhadap perspektif dunia namun berakar pada identitas bangsa</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-icon">&#129309;</div>
+        <div class="dim-title">Bergotong Royong</div>
+        <div class="dim-desc">Berkolaborasi, bersinergi, dan peduli terhadap sesama serta lingkungan sekitarnya</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-icon">&#128161;</div>
+        <div class="dim-title">Mandiri</div>
+        <div class="dim-desc">Memiliki inisiatif, regulasi diri, dan kemampuan mengelola proses belajarnya sendiri</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-icon">&#128300;</div>
+        <div class="dim-title">Bernalar Kritis</div>
+        <div class="dim-desc">Mengolah informasi secara kritis, reflektif, dan mengambil keputusan berdasarkan bukti</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-icon">&#127775;</div>
+        <div class="dim-title">Kreatif</div>
+        <div class="dim-desc">Menghasilkan gagasan, karya, dan tindakan orisinal yang bermakna dan berdampak</div>
+      </div>
+    </div>
+
+    <div class="reg-box" style="background:var(--redlt);border-color:#e07070;border-left-color:var(--red)">
+      <div class="reg-box-title" style="color:var(--red)">&#9888; Catatan Penting</div>
+      <p style="color:#5a1010">Dalam Modul Ajar yang disusun mulai tahun ajaran 2025/2026, istilah <strong>&ldquo;Profil Pelajar Pancasila&rdquo;</strong> tidak lagi digunakan pada kolom identitas maupun tubuh modul. Gantinya adalah <strong>&ldquo;Dimensi Lulusan&rdquo;</strong>. Penggunaan istilah lama dapat mengindikasikan bahwa modul belum diperbarui sesuai regulasi terkini.</p>
+    </div>
+  </div>
+
+  <!-- III. PEMBELAJARAN MENDALAM -->
+  <div class="art-section" id="deeplearning">
+    <div class="art-h1"><span class="sec-num">III</span> Pembelajaran Mendalam: Ruh Pedagogis Kurikulum Merdeka 2025</div>
+    <p class="art-p">Pembelajaran Mendalam (<em>Deep Learning</em>) bukan nama metode atau model pembelajaran tertentu. Ia adalah <em>orientasi pedagogis</em>&mdash;cara berpikir tentang tujuan dan kualitas belajar&mdash;yang harus menjiwai setiap keputusan perancangan pembelajaran, dari tujuan hingga asesmen.</p>
+
+    <div class="pullquote">
+      <p>Pembelajaran Mendalam bukan tentang lebih banyak materi atau lebih sulit soal. Ia tentang memberi murid pengalaman belajar yang mengubah cara mereka memahami dunia.</p>
+    </div>
+
+    <div class="art-h2">3.1 Tiga Pilar Pembelajaran Mendalam</div>
+
+    <div class="siklus">
+      <div class="sik-item">
+        <div class="sik-left"><div class="sik-circle teal">M</div><div class="sik-line"></div></div>
+        <div class="sik-body">
+          <h4>Mindful &mdash; Penuh Kesadaran</h4>
+          <p>Murid hadir sepenuhnya dalam proses belajar, menyadari apa yang mereka pelajari dan mengapa hal itu bermakna. Guru merancang pembelajaran yang relevan dengan kehidupan nyata murid, membangun rasa ingin tahu yang autentik, dan menciptakan ruang aman untuk bertanya dan berpendapat.</p>
+          <span class="sik-pill teal">Strategi: Kontekstualisasi, Pertanyaan Esensial, Koneksi Pribadi</span>
+        </div>
+      </div>
+      <div class="sik-item">
+        <div class="sik-left"><div class="sik-circle amber">M</div><div class="sik-line"></div></div>
+        <div class="sik-body">
+          <h4>Meaningful &mdash; Bermakna</h4>
+          <p>Murid membangun pemahaman yang terhubung dengan pengetahuan sebelumnya, bukan sekadar menghafal fakta. Aktivitas pembelajaran dirancang agar murid dapat menjelaskan, mengaplikasikan, dan mentransfer konsep ke situasi baru&mdash;bukan hanya mengulangi apa yang disampaikan guru.</p>
+          <span class="sik-pill amber">Strategi: Inquiry, Problem-Based Learning, Elaborasi Konsep</span>
+        </div>
+      </div>
+      <div class="sik-item">
+        <div class="sik-left"><div class="sik-circle purple">M</div></div>
+        <div class="sik-body">
+          <h4>Joyful &mdash; Menyenangkan</h4>
+          <p>Belajar yang bermakna tidak harus berat. Ketika murid mengalami kegembiraan menemukan sesuatu yang baru, rasa puas ketika memecahkan masalah, dan kebanggaan atas karya mereka sendiri&mdash;itulah joyful learning. Guru merancang pengalaman belajar yang membangkitkan emosi positif tanpa mengorbankan kedalaman.</p>
+          <span class="sik-pill" style="background:var(--purplet);color:var(--purple)">Strategi: Gamifikasi Bermakna, Proyek Autentik, Pilihan Murid</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-h2">3.2 Pembelajaran Mendalam vs. Pembelajaran Permukaan</div>
+
+    <table class="comp-table">
+      <thead><tr><th>Aspek</th><th>Pembelajaran Permukaan</th><th>Pembelajaran Mendalam</th></tr></thead>
+      <tbody>
+        <tr><td>Fokus</td><td>Penyelesaian materi, ketuntasan silabus</td><td>Pemahaman konseptual yang bertahan lama</td></tr>
+        <tr><td>Peran murid</td><td>Penerima pasif informasi</td><td>Pembangun aktif pengetahuan</td></tr>
+        <tr><td>Pertanyaan dominan</td><td>&ldquo;Apa?&rdquo; &mdash; fakta dan definisi</td><td>&ldquo;Mengapa? Bagaimana? Lalu apa?&rdquo;</td></tr>
+        <tr><td>Asesmen</td><td>Tes objektif, hafalan, ulangan harian</td><td>Kinerja, portofolio, refleksi, projek</td></tr>
+        <tr><td>Transfer belajar</td><td>Terbatas pada konteks yang diajarkan</td><td>Mampu diterapkan pada situasi baru</td></tr>
+        <tr><td>Hubungan antar konsep</td><td>Terisolasi, per bab per topik</td><td>Terhubung lintas konsep dan disiplin ilmu</td></tr>
+        <tr><td>Dampak jangka panjang</td><td>Mudah terlupakan setelah ujian</td><td>Membangun pola pikir dan kebiasaan belajar</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-h2">3.3 Cara Mengintegrasikan Pembelajaran Mendalam dalam Modul Ajar</div>
+    <p class="art-p">Pembelajaran Mendalam bukan komponen tambahan yang disisipkan di akhir modul. Ia harus menjiwai seluruh bagian&mdash;dari rumusan tujuan pembelajaran hingga rancangan asesmen. Berikut adalah titik-titik integrasi utama:</p>
+
+    <div class="info-box">
+      <div class="info-box-title">Titik Integrasi Pembelajaran Mendalam dalam Modul Ajar</div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Tujuan Pembelajaran:</strong> Rumuskan dengan kata kerja yang menuntut pemrosesan tinggi (menganalisis, mengevaluasi, menciptakan, menjelaskan hubungan, membandingkan implikasi)</div></div>
+        <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Pertanyaan Pemantik:</strong> Gunakan pertanyaan esensial yang tidak memiliki satu jawaban benar&mdash;pertanyaan yang memancing murid berpikir dan berdebat</div></div>
+        <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Kegiatan Inti:</strong> Rancang aktivitas yang mendorong murid mengonstruksi, mengeksplorasi, dan mengomunikasikan pemahaman&mdash;bukan sekadar menyimak dan mencatat</div></div>
+        <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Asesmen:</strong> Gunakan asesmen formatif yang mendorong refleksi dan asesmen sumatif yang mengukur kemampuan transfer, bukan sekadar reproduksi</div></div>
+        <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Koneksi Kokurikuler:</strong> Tunjukkan secara eksplisit bagaimana konsep yang dipelajari terhubung dengan kegiatan kokurikuler dan kehidupan nyata</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IV. KOMPONEN MODUL AJAR -->
+  <div class="art-section" id="komponen">
+    <div class="art-h1"><span class="sec-num">IV</span> Komponen Modul Ajar Kurikulum Merdeka 2025</div>
+    <p class="art-p">Modul Ajar dalam Kurikulum Merdeka 2025 terdiri dari dua kelompok besar komponen: <strong>Identitas dan Informasi Umum</strong>, serta <strong>Komponen Inti</strong> yang berisi substansi perencanaan pembelajaran. Berikut adalah penjelasan setiap komponen beserta panduan pengisiannya.</p>
+
+    <div class="art-h2">4.1 Identitas dan Informasi Umum</div>
+
+    <div class="komponen-grid">
+      <div class="komp-card">
+        <div class="komp-num">Komponen 01</div>
+        <div class="komp-title">Identitas Modul</div>
+        <div class="komp-desc">Nama penyusun, institusi, tahun penyusunan, jenjang sekolah, kelas, alokasi waktu (JP &times; menit per JP), dan mata pelajaran.</div>
+        <div class="komp-pill">Wajib</div>
+      </div>
+      <div class="komp-card">
+        <div class="komp-num">Komponen 02</div>
+        <div class="komp-title">Fase Capaian Pembelajaran</div>
+        <div class="komp-desc">Fase A s.d. F sesuai jenjang. SMA kelas X berada di Fase E, kelas XI&ndash;XII berada di Fase F. Tuliskan juga Capaian Pembelajaran (CP) yang relevan.</div>
+        <div class="komp-pill">Wajib</div>
+      </div>
+      <div class="komp-card teal">
+        <div class="komp-num">Komponen 03</div>
+        <div class="komp-title">Dimensi Lulusan</div>
+        <div class="komp-desc">Pilih 1&ndash;3 dimensi lulusan yang paling relevan dengan konteks pembelajaran. Sertakan elemen spesifik, bukan hanya nama dimensinya. <em>(Menggantikan kolom Profil Pelajar Pancasila)</em></div>
+        <div class="komp-pill teal">Diperbarui 2025</div>
+      </div>
+      <div class="komp-card teal">
+        <div class="komp-num">Komponen 04</div>
+        <div class="komp-title">Relevansi Kokurikuler</div>
+        <div class="komp-desc">Jelaskan keterkaitan topik/kompetensi dalam modul ini dengan kegiatan kokurikuler yang sedang atau akan dilaksanakan. <em>(Menggantikan kolom Relevansi P5)</em></div>
+        <div class="komp-pill teal">Diperbarui 2025</div>
+      </div>
+      <div class="komp-card amber">
+        <div class="komp-num">Komponen 05</div>
+        <div class="komp-title">Pendekatan Pembelajaran</div>
+        <div class="komp-desc">Cantumkan pendekatan utama yang digunakan, termasuk penegasan bahwa modul ini mengintegrasikan prinsip Pembelajaran Mendalam (Mindful, Meaningful, Joyful).</div>
+        <div class="komp-pill amber">Direkomendasikan</div>
+      </div>
+      <div class="komp-card amber">
+        <div class="komp-num">Komponen 06</div>
+        <div class="komp-title">Sarana &amp; Prasarana</div>
+        <div class="komp-desc">Daftar alat, bahan, dan sumber belajar yang dibutuhkan. Sertakan alternatif jika fasilitas terbatas agar modul dapat digunakan di berbagai konteks sekolah.</div>
+        <div class="komp-pill amber">Direkomendasikan</div>
+      </div>
+    </div>
+
+    <div class="art-h2">4.2 Komponen Inti Modul Ajar</div>
+    <p class="art-p">Komponen inti adalah jantung dari Modul Ajar. Di sinilah keputusan-keputusan pedagogis yang paling menentukan kualitas pembelajaran dirumuskan secara konkret.</p>
+
+    <div class="komponen-grid">
+      <div class="komp-card">
+        <div class="komp-num">Komponen 07</div>
+        <div class="komp-title">Tujuan Pembelajaran</div>
+        <div class="komp-desc">Dirumuskan dari Capaian Pembelajaran menjadi tujuan yang spesifik, terukur, dan dapat diamati. Gunakan kata kerja operasional Taksonomi Bloom yang menuntut pemrosesan tinggi sesuai prinsip Pembelajaran Mendalam.</div>
+        <div class="komp-pill">Wajib &middot; Kunci</div>
+      </div>
+      <div class="komp-card">
+        <div class="komp-num">Komponen 08</div>
+        <div class="komp-title">Pemahaman Bermakna</div>
+        <div class="komp-desc">Pernyataan besar yang ingin dipahami murid secara mendalam setelah pembelajaran selesai. Bukan tujuan teknis, melainkan <em>big idea</em> yang menjelaskan mengapa konsep ini penting dalam kehidupan.</div>
+        <div class="komp-pill">Wajib &middot; Kunci</div>
+      </div>
+      <div class="komp-card amber">
+        <div class="komp-num">Komponen 09</div>
+        <div class="komp-title">Pertanyaan Pemantik</div>
+        <div class="komp-desc">1&ndash;3 pertanyaan esensial yang membuka rasa ingin tahu dan memfokuskan eksplorasi murid. Pertanyaan yang baik tidak dapat dijawab dengan &ldquo;ya&rdquo; atau &ldquo;tidak&rdquo; dan tidak memiliki satu jawaban tunggal yang benar.</div>
+        <div class="komp-pill amber">Kunci Deep Learning</div>
+      </div>
+      <div class="komp-card amber">
+        <div class="komp-num">Komponen 10</div>
+        <div class="komp-title">Kegiatan Pembelajaran</div>
+        <div class="komp-desc">Urutan aktivitas yang terstruktur: Pendahuluan (apersepsi, pemantik), Kegiatan Inti (eksplorasi, elaborasi, konfirmasi), dan Penutup (refleksi, konsolidasi). Setiap tahap harus mencerminkan prinsip Pembelajaran Mendalam.</div>
+        <div class="komp-pill amber">Wajib &middot; Terpanjang</div>
+      </div>
+      <div class="komp-card teal">
+        <div class="komp-num">Komponen 11</div>
+        <div class="komp-title">Asesmen</div>
+        <div class="komp-desc">Mencakup asesmen diagnostik (awal), formatif (selama proses), dan sumatif (akhir). Setiap jenis asesmen disertai instrumen, rubrik, atau panduan pengamatan yang relevan dengan tujuan pembelajaran.</div>
+        <div class="komp-pill teal">Wajib &middot; Tiga Jenis</div>
+      </div>
+      <div class="komp-card teal">
+        <div class="komp-num">Komponen 12</div>
+        <div class="komp-title">Pengayaan &amp; Remedial</div>
+        <div class="komp-desc">Rancangan tindak lanjut bagi murid yang telah mencapai tujuan (pengayaan) dan bagi yang belum (remedial). Harus bersifat diferensiasi&mdash;tidak sekadar mengulang materi yang sama dengan cara yang sama.</div>
+        <div class="komp-pill teal">Wajib</div>
+      </div>
+    </div>
+
+    <div class="komponen-grid" style="grid-template-columns:1fr">
+      <div class="komp-card purple">
+        <div class="komp-num">Komponen 13 &mdash; Opsional namun Sangat Direkomendasikan</div>
+        <div class="komp-title">Refleksi Guru</div>
+        <div class="komp-desc">Ruang bagi guru untuk mencatat evaluasi pasca-pembelajaran: apa yang berjalan baik, apa yang perlu diperbaiki, bagaimana respons murid terhadap aktivitas yang dirancang, dan apa yang akan dilakukan berbeda di pertemuan atau siklus berikutnya. Ini adalah komponen yang mencerminkan guru sebagai pemelajar sepanjang hayat.</div>
+        <div class="komp-pill" style="background:var(--purplet);color:var(--purple)">Khas Pembelajaran Mendalam</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V. PANDUAN PER KOMPONEN -->
+  <div class="art-section" id="panduan">
+    <div class="art-h1"><span class="sec-num">V</span> Panduan Pengisian Setiap Komponen</div>
+
+    <div class="art-h2">5.1 Merumuskan Tujuan Pembelajaran yang Menuntut Pemikiran Mendalam</div>
+    <p class="art-p">Tujuan Pembelajaran (TP) yang baik dalam konteks Pembelajaran Mendalam harus melampaui level hapalan dan pemahaman sederhana. Gunakan kata kerja dari level kognitif tinggi Taksonomi Bloom untuk memastikan tujuan mendorong pemrosesan mendalam.</p>
+
+    <table class="full-table">
+      <thead><tr><th>Level Kognitif</th><th>Kata Kerja yang Direkomendasikan</th><th>Contoh dalam TP</th></tr></thead>
+      <tbody>
+        <tr><td>Mengingat (C1)</td><td>Mengidentifikasi, menyebutkan, mendaftar</td><td><em>Cukup sebagai pengantar; hindari sebagai tujuan utama</em></td></tr>
+        <tr><td>Memahami (C2)</td><td>Menjelaskan, merangkum, menginterpretasikan</td><td>&ldquo;Menjelaskan keterkaitan antara konsep X dan fenomena Y&rdquo;</td></tr>
+        <tr><td>Mengaplikasikan (C3)</td><td>Menggunakan, menerapkan, memecahkan</td><td>&ldquo;Menerapkan konsep X untuk memecahkan masalah kontekstual&rdquo;</td></tr>
+        <tr><td>Menganalisis (C4)</td><td>Membandingkan, membedakan, mengurai, menelaah</td><td>&ldquo;Menganalisis faktor-faktor yang mempengaruhi Y berdasarkan data&rdquo;</td></tr>
+        <tr><td>Mengevaluasi (C5)</td><td>Menilai, mempertimbangkan, membuktikan</td><td>&ldquo;Mengevaluasi efektivitas solusi yang diajukan dengan menggunakan kriteria tertentu&rdquo;</td></tr>
+        <tr><td>Mencipta (C6)</td><td>Merancang, mengembangkan, menciptakan, menyusun</td><td>&ldquo;Merancang proposal solusi inovatif untuk permasalahan X di lingkungan sekitar&rdquo;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="contoh-box">
+      <div class="contoh-label">&#128196; Contoh Rumusan Tujuan Pembelajaran</div>
+      <p><strong>Mata Pelajaran:</strong> Biologi Kelas XI &middot; Topik: Sistem Imun</p><br>
+      <p><strong>Kurang tepat (hanya level C1&ndash;C2):</strong><br>&ldquo;Murid dapat menyebutkan komponen sistem imun dan menjelaskan fungsinya.&rdquo;</p><br>
+      <p><strong>Lebih baik (level C4&ndash;C5):</strong><br>&ldquo;Murid dapat menganalisis mekanisme respons imun terhadap patogen tertentu dan mengevaluasi faktor gaya hidup yang mempengaruhi efektivitasnya, sehingga mampu membuat keputusan berbasis bukti terkait kesehatan diri.&rdquo;</p>
+    </div>
+
+    <div class="art-h2">5.2 Menyusun Pemahaman Bermakna (<em>Enduring Understanding</em>)</div>
+    <p class="art-p">Pemahaman Bermakna menjawab pertanyaan: <em>&ldquo;Jika murid hanya mengingat satu hal penting dari pembelajaran ini sepuluh tahun kemudian, apa yang seharusnya mereka ingat?&rdquo;</em> Ini bukan ringkasan materi&mdash;ini adalah <em>big idea</em> yang menghubungkan konsep spesifik dengan makna yang lebih luas.</p>
+
+    <div class="info-box">
+      <div class="info-box-title">Ciri Pemahaman Bermakna yang Baik</div>
+      <div class="info-list">
+        <div class="info-item"><div class="info-dot"></div><div class="info-text">Dinyatakan sebagai kalimat penuh (bukan frase atau topik), yang mengandung klaim yang dapat diperdebatkan</div></div>
+        <div class="info-item"><div class="info-dot"></div><div class="info-text">Relevan dengan kehidupan nyata dan lebih luas dari sekedar isi pelajaran</div></div>
+        <div class="info-item"><div class="info-dot"></div><div class="info-text">Dapat bertahan melampaui satu pertemuan dan bahkan satu tahun ajaran</div></div>
+        <div class="info-item"><div class="info-dot"></div><div class="info-text">Menjembatani konten mata pelajaran dengan Dimensi Lulusan yang dikembangkan</div></div>
+      </div>
+    </div>
+
+    <div class="contoh-box">
+      <div class="contoh-label">&#128196; Contoh Pemahaman Bermakna</div>
+      <p><strong>Mapel Sejarah, Topik: Pergerakan Nasional</strong><br><em>&ldquo;Perubahan sosial yang bermakna lahir dari kesadaran kolektif, bukan sekadar kekuatan individu&mdash;dan pemahaman tentang sejarah memungkinkan kita mengenali pola yang sama dalam tantangan masa kini.&rdquo;</em></p><br>
+      <p><strong>Mapel Matematika, Topik: Fungsi Kuadrat</strong><br><em>&ldquo;Matematika bukan sekadar alat hitung&mdash;ia adalah bahasa untuk mendeskripsikan pola dan hubungan dalam dunia nyata, memungkinkan kita memprediksi dan membuat keputusan yang lebih baik.&rdquo;</em></p>
+    </div>
+
+    <div class="art-h2">5.3 Merancang Pertanyaan Pemantik yang Efektif</div>
+    <p class="art-p">Pertanyaan Pemantik yang baik tidak sekadar membuka pelajaran&mdash;ia menjadi benang merah yang mengikat seluruh sesi pembelajaran. Murid harus merasakan bahwa seluruh aktivitas yang mereka lakukan adalah upaya untuk menjawab pertanyaan besar tersebut.</p>
+
+    <table class="full-table">
+      <thead><tr><th>Ciri Pertanyaan</th><th>Contoh Pertanyaan Lemah</th><th>Contoh Pertanyaan Pemantik Kuat</th></tr></thead>
+      <tbody>
+        <tr><td>Tidak dapat dijawab ya/tidak</td><td>&ldquo;Apakah lingkungan itu penting?&rdquo;</td><td>&ldquo;Seberapa jauh tanggung jawab kita terhadap lingkungan yang tidak kita lihat?&rdquo;</td></tr>
+        <tr><td>Tidak ada satu jawaban benar</td><td>&ldquo;Apa fungsi fotosintesis?&rdquo;</td><td>&ldquo;Apa yang akan terjadi pada peradaban manusia jika tumbuhan kehilangan kemampuan fotosintesis?&rdquo;</td></tr>
+        <tr><td>Relevan dengan kehidupan</td><td>&ldquo;Siapa tokoh-tokoh Reformasi 1998?&rdquo;</td><td>&ldquo;Kapan sebuah gerakan sosial dianggap sah untuk menantang kekuasaan yang ada?&rdquo;</td></tr>
+        <tr><td>Mendorong diskusi dan perspektif berbeda</td><td>&ldquo;Apa itu demokrasi?&rdquo;</td><td>&ldquo;Apakah demokrasi selalu menghasilkan keputusan terbaik untuk masyarakat?&rdquo;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="art-h2">5.4 Merancang Kegiatan Pembelajaran Berbasis Pembelajaran Mendalam</div>
+    <p class="art-p">Kegiatan pembelajaran harus dirancang dalam tiga fase yang saling berkelanjutan:</p>
+
+    <div class="siklus">
+      <div class="sik-item">
+        <div class="sik-left"><div class="sik-circle" style="font-family:'Plus Jakarta Sans';font-size:12px;font-weight:600">1</div><div class="sik-line"></div></div>
+        <div class="sik-body">
+          <h4>Pendahuluan (10&ndash;15% dari total waktu)</h4>
+          <p><strong>Tujuan:</strong> Mengaktifkan pengetahuan awal, membangkitkan rasa ingin tahu, dan menetapkan tujuan belajar bersama.</p>
+          <p style="margin-top:6px"><strong>Aktivitas yang disarankan:</strong> Apersepsi kontekstual (berita, video pendek, artefak), pertanyaan pemantik lisan, brainstorming awal, atau asesmen diagnostik singkat (2&ndash;3 menit). Hindari pembukaan yang hanya meminta murid membuka buku dan mencatat tujuan pembelajaran.</p>
+          <span class="sik-pill">Mindful: Hadirkan murid secara penuh</span>
+        </div>
+      </div>
+      <div class="sik-item">
+        <div class="sik-left"><div class="sik-circle teal" style="font-family:'Plus Jakarta Sans';font-size:12px;font-weight:600">2</div><div class="sik-line"></div></div>
+        <div class="sik-body">
+          <h4>Kegiatan Inti (70&ndash;75% dari total waktu)</h4>
+          <p><strong>Tujuan:</strong> Membangun pemahaman melalui eksplorasi aktif, elaborasi, dan diskusi.</p>
+          <p style="margin-top:6px"><strong>Struktur yang disarankan:</strong></p>
+          <div class="bul-list" style="margin-top:8px">
+            <div class="bul-item"><div class="bul-dot teal"></div><div class="bul-text"><strong>Eksplorasi:</strong> Murid berinteraksi langsung dengan materi/sumber belajar. Bisa melalui inquiry, eksperimen, analisis teks, atau studi kasus</div></div>
+            <div class="bul-item"><div class="bul-dot teal"></div><div class="bul-text"><strong>Elaborasi:</strong> Murid mengolah, menghubungkan, dan mengomunikasikan temuan. Bisa melalui diskusi kelompok, presentasi, debat, atau pembuatan produk</div></div>
+            <div class="bul-item"><div class="bul-dot teal"></div><div class="bul-text"><strong>Konfirmasi:</strong> Guru memfasilitasi penguatan dan koreksi konseptual&mdash;bukan ceramah panjang, melainkan klarifikasi berbasis temuan murid</div></div>
+          </div>
+          <span class="sik-pill teal">Meaningful: Bangun pemahaman mendalam</span>
+        </div>
+      </div>
+      <div class="sik-item">
+        <div class="sik-left"><div class="sik-circle amber" style="font-family:'Plus Jakarta Sans';font-size:12px;font-weight:600">3</div></div>
+        <div class="sik-body">
+          <h4>Penutup (15% dari total waktu)</h4>
+          <p><strong>Tujuan:</strong> Mengonsolidasi pemahaman, mendorong refleksi, dan menyiapkan koneksi ke pertemuan berikutnya.</p>
+          <p style="margin-top:6px"><strong>Aktivitas yang disarankan:</strong> Exit ticket, jurnal refleksi singkat (2&ndash;3 menit), 3-2-1 (3 hal yang dipelajari, 2 pertanyaan yang muncul, 1 hal yang ingin dijelajahi), atau ringkasan kolaboratif. Hindari penutup yang hanya berisi &ldquo;Kesimpulan: jadi hari ini kita telah mempelajari...&rdquo; yang disampaikan guru secara monolog.</p>
+          <span class="sik-pill amber">Joyful: Akhiri dengan rasa berhasil dan penasaran</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-h2">5.5 Merancang Asesmen Tiga Jenis</div>
+
+    <table class="full-table">
+      <thead><tr><th>Jenis Asesmen</th><th>Waktu</th><th>Tujuan</th><th>Contoh Instrumen</th></tr></thead>
+      <tbody>
+        <tr><td>Asesmen Diagnostik</td><td>Sebelum pembelajaran dimulai</td><td>Memetakan pengetahuan awal, miskonsepsi, dan kebutuhan belajar murid</td><td>Pertanyaan lisan/tulisan pendek, kuis awal, mind mapping awal</td></tr>
+        <tr><td>Asesmen Formatif</td><td>Selama proses pembelajaran berlangsung</td><td>Memantau perkembangan belajar dan memberikan umpan balik segera untuk penyesuaian pembelajaran</td><td>Observasi diskusi, exit ticket, refleksi jurnal, pertanyaan lisan, tugas pendek</td></tr>
+        <tr><td>Asesmen Sumatif</td><td>Setelah unit/periode pembelajaran selesai</td><td>Mengukur ketercapaian tujuan pembelajaran dan memberikan data untuk pelaporan</td><td>Projek, presentasi, esai argumentatif, unjuk kerja, portofolio</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pullquote">
+      <p>Asesmen dalam Pembelajaran Mendalam bukan tentang menangkap murid yang tidak tahu. Ia adalah cermin yang membantu murid dan guru sama-sama memahami sejauh mana pemahaman telah terbentuk.</p>
+    </div>
+
+    <div class="art-h2">5.6 Mengisi Kolom Dimensi Lulusan (Menggantikan Profil Pelajar Pancasila)</div>
+    <p class="art-p">Dalam mengisi kolom Dimensi Lulusan, guru tidak cukup hanya menuliskan nama dimensinya. Harus ada penjelasan spesifik tentang <em>elemen</em> mana dari dimensi tersebut yang dikembangkan dan <em>melalui aktivitas apa</em> pengembangan itu terjadi.</p>
+
+    <div class="contoh-box">
+      <div class="contoh-label">&#128196; Contoh Pengisian Dimensi Lulusan</div>
+      <p><strong>Kurang tepat:</strong><br>&ldquo;Dimensi Lulusan: Bernalar Kritis dan Kreatif&rdquo;</p><br>
+      <p><strong>Tepat dan bermakna:</strong><br>&ldquo;<strong>Bernalar Kritis</strong> &mdash; Elemen: Menganalisis dan mengevaluasi penalaran. Murid menganalisis data primer dari dua sumber yang berbeda perspektif dan mengevaluasi validitas argumen yang disajikan masing-masing sumber melalui aktivitas debat terstruktur.</p>
+      <p style="margin-top:8px"><strong>Kreatif</strong> &mdash; Elemen: Menghasilkan gagasan yang orisinal. Murid merancang solusi inovatif untuk permasalahan kontekstual yang disajikan dalam studi kasus akhir unit dan mengomunikasikannya dalam format infografis.&rdquo;</p>
+    </div>
+
+    <div class="art-h2">5.7 Mengisi Kolom Relevansi Kokurikuler</div>
+    <p class="art-p">Kolom ini menjelaskan secara eksplisit bagaimana materi dalam Modul Ajar ini berkontribusi pada atau menerima kontribusi dari kegiatan Kokurikuler yang dilaksanakan di satuan pendidikan. Ini bukan formalitas&mdash;ia adalah wujud nyata dari integrasi kurikulum.</p>
+
+    <div class="contoh-box">
+      <div class="contoh-label">&#128196; Contoh Pengisian Relevansi Kokurikuler</div>
+      <p><strong>Mapel:</strong> Bahasa Indonesia Kelas XI, Topik: Teks Argumentasi<br><strong>Kegiatan Kokurikuler yang sedang berlangsung:</strong> Eksplorasi Isu Sosial-Lingkungan di Komunitas Sekitar</p><br>
+      <p>&ldquo;Kompetensi menulis teks argumentasi yang dibangun dalam modul ini secara langsung mendukung kegiatan kokurikuler eksplorasi isu lingkungan. Murid akan menggunakan keterampilan argumentasi mereka untuk menyusun artikel opini atau proposal aksi berdasarkan temuan lapangan dari kegiatan kokurikuler tersebut. Sebaliknya, data dan pengalaman dari kegiatan kokurikuler menyediakan konteks autentik yang memperkaya latihan penulisan argumentasi di kelas.&rdquo;</p>
+    </div>
+  </div>
+
+  <!-- VI. TEMPLATE LENGKAP -->
+  <div class="art-section" id="template">
+    <div class="art-h1"><span class="sec-num">VI</span> Template Struktur Modul Ajar Kurikulum Merdeka 2025</div>
+    <p class="art-p">Berikut adalah template lengkap struktur Modul Ajar yang sudah disesuaikan dengan regulasi Kurikulum Merdeka 2025, termasuk pembaruan pada komponen Dimensi Lulusan dan Kokurikuler, serta integrasi Pembelajaran Mendalam.</p>
+
+    <div class="template-box">
+      <div class="template-header">
+        <div class="template-dots">
+          <div class="template-dot" style="background:#ef5350"></div>
+          <div class="template-dot" style="background:#ffb300"></div>
+          <div class="template-dot" style="background:#66bb6a"></div>
+        </div>
+        <span>TEMPLATE MODUL AJAR — KURIKULUM MERDEKA 2025</span>
+      </div>
+      <div class="template-body">
+        <div class="tmpl-section">A. IDENTITAS MODUL</div>
+        <div class="tmpl-row"><div class="tmpl-label">Nama Penyusun</div><div class="tmpl-value">___________________________</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Satuan Pendidikan</div><div class="tmpl-value">___________________________</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Mata Pelajaran</div><div class="tmpl-value">___________________________</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Fase / Kelas</div><div class="tmpl-value">Fase ___ / Kelas ___</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Tahun Pelajaran</div><div class="tmpl-value">2025 / 2026</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Alokasi Waktu</div><div class="tmpl-value">___ JP × ___ menit = ___ menit</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Jumlah Pertemuan</div><div class="tmpl-value">___ pertemuan</div></div>
+
+        <div class="tmpl-section">B. CAPAIAN PEMBELAJARAN &amp; TUJUAN</div>
+        <div class="tmpl-row"><div class="tmpl-label">Capaian Pembelajaran (CP)</div><div class="tmpl-value">[Tuliskan CP relevan dari dokumen resmi Kemendikbud]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Tujuan Pembelajaran (TP)</div><div class="tmpl-value">[Rumuskan 2&ndash;4 TP menggunakan kata kerja kognitif tinggi C4&ndash;C6]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Pemahaman Bermakna</div><div class="tmpl-value">[Pernyataan big idea yang menjadi muara pembelajaran]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Pertanyaan Pemantik</div><div class="tmpl-value">[1&ndash;3 pertanyaan esensial yang terbuka dan memancing eksplorasi]</div></div>
+
+        <div class="tmpl-section">C. PROFIL PESERTA DIDIK &amp; DIFERENSIASI</div>
+        <div class="tmpl-row"><div class="tmpl-label">Target Peserta Didik</div><div class="tmpl-value">Reguler / Berkebutuhan khusus / Pencapaian tinggi</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Diferensiasi Konten</div><div class="tmpl-value">[Penyesuaian materi berdasarkan kesiapan belajar]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Diferensiasi Proses</div><div class="tmpl-value">[Variasi cara belajar: visual, auditori, kinestetik]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Diferensiasi Produk</div><div class="tmpl-value">[Pilihan bentuk karya/unjuk pemahaman murid]</div></div>
+
+        <div class="tmpl-section">D. DIMENSI LULUSAN &amp; KOKURIKULER <span style="color:#0f6e56;font-size:10px;margin-left:6px;background:#e1f5ee;padding:1px 6px;border-radius:4px">DIPERBARUI 2025</span></div>
+        <div class="tmpl-row"><div class="tmpl-label">Dimensi Lulusan</div><div class="tmpl-value">[Sebutkan 1&ndash;3 dimensi, elemen spesifik, dan cara pengembangannya dalam pembelajaran ini]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Relevansi Kegiatan Kokurikuler</div><div class="tmpl-value">[Jelaskan keterkaitan topik/kompetensi dengan kegiatan kokurikuler yang sedang atau akan berlangsung]</div></div>
+
+        <div class="tmpl-section">E. PENDEKATAN &amp; SARANA</div>
+        <div class="tmpl-row"><div class="tmpl-label">Pendekatan Pembelajaran</div><div class="tmpl-value">Pembelajaran Mendalam (Mindful, Meaningful, Joyful); [tambahkan model: PBL / IBL / Kooperatif / dll.]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Metode</div><div class="tmpl-value">[Diskusi, inquiry, eksperimen, proyek, dll.]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Sarana &amp; Prasarana</div><div class="tmpl-value">[Daftar alat, bahan, teknologi, sumber belajar; sertakan alternatif]</div></div>
+
+        <div class="tmpl-section">F. KEGIATAN PEMBELAJARAN</div>
+        <div class="tmpl-row"><div class="tmpl-label">Pendahuluan<br><span style="font-weight:400;color:var(--textmute)">(___ menit)</span></div><div class="tmpl-value">• Apersepsi kontekstual (fenomena / berita / video pendek)<br>• Pertanyaan pemantik lisan<br>• Penyampaian tujuan dan alur kegiatan<br>• Asesmen diagnostik singkat (opsional)</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Kegiatan Inti<br><span style="font-weight:400;color:var(--textmute)">(___ menit)</span></div><div class="tmpl-value"><strong>Eksplorasi:</strong> [Uraikan aktivitas murid berinteraksi dengan sumber/materi]<br><br><strong>Elaborasi:</strong> [Uraikan aktivitas pengolahan dan komunikasi pemahaman]<br><br><strong>Konfirmasi:</strong> [Uraikan aktivitas penguatan konseptual oleh guru berbasis temuan murid]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Penutup<br><span style="font-weight:400;color:var(--textmute)">(___ menit)</span></div><div class="tmpl-value">• Refleksi mandiri murid (exit ticket / jurnal / 3-2-1)<br>• Konsolidasi pemahaman bersama<br>• Pratinjau pertemuan berikutnya<br>• Penugasan lanjutan (jika ada)</div></div>
+
+        <div class="tmpl-section">G. ASESMEN</div>
+        <div class="tmpl-row"><div class="tmpl-label">Asesmen Diagnostik</div><div class="tmpl-value">[Instrumen dan waktu pelaksanaan]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Asesmen Formatif</div><div class="tmpl-value">[Instrumen, rubrik observasi, frekuensi]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Asesmen Sumatif</div><div class="tmpl-value">[Instrumen, rubrik/kriteria penilaian, bobot]</div></div>
+
+        <div class="tmpl-section">H. PENGAYAAN &amp; REMEDIAL</div>
+        <div class="tmpl-row"><div class="tmpl-label">Program Pengayaan</div><div class="tmpl-value">[Untuk murid yang telah mencapai TP; bukan tugas tambahan yang sama]</div></div>
+        <div class="tmpl-row"><div class="tmpl-label">Program Remedial</div><div class="tmpl-value">[Untuk murid yang belum mencapai TP; dengan pendekatan berbeda dari pembelajaran awal]</div></div>
+
+        <div class="tmpl-section">I. REFLEKSI GURU</div>
+        <div class="tmpl-row"><div class="tmpl-label">Refleksi Pasca-Pembelajaran</div><div class="tmpl-value">[Diisi setelah pembelajaran berlangsung: apa yang berhasil, apa yang perlu diperbaiki, bagaimana respons murid, apa yang akan diubah di pertemuan berikutnya]</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VII. KESALAHAN UMUM -->
+  <div class="art-section" id="kesalahan">
+    <div class="art-h1"><span class="sec-num">VII</span> Kesalahan Umum dan Cara Mengatasinya</div>
+    <p class="art-p">Berdasarkan pengamatan di lapangan, terdapat pola kesalahan yang berulang dalam penyusunan Modul Ajar. Mengenali kesalahan ini adalah langkah pertama untuk menghindarinya.</p>
+
+    <div class="num-list">
+      <div class="num-item">
+        <div class="num-badge" style="background:#c0392b">!</div>
+        <div class="num-content">
+          <strong>Masih menggunakan istilah &ldquo;Profil Pelajar Pancasila&rdquo;</strong>
+          Ini mengindikasikan modul belum diperbarui. Ganti seluruh kemunculan istilah ini dengan <strong>Dimensi Lulusan</strong> dan perbarui penjabaran elemen yang dikembangkan.
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-badge" style="background:#c0392b">!</div>
+        <div class="num-content">
+          <strong>Tujuan Pembelajaran hanya di level C1&ndash;C2</strong>
+          TP seperti &ldquo;murid dapat menyebutkan...&rdquo; atau &ldquo;murid dapat menjelaskan definisi...&rdquo; tidak mencerminkan Pembelajaran Mendalam. Naikan level kognitif ke C4&ndash;C6 dengan menggunakan kata kerja menganalisis, mengevaluasi, atau merancang.
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-badge" style="background:#c0392b">!</div>
+        <div class="num-content">
+          <strong>Pertanyaan Pemantik bersifat faktual dan tertutup</strong>
+          &ldquo;Apakah Anda pernah mendengar tentang X?&rdquo; adalah pertanyaan pembuka, bukan pemantik. Pertanyaan pemantik yang sesungguhnya mendorong murid berpikir melampaui pengetahuan awal mereka.
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-badge" style="background:#c0392b">!</div>
+        <div class="num-content">
+          <strong>Kegiatan inti didominasi ceramah guru</strong>
+          Jika lebih dari 40% waktu kegiatan inti digunakan guru untuk berbicara, modul belum mencerminkan Pembelajaran Mendalam. Rancang ulang agar murid lebih banyak melakukan eksplorasi aktif.
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-badge" style="background:#c0392b">!</div>
+        <div class="num-content">
+          <strong>Asesmen hanya sumatif berupa tes objektif</strong>
+          Modul yang tidak memiliki asesmen diagnostik dan formatif yang terencana kehilangan kesempatan untuk menyesuaikan pembelajaran secara responsif. Tes pilihan ganda semata tidak mampu mengukur kedalaman pemahaman.
+        </div>
+      </div>
+      <div class="num-item">
+        <div class="num-badge" style="background:#c0392b">!</div>
+        <div class="num-content">
+          <strong>Kolom Kokurikuler diisi generik tanpa keterkaitan nyata</strong>
+          &ldquo;Modul ini mendukung kegiatan kokurikuler sekolah&rdquo; tanpa penjelasan spesifik adalah pengisian yang tidak bermakna. Jelaskan secara konkret tema kokurikuler apa, bagaimana koneksinya, dan pada aktivitas mana koneksi itu terjadi.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIII. DAFTAR PERIKSA -->
+  <div class="art-section" id="checklist">
+    <div class="art-h1"><span class="sec-num">VIII</span> Daftar Periksa Sebelum Modul Ajar Dikirimkan</div>
+    <p class="art-p">Gunakan daftar periksa ini sebelum Modul Ajar Anda dikirimkan ke kepala sekolah atau pengawas. Setiap item yang belum terpenuhi adalah kesempatan untuk meningkatkan kualitas perencanaan Anda.</p>
+
+    <div class="art-h3">&#128203; Identitas &amp; Kelengkapan Umum</div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Semua komponen identitas terisi lengkap (nama, sekolah, mapel, fase, kelas, tahun, alokasi waktu)</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Tidak terdapat istilah <strong>&ldquo;Profil Pelajar Pancasila&rdquo;</strong> atau <strong>&ldquo;P5&rdquo;</strong> dalam modul &mdash; sudah diganti dengan Dimensi Lulusan dan Kokurikuler</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">CP yang dicantumkan sesuai dengan fase dan mata pelajaran yang tepat</div></div>
+    </div>
+
+    <div class="art-h3">&#127919; Tujuan &amp; Pemahaman Bermakna</div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Tujuan Pembelajaran menggunakan kata kerja kognitif tinggi (minimal C4: menganalisis) untuk sebagian besar TP</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Pemahaman Bermakna dinyatakan sebagai kalimat penuh yang bermakna di luar konteks mapel</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Pertanyaan Pemantik bersifat terbuka, tidak dapat dijawab ya/tidak, dan relevan dengan kehidupan nyata</div></div>
+    </div>
+
+    <div class="art-h3">&#128200; Pembelajaran Mendalam</div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Kegiatan pendahuluan menggunakan apersepsi kontekstual yang membangkitkan rasa ingin tahu (Mindful)</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Kegiatan inti mendorong murid mengeksplorasi dan mengolah secara aktif &mdash; bukan sekadar menyimak (Meaningful)</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Terdapat ruang pilihan, kreasi, atau ekspresi murid yang membuat belajar menyenangkan (Joyful)</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Penutup mencakup refleksi murid yang bermakna, bukan sekadar rangkuman guru</div></div>
+    </div>
+
+    <div class="art-h3">&#128203; Dimensi Lulusan &amp; Kokurikuler</div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Dimensi Lulusan yang dicantumkan disertai elemen spesifik dan penjelasan cara pengembangannya dalam pembelajaran</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Relevansi Kokurikuler menjelaskan koneksi spesifik dengan tema/kegiatan kokurikuler yang nyata di sekolah</div></div>
+    </div>
+
+    <div class="art-h3">&#128202; Asesmen</div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Tersedia asesmen diagnostik dengan instrumen yang konkret</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Asesmen formatif dirancang untuk terjadi selama proses pembelajaran, bukan hanya di akhir</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Asesmen sumatif mengukur kemampuan transfer atau aplikasi, dilengkapi rubrik atau kriteria penilaian</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Tersedia program pengayaan dan remedial yang berbeda pendekatan dari pembelajaran awal</div></div>
+    </div>
+
+    <div class="art-h3">&#128221; Kelengkapan Lainnya</div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Diferensiasi pembelajaran tercantum (minimal diferensiasi konten, proses, atau produk)</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Sarana dan prasarana tercantum beserta alternatif untuk kondisi keterbatasan fasilitas</div></div>
+      <div class="check-item"><div class="check-box">&#10003;</div><div class="check-text">Kolom Refleksi Guru tersedia dan siap diisi pasca-pembelajaran</div></div>
+    </div>
+  </div>
+
+  <!-- IX. PENUTUP -->
+  <div class="art-section" id="penutup">
+    <div class="art-h1"><span class="sec-num">IX</span> Penutup: Modul Ajar sebagai Dokumen Hidup</div>
+    <p class="art-p">Modul Ajar yang baik bukan dokumen yang disusun sekali lalu disimpan di laci. Ia adalah dokumen hidup yang terus disempurnakan berdasarkan pengalaman mengajar yang nyata. Kolom Refleksi Guru yang tampak sederhana sesungguhnya adalah jantung dari siklus perbaikan berkelanjutan&mdash;ia adalah tempat di mana pengawasan diri sebagai guru benar-benar terjadi.</p>
+    <p class="art-p">Perubahan regulasi pada Kurikulum Merdeka 2025&mdash;dari P5 ke Kokurikuler, dari Profil Pelajar Pancasila ke Dimensi Lulusan&mdash;bukan sekadar pergantian label. Ia adalah undangan untuk memikirkan ulang bagaimana kita merancang pengalaman belajar yang benar-benar bermakna bagi murid. Dan pendekatan Pembelajaran Mendalam adalah kompas yang memastikan kita tidak tersesat di antara perubahan tersebut.</p>
+
+    <div class="pullquote">
+      <p>Guru yang menyusun Modul Ajar dengan sungguh-sungguh sedang melakukan sesuatu yang sangat mulia: merencanakan masa depan muridnya dengan penuh tanggung jawab dan kasih sayang profesional.</p>
+    </div>
+
+    <p class="art-p">Semoga panduan ini tidak sekadar menjadi panduan teknis pengisian kolom demi kolom, tetapi menjadi jembatan menuju praktik perencanaan pembelajaran yang lebih reflektif, lebih bermakna, dan lebih berdampak&mdash;bagi guru, dan terutama bagi murid yang kita layani.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REFERENSI -->
+  <div class="references" id="referensi">
+    <div class="ref-title">Daftar Referensi</div>
+    <div class="ref-list">
+      <div class="ref-item">Kemendikbudristek. (2022). <em>Panduan Pembelajaran dan Asesmen Kurikulum Merdeka.</em> Badan Standar, Kurikulum, dan Asesmen Pendidikan.</div>
+      <div class="ref-item">Kemendikbudristek. (2024). <em>Panduan Pembelajaran Mendalam (Deep Learning) untuk Satuan Pendidikan.</em> Direktorat Jenderal Guru dan Tenaga Kependidikan.</div>
+      <div class="ref-item">Kemendikbudristek. (2025). <em>Panduan Implementasi Kurikulum Merdeka Tahun 2025.</em> Pusat Kurikulum dan Pembelajaran.</div>
+      <div class="ref-item">Keputusan Kepala BSKAP No. 009 Tahun 2025 tentang Dimensi, Elemen, dan Subelemen Kurikulum Merdeka.</div>
+      <div class="ref-item">Permendikbudristek No. 12 Tahun 2024 tentang Kurikulum pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.</div>
+      <div class="ref-item">Fullan, M., &amp; Langworthy, M. (2014). <em>A Rich Seam: How New Pedagogies Find Deep Learning.</em> Pearson.</div>
+      <div class="ref-item">McTighe, J., &amp; Wiggins, G. (2005). <em>Understanding by Design</em> (2nd ed.). ASCD.</div>
+      <div class="ref-item">Tomlinson, C. A. (2014). <em>The Differentiated Classroom: Responding to the Needs of All Learners</em> (2nd ed.). ASCD.</div>
+      <div class="ref-item">Bloom, B. S., et al. (1956). <em>Taxonomy of Educational Objectives: The Classification of Educational Goals.</em> David McKay Company.</div>
+    </div>
+  </div>
+  
+  <!-- LAMPIRAN -->
+<div class="art-section" id="lampiran">
+  <div class="art-h1"><span class="sec-num">Lampiran</span> Contoh Dokumen Perencanaan Pembelajaran</div>
+
+  <div class="contoh-box">
+    <div class="contoh-label">Studi Kasus</div>
+    <p><strong>Judul:</strong> Detektif Produk Lokal<br>
+    <strong>Fase/Kelas:</strong> E / X<br>
+    <strong>Mata Pelajaran:</strong> Prakarya Pengolahan<br>
+    <strong>Alokasi Waktu:</strong> 4 Pertemuan (8 JP)</p>
+  </div>
+
+  <!-- IDENTIFIKASI -->
+  <div class="art-h2">A. Identifikasi</div>
+  <div class="info-box">
+    <div class="info-box-title">Dimensi Lulusan yang Dikembangkan</div>
+    <div class="info-list">
+      <div class="info-item"><div class="info-dot"></div><div class="info-text">Bernalar Kritis</div></div>
+      <div class="info-item"><div class="info-dot"></div><div class="info-text">Kreativitas</div></div>
+      <div class="info-item"><div class="info-dot"></div><div class="info-text">Kolaborasi</div></div>
+      <div class="info-item"><div class="info-dot"></div><div class="info-text">Komunikasi</div></div>
+    </div>
+  </div>
+
+  <!-- DESAIN PEMBELAJARAN -->
+  <div class="art-h2">B. Desain Pembelajaran</div>
+
+  <div class="komponen-grid">
+    <div class="komp-card">
+      <div class="komp-title">Tujuan Pembelajaran</div>
+      <div class="komp-desc">
+        Menganalisis karakteristik bahan, alat, teknik, prosedur pengolahan,
+        serta penyajian dan kemasan produk olahan pangan nusantara.
+      </div>
+    </div>
+
+    <div class="komp-card teal">
+      <div class="komp-title">Model Pembelajaran</div>
+      <div class="komp-desc">
+        Discovery Learning → Inquiry Learning → Project Based Learning
+      </div>
+    </div>
+
+    <div class="komp-card amber">
+      <div class="komp-title">Lingkungan Belajar</div>
+      <div class="komp-desc">
+        Kelas dan eksplorasi langsung ke pasar tradisional / lingkungan sekitar.
+      </div>
+    </div>
+
+    <div class="komp-card purple">
+      <div class="komp-title">Pemanfaatan Digital</div>
+      <div class="komp-desc">
+        Artikel, video, dan aplikasi pesan untuk refleksi pembelajaran.
+      </div>
+    </div>
+  </div>
+
+  <!-- PENGALAMAN BELAJAR -->
+  <div class="art-h2">C. Pengalaman Belajar</div>
+
+  <div class="art-h3">Pertemuan 1: Identifikasi Karakteristik Produk</div>
+  <div class="num-list">
+    <div class="num-item">
+      <div class="num-badge">1</div>
+      <div class="num-content">
+        <strong>Asesmen Awal</strong>
+        Guru menampilkan produk (misal: tapai) dan mengajukan pertanyaan:
+        bahan dasar, karakter, alat, dan teknik pengolahan.
+      </div
+	  <div class="img-wrap">
+  <img src="images/tapai.JPG" alt="Produk Tapai">
+  <div class="img-caption">
+    Gambar 1. Produk Tapai — Sumber: Dokumentasi Pribadi
+  </div>
+</div>
+    </div>
+
+    <div class="num-item">
+      <div class="num-badge">2</div>
+      <div class="num-content">
+        <strong>Diferensiasi Pembelajaran</strong>
+        Pembelajaran dibagi menjadi 2 skema berdasarkan hasil asesmen awal.
+      </div>
+    </div>
+
+    <div class="num-item">
+      <div class="num-badge">3</div>
+      <div class="num-content">
+        <strong>Aktivitas Kelompok</strong>
+        Siswa menganalisis produk pangan berdasarkan gambar dan sumber digital.
+      </div>
+    </div>
+
+    <div class="num-item">
+      <div class="num-badge">4</div>
+      <div class="num-content">
+        <strong>Presentasi & Umpan Balik</strong>
+        Setiap kelompok mempresentasikan hasil dan mendapat feedback.
+      </div>
+    </div>
+  </div>
+
+  <div class="art-h3">Refleksi Pembelajaran</div>
+  <div class="bul-list">
+    <div class="bul-item"><div class="bul-dot"></div><div class="bul-text">Apa yang dipelajari hari ini?</div></div>
+    <div class="bul-item"><div class="bul-dot"></div><div class="bul-text">Apa yang masih membingungkan?</div></div>
+    <div class="bul-item"><div class="bul-dot"></div><div class="bul-text">Apa tindak lanjut yang akan dilakukan?</div></div>
+  </div>
+
+  <!-- PERTEMUAN 2 -->
+  <div class="art-h3">Pertemuan 2: Prosedur & Penyajian</div>
+  <div class="img-grid">
+  <div class="img-wrap">
+    <img src="images/pisang-tradisional.JPG" alt="Pisang Goreng Tradisional">
+    <div class="img-caption">
+      Gambar 2. Pisang Goreng Tradisional
+    </div>
+  </div>
+
+  <div class="img-wrap">
+    <img src="images/pisang-inovasi.JPG" alt="Inovasi Pisang Goreng">
+    <div class="img-caption">
+      Gambar 3. Inovasi Olahan Pisang Goreng
+    </div>
+  </div>
+</div>
+  <p class="art-p">
+    Siswa membandingkan dua produk (tradisional vs inovasi), lalu menganalisis:
+    pengolahan, penyajian, pengemasan, dan dampaknya terhadap konsumen.
+  </p>
+
+  <!-- TABEL -->
+  <table class="full-table">
+    <thead>
+      <tr>
+        <th>Produk</th>
+        <th>Pengolahan</th>
+        <th>Pengemasan</th>
+        <th>Penyajian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Produk 1</td>
+        <td>...</td>
+        <td>...</td>
+        <td>...</td>
+      </tr>
+      <tr>
+        <td>Produk 2</td>
+        <td>...</td>
+        <td>...</td>
+        <td>...</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- RUBRIK -->
+  <div class="art-h2">Asesmen</div>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Kriteria</th>
+        <th>Baik</th>
+        <th>Cukup</th>
+        <th>Kurang</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Menjelaskan prosedur pengolahan</td>
+        <td></td><td></td><td></td>
+      </tr>
+      <tr>
+        <td>Menjelaskan pengemasan</td>
+        <td></td><td></td><td></td>
+      </tr>
+      <tr>
+        <td>Menjelaskan penyajian</td>
+        <td></td><td></td><td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="update-box">
+    <div class="update-box-title">Insight Pedagogis</div>
+	<div class="img-wrap">
+  <img src="images/emosi.PNG" alt="Refleksi Emoji">
+  <div class="img-caption">
+    Gambar 6. Contoh Refleksi Emoji pada Pembelajaran
+  </div>
+</div>
+    <p>
+      Desain pembelajaran ini sudah mencerminkan pembelajaran mendalam:
+      dimulai dari eksplorasi, analisis, kolaborasi, hingga refleksi.
+      Ini sangat relevan dengan arah Kurikulum Merdeka 2025.
+    </p>
+  </div>
+
+</div>
+  
+
+  <!-- AUTHOR CARD -->
+  <div class="author-card">
+    <div class="ac-top">
+      <div class="ac-avatar">VD</div>
+      <div>
+        <div class="ac-name">Dr. Vedia, M.Pd.</div>
+        <div class="ac-role">Pengawas SMA &middot; Dinas Pendidikan Provinsi Banten</div>
+      </div>
+    </div>
+    <div class="ac-bio">Doktor Pendidikan Bahasa dari Universitas Negeri Jakarta. Fasilitator Guru Penggerak Angkatan 9 &amp; 11, Instruktur Nasional Kurikulum 2013, dan penulis lebih dari 30 karya ilmiah dan buku pendidikan. Penerima penghargaan Wardah Inspiring Teacher 2024 dan Guru Berprestasi Nasional 2010.</div>
+    <div class="ac-links">
+      <a href="profil.html" class="ac-link">Lihat Profil Lengkap</a>
+      <a href="artikel.html" class="ac-link">Artikel Lainnya</a>
+      <a href="profil.html#kontak" class="ac-link">Hubungi</a>
+    </div>
+  </div>
+
+  <!-- NAVIGASI ARTIKEL -->
+  <div class="art-nav">
+    <a href="artikel-lima-pertanyaan-coaching.html" class="art-nav-item">
+      <div class="art-nav-label">&#8592; ARTIKEL SEBELUMNYA</div>
+      <div class="art-nav-title">Lima Pertanyaan Coaching yang Mengubah Cara Guru Mengajar</div>
+    </a>
+    <a href="artikel.html" class="art-nav-item next">
+      <div class="art-nav-label">KEMBALI KE &#8594;</div>
+      <div class="art-nav-title">Semua Artikel &amp; Panduan</div>
+    </a>
+  </div>
+
+</div><!-- /art-content -->
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-card">
+    <div class="sb-title">Daftar Isi</div>
+    <div class="toc-list">
+      <a href="#pendahuluan" class="toc-item">I. Pendahuluan</a>
+      <a href="#perubahan" class="toc-item">II. Perubahan Regulasi 2025</a>
+      <a href="#deeplearning" class="toc-item">III. Pembelajaran Mendalam</a>
+      <a href="#komponen" class="toc-item">IV. Komponen Modul Ajar</a>
+      <a href="#panduan" class="toc-item">V. Panduan Per Komponen</a>
+      <a href="#template" class="toc-item">VI. Template Lengkap</a>
+      <a href="#kesalahan" class="toc-item">VII. Kesalahan Umum</a>
+      <a href="#checklist" class="toc-item">VIII. Daftar Periksa</a>
+      <a href="#penutup" class="toc-item">IX. Penutup</a>
+      <a href="#referensi" class="toc-item">Daftar Referensi</a>
+    </div>
+  </div>
+  <div class="sb-card">
+    <div class="sb-title">Informasi Artikel</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Penulis</span>Dr. Vedia, M.Pd.</div>
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Diterbitkan</span>4 Mei 2026</div>
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Jenis</span>Panduan Teknis</div>
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Estimasi baca</span>18 menit</div>
+      <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Regulasi terkait</span>Permendikbud No. 12/2024<br>SK BSKAP No. 009/2025</div>
+    </div>
+  </div>
+  <div class="sb-card" style="background:var(--ambert);border-color:#d4a055">
+    <div class="sb-title" style="color:var(--amber);border-color:#d4a055">&#9888; Pembaruan Utama 2025</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:12.5px;color:#5a3a08;display:flex;gap:8px;align-items:flex-start"><span style="color:var(--amber);flex-shrink:0">▸</span>P5 &rarr; <strong>Kokurikuler</strong></div>
+      <div style="font-size:12.5px;color:#5a3a08;display:flex;gap:8px;align-items:flex-start"><span style="color:var(--amber);flex-shrink:0">▸</span>Profil Pelajar Pancasila &rarr; <strong>Dimensi Lulusan</strong></div>
+      <div style="font-size:12.5px;color:#5a3a08;display:flex;gap:8px;align-items:flex-start"><span style="color:var(--amber);flex-shrink:0">▸</span>Integrasi <strong>Pembelajaran Mendalam</strong> (Deep Learning)</div>
+    </div>
+  </div>
+  <div class="sb-card">
+    <div class="sb-title">Bagikan</div>
+    <div class="art-share">
+      <div class="share-btn" style="background:#25d366;color:#fff" onclick="shareWA()">WhatsApp</div>
+      <div class="share-btn" style="background:var(--bluelt);color:var(--blue)" onclick="copyLink()">Salin Tautan</div>
+    </div>
+  </div>
+  <div class="sb-card">
+    <div class="sb-title">Tag</div>
+    <div class="sb-tags">
+      <span class="sb-tag">Modul Ajar</span>
+      <span class="sb-tag">RPP</span>
+      <span class="sb-tag">Kurikulum Merdeka</span>
+      <span class="sb-tag">Deep Learning</span>
+      <span class="sb-tag">Kokurikuler</span>
+      <span class="sb-tag">Dimensi Lulusan</span>
+      <span class="sb-tag">Pembelajaran Mendalam</span>
+      <span class="sb-tag">2025</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /art-wrap -->
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <strong>Dr. Vedia, M.Pd.</strong>
+      <p>Pengawas SMA &nbsp;&middot;&nbsp; Dinas Pendidikan Provinsi Banten</p>
+    </div>
+    <div class="ft-links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="kepengawasan.html">Kepengawasan</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="jadwal.html">Jadwal</a>
+      <a href="profil.html#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2026 Dr. Vedia, M.Pd. &mdash; &ldquo;Supervisi Bermakna, Pembelajaran Berkualitas&rdquo;</div>
+</footer>
+
+<script>
+const sections = ['pendahuluan','perubahan','deeplearning','komponen','panduan','template','kesalahan','checklist','penutup','referensi'];
+const tocLinks = document.querySelectorAll('.toc-item');
+window.addEventListener('scroll', function(){
+  let cur = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  tocLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+cur);
+  });
+});
+function shareWA(){
+  window.open('https://wa.me/?text=Panduan+Penyusunan+Modul+Ajar+Kurikulum+Merdeka+2025+oleh+Dr.+Vedia+M.Pd.+'+encodeURIComponent(window.location.href));
+}
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(function(){
+    alert('Tautan berhasil disalin!');
+  });
+}
+
+}
+.img-caption{
+  font-size:11.5px;
+  color:var(--textmute);
+  margin-top:6px;
+  font-style:italic;
+}
+.img-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:14px 0;
+}
+@media(max-width:768px){
+  .img-grid{grid-template-columns:1fr;}
+}
+</script>
+</body>
+</html>

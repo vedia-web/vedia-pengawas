@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supervisi Akademik Berbasis Coaching — Dr. Vedia, M.Pd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1565c0;--blue2:#1976d2;--bluelt:#e3f2fd;--bluemed:#90caf9;
+  --navy:#1a2540;--white:#fff;--cream:#f4f8fd;
+  --text:#1a2540;--textsub:#4a6080;--textmute:#8aa4c2;
+  --border:#d0e4f7;--borderl:rgba(208,228,247,.6);
+  --teal:#0f6e56;--tealt:#e1f5ee;
+  --amber:#854f0b;--ambert:#faeeda;
+  --purple:#534ab7;--purplet:#eeedfe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);padding:7px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar-l{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.topbar-r{display:flex;gap:18px}
+.topbar-r a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none}
+.topbar-r a:hover{color:#90caf9}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:#fff}
+.nb-name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.2}
+.nb-sub{font-size:10.5px;color:var(--textmute);letter-spacing:.3px}
+.nav-links{display:flex}
+.nav-links a{padding:18px 11px;font-size:12.5px;font-weight:500;color:#4a6080;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:'';position:absolute;bottom:0;left:11px;right:11px;height:2px;background:var(--blue2);border-radius:2px 2px 0 0}
+.nav-cta{background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none}
+.nav-cta:hover{background:var(--blue2)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{background:var(--white);border-bottom:0.5px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--textmute)}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border)}
+
+/* ── ARTICLE HERO ── */
+.art-hero{background:var(--blue);padding:48px 32px 0;overflow:hidden;position:relative}
+.art-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--cream);border-radius:24px 24px 0 0}
+.hero-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.art-cat-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.2);color:#b5d4f4;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:18px;letter-spacing:.6px}
+.art-cat-tag span{width:5px;height:5px;background:#b5d4f4;border-radius:50%}
+.art-hero-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;color:#fff;line-height:1.25;margin-bottom:8px}
+.art-hero-subtitle{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:rgba(255,255,255,.75);line-height:1.5;margin-bottom:24px}
+.art-meta-bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:48px}
+.meta-author{display:flex;align-items:center;gap:10px}
+.meta-avatar{width:36px;height:36px;border-radius:50%;background:#90caf9;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--navy);flex-shrink:0}
+.meta-name{font-size:13px;font-weight:500;color:#fff}
+.meta-role{font-size:11px;color:rgba(255,255,255,.55)}
+.meta-sep{width:1px;height:28px;background:rgba(255,255,255,.2)}
+.meta-item{font-size:12px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px}
+
+/* ── ARTICLE LAYOUT ── */
+.art-wrap{max-width:900px;margin:0 auto;padding:0 32px 80px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start}
+.art-content{padding-top:8px}
+
+/* ── ABSTRACT ── */
+.abstract{background:var(--bluelt);border-left:4px solid var(--blue2);border-radius:0 10px 10px 0;padding:18px 20px;margin-bottom:32px}
+.abstract-label{font-size:10.5px;font-weight:600;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.abstract p{font-size:13.5px;color:var(--textsub);line-height:1.8;font-style:italic}
+.keywords{margin-top:10px;font-size:12px;color:var(--textmute)}
+.keywords strong{color:var(--textsub)}
+
+/* ── ARTICLE BODY TYPOGRAPHY ── */
+.art-section{margin-bottom:36px}
+.art-h1{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px}
+.art-h1 .sec-num{background:var(--blue);color:#fff;font-size:12px;font-weight:500;padding:3px 10px;border-radius:5px;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif}
+.art-h2{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--blue);margin:20px 0 10px;padding-left:14px;border-left:3px solid var(--bluemed)}
+.art-p{font-size:14px;color:var(--textsub);line-height:1.9;margin-bottom:14px;text-align:justify}
+.art-p:last-child{margin-bottom:0}
+
+/* ── PULL QUOTE ── */
+.pullquote{border-left:4px solid var(--blue);background:var(--bluelt);border-radius:0 10px 10px 0;padding:16px 20px;margin:20px 0;position:relative}
+.pullquote p{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--navy);line-height:1.65}
+.pullquote::before{content:'\201C';font-family:'Playfair Display',serif;font-size:48px;color:var(--bluemed);position:absolute;top:-8px;left:14px;line-height:1}
+
+/* ── INFO BOX ── */
+.info-box{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:16px 18px;margin:20px 0}
+.info-box-title{font-size:12px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.info-list{display:flex;flex-direction:column;gap:8px}
+.info-item{display:flex;gap:10px;align-items:flex-start}
+.info-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:6px}
+.info-text{font-size:13px;color:var(--textsub);line-height:1.6}
+.info-text strong{color:var(--navy)}
+
+/* ── COMPARISON TABLE ── */
+.comp-table{width:100%;border-collapse:collapse;border-radius:10px;overflow:hidden;border:0.5px solid var(--border);margin:20px 0;font-size:13px}
+.comp-table th{background:var(--navy);color:#fff;padding:11px 14px;text-align:left;font-weight:500;font-size:12.5px}
+.comp-table td{padding:10px 14px;border-bottom:0.5px solid var(--borderl);color:var(--textsub);line-height:1.5;vertical-align:top}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:#f9fbff}
+.comp-table td:first-child{color:#c0392b;border-right:0.5px solid var(--borderl)}
+.comp-table td:last-child{color:var(--teal)}
+
+/* ── NUMBERED LIST ── */
+.num-list{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.num-item{display:flex;gap:12px;align-items:flex-start}
+.num-badge{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.num-content{font-size:13.5px;color:var(--textsub);line-height:1.7}
+.num-content strong{color:var(--navy);display:block;margin-bottom:2px}
+
+/* ── BULLET LIST ── */
+.bul-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.bul-item{display:flex;gap:10px;align-items:flex-start}
+.bul-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:7px}
+.bul-text{font-size:13.5px;color:var(--textsub);line-height:1.7}
+.bul-text strong{color:var(--navy)}
+
+/* ── SIKLUS VISUAL ── */
+.siklus{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.sik-item{display:flex;gap:14px;align-items:flex-start}
+.sik-left{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.sik-circle{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:600}
+.sik-line{width:2px;background:var(--border);flex:1;min-height:20px;margin:3px 0}
+.sik-item:last-child .sik-line{display:none}
+.sik-body{padding-bottom:20px}
+.sik-body h4{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.sik-body p{font-size:13px;color:var(--textsub);line-height:1.6}
+.sik-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:8px;margin-top:5px;background:var(--bluelt);color:#0c447c;font-weight:500}
+
+/* ── REFERENCES ── */
+.references{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:18px 20px;margin-top:32px}
+.ref-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:0.5px solid var(--borderl)}
+.ref-list{display:flex;flex-direction:column;gap:8px}
+.ref-item{font-size:12.5px;color:var(--textsub);line-height:1.6;padding-left:20px;text-indent:-20px}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:28px 0}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:80px}
+.sb-card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.sb-title{font-size:12.5px;font-weight:500;color:var(--navy);margin-bottom:12px;padding-bottom:9px;border-bottom:0.5px solid var(--borderl)}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-item{font-size:12.5px;color:var(--textsub);padding:5px 8px;border-radius:6px;cursor:pointer;text-decoration:none;display:block;line-height:1.4;transition:all .2s}
+.toc-item:hover{background:var(--bluelt);color:var(--blue)}
+.toc-item.active{background:var(--bluelt);color:var(--blue);font-weight:500}
+.toc-sub{font-size:11.5px;color:var(--textmute);padding:3px 8px 3px 18px;border-radius:6px;display:block;text-decoration:none;transition:all .2s}
+.toc-sub:hover{background:var(--cream);color:var(--textsub)}
+.art-share{display:flex;gap:8px;flex-wrap:wrap}
+.share-btn{flex:1;text-align:center;padding:8px 6px;border-radius:7px;font-size:12px;font-weight:500;text-decoration:none;transition:opacity .2s;cursor:pointer;border:none}
+.share-btn:hover{opacity:.85}
+.sb-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sb-tag{background:var(--cream);border:0.5px solid var(--border);color:var(--textsub);font-size:11.5px;padding:4px 10px;border-radius:16px}
+
+/* ── AUTHOR CARD ── */
+.author-card{background:var(--navy);border-radius:12px;padding:20px;margin-top:32px}
+.ac-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ac-avatar{width:52px;height:52px;border-radius:50%;background:#90caf9;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--navy);flex-shrink:0;border:2px solid rgba(144,202,249,.4)}
+.ac-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#fff}
+.ac-role{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px}
+.ac-bio{font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:14px}
+.ac-links{display:flex;gap:8px}
+.ac-link{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:12px;padding:6px 14px;border-radius:6px;text-decoration:none;border:0.5px solid rgba(255,255,255,.15)}
+.ac-link:hover{background:rgba(255,255,255,.18);color:#fff}
+
+/* ── NAV ARTIKEL ── */
+.art-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.art-nav-item{background:var(--white);border:0.5px solid var(--border);border-radius:10px;padding:14px 16px;text-decoration:none;transition:border-color .2s}
+.art-nav-item:hover{border-color:var(--bluemed)}
+.art-nav-label{font-size:10.5px;color:var(--textmute);margin-bottom:4px;font-weight:500;letter-spacing:.5px}
+.art-nav-title{font-size:13px;font-weight:500;color:var(--navy);line-height:1.4}
+.art-nav-item.next{text-align:right}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);padding:32px 32px 18px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:0.5px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:14px}
+.ft-brand strong{font-family:'Playfair Display',serif;font-size:15px;color:#fff}
+.ft-brand p{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none}
+.ft-links a:hover{color:#90caf9}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .art-wrap{grid-template-columns:1fr;padding:0 16px 60px}
+  .sidebar{display:none}
+  .art-hero{padding:36px 16px 0}
+  .art-hero-title{font-size:24px}
+  .nav-links{display:none}
+  .topbar-r{display:none}
+  .art-nav{grid-template-columns:1fr}
+  .breadcrumb,.navbar,.topbar{padding-left:16px;padding-right:16px}
+  .footer{padding:24px 16px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-l">DR. VEDIA, M.Pd. &mdash; PENGAWAS SMA DINAS PENDIDIKAN PROVINSI BANTEN</span>
+  <div class="topbar-r">
+    <a href="https://dindikbud.bantenprov.go.id/">Portal Dindikbud Banten</a><a href="https://dindikbud.bantenprov.go.id/dilaplah/">Dindikbud Banten - Dilaplah</a><a href="https://kinerja.bkn.go.id/login">e-Kinerja BKN</a><a href="https://asndigital.bkn.go.id/">ASN Digital</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+    <div><div class="nb-name">Dr. Vedia, M.Pd.</div><div class="nb-sub">Pengawas SMA &middot; Banten</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="kepengawasan.html">Kepengawasan</a>
+    <a href="artikel.html" class="act">Artikel &amp; Panduan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="galeri.html">Galeri</a>
+  </div>
+  <a href="profil.html#kontak" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Beranda</a><span class="sep">/</span>
+  <a href="artikel.html">Artikel &amp; Panduan</a><span class="sep">/</span>
+  <span>Supervisi Akademik Berbasis Coaching</span>
+</div>
+
+<!-- ══ ARTICLE HERO ══ -->
+<div class="art-hero">
+  <div class="hero-inner">
+    <div class="art-cat-tag"><span></span>SUPERVISI AKADEMIK &nbsp;&middot;&nbsp; KURIKULUM MERDEKA &nbsp;&middot;&nbsp; ARTIKEL</div>
+    <div class="art-hero-title">Supervisi Akademik Berbasis Coaching<br>untuk Guru Kurikulum Merdeka</div>
+    <div class="art-hero-subtitle">Membangun Guru Reflektif, Mandiri, dan Berkarakter<br>dalam Ekosistem Pendidikan yang Bermakna</div>
+    <div class="art-meta-bar">
+      <div class="meta-author">
+        <div class="meta-avatar">VD</div>
+        <div>
+          <div class="meta-name">Dr. Vedia, M.Pd.</div>
+          <div class="meta-role">Pengawas SMA &middot; Disdik Prov. Banten</div>
+        </div>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#128197; 26 April 2026</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#9200; 12 menit baca</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">&#128221; Essay Argumentatif</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ARTICLE BODY ══ -->
+<div class="art-wrap">
+  <div class="art-content">
+
+    <!-- ABSTRAK -->
+    <div class="abstract">
+      <div class="abstract-label">Abstrak</div>
+      <p>Artikel ini mengkaji dan membangun argumen bahwa supervisi akademik berbasis coaching merupakan pendekatan yang paling relevan dan efektif dalam mendampingi guru yang mengimplementasikan Kurikulum Merdeka. Dengan mengedepankan prinsip kemitraan, pertanyaan reflektif, dan pengembangan kesadaran diri, coaching memungkinkan guru untuk tumbuh dari dalam&mdash;bukan sekadar mematuhi arahan dari luar. Artikel ini dibangun dari kajian teoretis dan pengamatan praktis di lapangan, menyajikan argumentasi, deskripsi model, serta panduan implementasi yang dapat diadaptasi oleh pengawas sekolah di seluruh Indonesia.</p>
+      <div class="keywords"><strong>Kata kunci:</strong> supervisi akademik, coaching, Kurikulum Merdeka, guru reflektif, pengawas sekolah</div>
+    </div>
+
+    <!-- I. PENDAHULUAN -->
+    <div class="art-section" id="pendahuluan">
+      <div class="art-h1"><span class="sec-num">I</span> Pendahuluan</div>
+      <p class="art-p">Dunia pendidikan Indonesia sedang berada di persimpangan yang menentukan. Implementasi Kurikulum Merdeka yang digulirkan oleh Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi menuntut perubahan mendasar&mdash;bukan hanya pada kurikulum dan materi ajar, tetapi pada cara berpikir, cara mengajar, dan cara guru memaknai profesinya. Guru dituntut menjadi fasilitator yang kreatif, reflektif, dan mampu mengembangkan pembelajaran berdiferensiasi yang berpusat pada murid.</p>
+      <p class="art-p">Di tengah tuntutan perubahan yang besar ini, supervisi akademik konvensional&mdash;yang cenderung bersifat inspektif, menilai, dan satu arah&mdash;tidak lagi memadai. Guru membutuhkan pendamping, bukan penilai. Mereka membutuhkan mitra yang hadir untuk menggali potensi, bukan sekadar mengaudit kekurangan. Di sinilah coaching sebagai pendekatan supervisi menemukan relevansinya yang paling kuat.</p>
+      <p class="art-p">Artikel ini berargumen bahwa supervisi akademik berbasis coaching bukan sekadar tren metodologi, melainkan sebuah keharusan etis dan pedagogis dalam konteks Kurikulum Merdeka. Tulisan ini akan memaparkan landasan teoretis coaching, membangun argumen mengapa pendekatan ini unggul dibandingkan pendekatan konvensional, serta memberikan gambaran deskriptif tentang bagaimana coaching dapat dipraktikkan secara nyata oleh pengawas sekolah.</p>
+    </div>
+
+    <!-- II. LANDASAN TEORETIS -->
+    <div class="art-section" id="landasan">
+      <div class="art-h1"><span class="sec-num">II</span> Landasan Teoretis: Coaching sebagai Filosofi Pendampingan</div>
+
+      <div class="art-h2">2.1 Akar Filosofis Coaching</div>
+      <p class="art-p">Coaching berakar pada tradisi Sokrates yang meyakini bahwa pengetahuan sejati lahir dari dalam diri manusia melalui dialog yang mendalam. <em>Socratic questioning</em>&mdash;serangkaian pertanyaan yang dirancang untuk membantu seseorang menemukan jawabannya sendiri&mdash;adalah inti dari pendekatan coaching modern. Dalam konteks pendidikan, hal ini diterjemahkan menjadi prinsip bahwa guru adalah subjek yang kompeten dan berpotensi, bukan objek yang perlu diperbaiki.</p>
+      <p class="art-p">Tim Gallwey (1974) dalam <em>The Inner Game of Tennis</em> memperkenalkan konsep fundamental: performa optimal seseorang tercapai ketika hambatan internal&mdash;rasa ragu, takut, dan asumsi yang membatasi&mdash;dapat direduksi. Prinsip ini kemudian diadaptasi oleh Sir John Whitmore (2002) ke ranah kepemimpinan dan pengembangan profesional melalui model GROW yang hingga kini menjadi tulang punggung praktik coaching di seluruh dunia.</p>
+
+      <div class="art-h2">2.2 Coaching dalam Konteks Pendidikan</div>
+      <p class="art-p">International Coach Federation (ICF) mendefinisikan coaching sebagai kemitraan dengan klien dalam proses yang kreatif dan merangsang pikiran untuk memaksimalkan potensi personal dan profesional mereka. Dalam konteks pengawasan sekolah, &lsquo;klien&rsquo; adalah guru, sementara &lsquo;coach&rsquo; adalah pengawas yang hadir sebagai mitra&mdash;bukan atasan.</p>
+      <p class="art-p">Elena Aguilar (2013) dalam <em>Transformational Coaching</em> memperluas konsep ini ke dalam praktik supervisi sekolah, menegaskan bahwa coaching transformasional membangun kapasitas guru dari dalam dengan menggabungkan pendekatan behavioristik (mengubah tindakan), kognitif (mengubah cara berpikir), dan afektif (mengubah keyakinan dan nilai). Ketiga dimensi ini sangat relevan dengan tuntutan Kurikulum Merdeka yang mensyaratkan perubahan paradigma, bukan sekadar perubahan teknik.</p>
+
+      <div class="pullquote">
+        <p>Coaching bukanlah tentang memberi tahu guru apa yang harus dilakukan. Ini tentang membuka ruang bagi guru untuk menemukan cara terbaik mereka sendiri.</p>
+      </div>
+
+      <div class="art-h2">2.3 Coaching dan Kurikulum Merdeka</div>
+      <p class="art-p">Kurikulum Merdeka dibangun di atas tiga pilar utama: pembelajaran berdiferensiasi, projek penguatan Profil Pelajar Pancasila, dan asesmen formatif yang autentik. Ketiganya menuntut guru yang tidak hanya terampil secara teknis, tetapi juga mampu berpikir reflektif, bereksperimen, dan belajar dari kesalahan. Inilah persis profil guru yang ingin dibangun melalui supervisi berbasis coaching.</p>
+      <div class="info-box">
+        <div class="info-box-title">Korespondensi Coaching dengan Prinsip Kurikulum Merdeka</div>
+        <div class="info-list">
+          <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Pembelajaran Berdiferensiasi</strong> &rarr; Coach membantu guru mengenali dan merespons keberagaman murid</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Projek Profil Pelajar Pancasila</strong> &rarr; Coach mendorong guru merancang pembelajaran berbasis nilai dan konteks</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Asesmen Formatif</strong> &rarr; Coach membangun kebiasaan refleksi dan perbaikan berkelanjutan</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Merdeka Belajar</strong> &rarr; Coach menghormati otonomi guru dalam menentukan cara terbaik mengajar</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text"><strong>Komunitas Belajar</strong> &rarr; Coaching mendorong kolaborasi dan berbagi pengalaman antarguru</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- III. ARGUMENTASI -->
+    <div class="art-section" id="argumentasi">
+      <div class="art-h1"><span class="sec-num">III</span> Argumentasi: Mengapa Coaching, Bukan Supervisi Konvensional?</div>
+      <p class="art-p">Untuk membangun argumen yang kuat, perlu dilakukan perbandingan yang jujur antara supervisi konvensional dan supervisi berbasis coaching. Bukan untuk mendiskreditkan yang pertama, tetapi untuk menunjukkan mengapa yang kedua lebih selaras dengan tuntutan zaman dan kebutuhan guru masa kini.</p>
+
+      <table class="comp-table">
+        <thead><tr><th>Supervisi Konvensional</th><th>Supervisi Berbasis Coaching</th></tr></thead>
+        <tbody>
+          <tr><td>Pengawas sebagai penilai dan penginspeksi</td><td>Pengawas sebagai mitra dan fasilitator refleksi</td></tr>
+          <tr><td>Berpusat pada kekurangan guru</td><td>Berpusat pada kekuatan dan potensi guru</td></tr>
+          <tr><td>Komunikasi satu arah (top-down)</td><td>Komunikasi dialogis dan setara</td></tr>
+          <tr><td>Solusi diberikan dari luar</td><td>Solusi lahir dari dalam diri guru</td></tr>
+          <tr><td>Evaluasi sebagai tujuan akhir</td><td>Pertumbuhan berkelanjutan sebagai tujuan</td></tr>
+          <tr><td>Orientasi pada kepatuhan terhadap standar</td><td>Orientasi pada otonomi dan kreativitas profesional</td></tr>
+          <tr><td>Hubungan hierarkis formal</td><td>Hubungan kepercayaan dan saling menghormati</td></tr>
+        </tbody>
+      </table>
+
+      <div class="art-h2">3.1 Argumen Pertama: Guru Bukan Objek, Melainkan Subjek Perubahan</div>
+      <p class="art-p">Supervisi konvensional secara tidak langsung memposisikan guru sebagai pihak yang bermasalah dan perlu diperbaiki. Posisi ini tidak hanya merendahkan martabat profesional guru, tetapi juga secara psikologis menghambat pertumbuhan. Penelitian di bidang neurosains pendidikan menunjukkan bahwa ancaman dan tekanan sosial mengaktifkan respons pertahanan dalam otak yang justru menghambat kapasitas belajar.</p>
+      <p class="art-p">Coaching, sebaliknya, membangun rasa aman psikologis yang memungkinkan guru untuk bereksperimen, gagal, dan belajar. Ketika guru merasa dipercaya dan dihargai, mereka lebih terbuka terhadap perubahan. Dalam konteks Kurikulum Merdeka yang menuntut inovasi, rasa aman ini bukan kemewahan&mdash;ini adalah prasyarat.</p>
+
+      <div class="art-h2">3.2 Argumen Kedua: Refleksi Mendalam sebagai Katalis Pertumbuhan</div>
+      <p class="art-p">Inti dari coaching adalah pertanyaan reflektif yang mendorong guru untuk berpikir lebih dalam tentang praktik mereka. Pertanyaan seperti &ldquo;Apa yang berhasil dalam pembelajaran tadi dan mengapa?&rdquo; atau &ldquo;Jika Anda bisa mengulang pelajaran itu, apa yang akan Anda ubah?&rdquo; bukanlah pertanyaan retorik&mdash;ini adalah undangan untuk melakukan introspeksi profesional yang sesungguhnya.</p>
+      <p class="art-p">Refleksi mendalam inilah yang membedakan guru yang berkembang dengan guru yang stagnan. Dalam paradigma Kurikulum Merdeka, guru yang reflektif adalah guru yang mampu membaca kebutuhan muridnya, menyesuaikan strategi, dan terus berinovasi. Supervisi berbasis coaching secara sistematis membangun kemampuan refleksi ini melalui setiap sesi yang dilakukan.</p>
+
+      <div class="art-h2">3.3 Argumen Ketiga: Dampak Jangka Panjang yang Lebih Bermakna</div>
+      <p class="art-p">Salah satu kelemahan terbesar supervisi konvensional adalah dampaknya yang seringkali bersifat sementara. Guru memperbaiki hal-hal yang disorot saat kunjungan, tetapi perubahan itu tidak berkelanjutan karena tidak lahir dari kesadaran internal. Ini adalah fenomena yang dikenal sebagai &lsquo;perubahan kosmetik&rsquo;&mdash;perubahan permukaan tanpa transformasi hakiki.</p>
+      <p class="art-p">Coaching, dengan fokusnya pada membangun kesadaran dan tanggung jawab diri (dua pilar yang dikemukakan Whitmore), menciptakan perubahan yang bertahan. Guru yang mengalami coaching tidak hanya mengubah satu praktik pembelajaran&mdash;mereka mengubah cara mereka memandang diri sebagai profesional. Perubahan ini bersifat viral: guru yang tumbuh melalui coaching cenderung mengadopsi gaya yang serupa dalam mendampingi murid-muridnya.</p>
+
+      <div class="art-h2">3.4 Argumen Keempat: Selaras dengan Semangat Merdeka Belajar</div>
+      <p class="art-p">Kurikulum Merdeka tidak hanya menuntut merdeka belajar bagi murid&mdash;ia secara implisit juga menuntut merdeka mengajar bagi guru. Guru diberi keleluasaan untuk memilih strategi, mengembangkan modul ajar, dan mengadaptasi kurikulum sesuai konteks. Keleluasaan ini hanya bermakna jika guru memiliki kapasitas internal untuk mengelolanya dengan bijak.</p>
+      <p class="art-p">Supervisi berbasis coaching adalah bentuk dukungan yang paling selaras dengan semangat ini. Coaching tidak mendikte&mdash;coaching memampukan. Coaching tidak menyeragamkan&mdash;coaching menghargai keunikan konteks setiap guru dan setiap sekolah. Inilah mengapa coaching bukan sekadar pilihan metodologi, tetapi pernyataan filosofis tentang bagaimana kita memandang guru dan pendidikan.</p>
+    </div>
+
+    <!-- IV. MODEL -->
+    <div class="art-section" id="model">
+      <div class="art-h1"><span class="sec-num">IV</span> Deskripsi Model: Supervisi Coaching dalam Praktik</div>
+      <p class="art-p">Memahami coaching secara konseptual adalah satu hal; mengimplementasikannya dalam supervisi akademik adalah perkara lain yang membutuhkan desain yang cermat. Berikut ini adalah deskripsi model supervisi akademik berbasis coaching yang dapat diadaptasi oleh pengawas sekolah, khususnya dalam konteks pendampingan implementasi Kurikulum Merdeka.</p>
+
+      <div class="art-h2">4.1 Model GROW dalam Supervisi Akademik</div>
+      <p class="art-p">Model GROW (Goal, Reality, Options, Will) yang dikembangkan Whitmore merupakan kerangka paling universal dalam coaching profesional. Dalam konteks supervisi akademik, keempat tahap ini dapat dioperasionalkan sebagai berikut:</p>
+      <div class="num-list">
+        <div class="num-item"><div class="num-badge">G</div><div class="num-content"><strong>Goal (Tujuan)</strong> Pengawas dan guru bersama-sama menetapkan tujuan spesifik sesi coaching. Misalnya: &ldquo;Bagaimana kita dapat meningkatkan keterlibatan murid dalam pembelajaran berdiferensiasi di kelas Anda?&rdquo; Tujuan harus spesifik, terukur, dan bernilai bagi guru.</div></div>
+        <div class="num-item"><div class="num-badge">R</div><div class="num-content"><strong>Reality (Realita)</strong> Pengawas membantu guru memetakan situasi nyata saat ini melalui pertanyaan eksploratif. &ldquo;Apa yang sudah berjalan baik dalam pembelajaran berdiferensiasi yang Anda lakukan selama ini? Tantangan apa yang paling Anda rasakan?&rdquo;</div></div>
+        <div class="num-item"><div class="num-badge">O</div><div class="num-content"><strong>Options (Pilihan)</strong> Coach memfasilitasi guru untuk mengeksplorasi berbagai kemungkinan solusi. Bukan memberikan solusi, tetapi bertanya: &ldquo;Apa saja cara yang bisa Anda coba untuk mengatasi tantangan ini? Dari semua pilihan itu, mana yang paling mungkin berhasil di konteks kelas Anda?&rdquo;</div></div>
+        <div class="num-item"><div class="num-badge">W</div><div class="num-content"><strong>Will (Komitmen)</strong> Coaching diakhiri dengan komitmen tindakan yang konkret. &ldquo;Apa satu hal spesifik yang akan Anda lakukan berbeda di kelas Anda minggu depan? Bagaimana Anda akan tahu bahwa Anda berhasil?&rdquo;</div></div>
+      </div>
+
+      <div class="art-h2">4.2 Siklus Supervisi Coaching</div>
+      <p class="art-p">Supervisi berbasis coaching bukan kunjungan sekali, melainkan sebuah siklus yang berkelanjutan. Siklus ini terdiri dari lima fase yang berputar secara iteratif:</p>
+      <div class="siklus">
+        <div class="sik-item"><div class="sik-left"><div class="sik-circle">1</div><div class="sik-line"></div></div><div class="sik-body"><h4>Pra-Observasi</h4><p>Pertemuan awal untuk membangun hubungan dan menetapkan fokus coaching bersama guru.</p><span class="sik-pill">&#9997; 30–45 menit</span></div></div>
+        <div class="sik-item"><div class="sik-left"><div class="sik-circle">2</div><div class="sik-line"></div></div><div class="sik-body"><h4>Observasi Kelas</h4><p>Pengamatan pembelajaran dengan instrumen yang disepakati bersama, fokus pada aspek yang menjadi tujuan.</p><span class="sik-pill">&#128065; 1 Jam Pelajaran</span></div></div>
+        <div class="sik-item"><div class="sik-left"><div class="sik-circle">3</div><div class="sik-line"></div></div><div class="sik-body"><h4>Pasca-Observasi (Sesi Coaching)</h4><p>Dialog reflektif menggunakan model GROW; pengawas lebih banyak bertanya daripada berbicara.</p><span class="sik-pill">&#128172; 45–60 menit</span></div></div>
+        <div class="sik-item"><div class="sik-left"><div class="sik-circle">4</div><div class="sik-line"></div></div><div class="sik-body"><h4>Tindak Lanjut</h4><p>Guru mengimplementasikan rencana aksi; pengawas memberikan dukungan jika dibutuhkan.</p><span class="sik-pill">&#9989; 1–2 Minggu</span></div></div>
+        <div class="sik-item"><div class="sik-left"><div class="sik-circle">5</div></div><div class="sik-body"><h4>Review &amp; Siklus Berikutnya</h4><p>Evaluasi bersama terhadap kemajuan dan penetapan tujuan siklus berikutnya.</p><span class="sik-pill">&#128260; Berkelanjutan</span></div></div>
+      </div>
+
+      <div class="art-h2">4.3 Kompetensi Coaching yang Perlu Dikuasai Pengawas</div>
+      <p class="art-p">Menjadi coach yang efektif bukanlah bakat bawaan&mdash;ini adalah seperangkat kompetensi yang dapat dipelajari dan diasah. Berikut adalah kompetensi inti yang perlu dikembangkan:</p>
+      <div class="bul-list">
+        <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Mendengarkan aktif:</strong> Hadir sepenuhnya, menangkap nuansa verbal dan non-verbal, tanpa agenda tersembunyi</div></div>
+        <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Bertanya powerful:</strong> Menyusun pertanyaan terbuka yang mendorong refleksi mendalam, bukan pertanyaan yang mengarah pada jawaban tertentu</div></div>
+        <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Membangun kepercayaan:</strong> Menciptakan ruang aman psikologis di mana guru merasa aman untuk jujur dan rentan</div></div>
+        <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Memberikan umpan balik bermakna:</strong> Bukan pujian kosong atau kritik tajam, tetapi observasi faktual yang memantik refleksi</div></div>
+        <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Mengelola emosi diri:</strong> Kemampuan pengawas untuk tetap tenang, netral, dan penuh empati dalam setiap sesi</div></div>
+        <div class="bul-item"><div class="bul-dot"></div><div class="bul-text"><strong>Menghargai otonomi guru:</strong> Tidak tergoda untuk memberikan solusi, tetapi percaya bahwa guru mampu menemukan jawabannya</div></div>
+      </div>
+    </div>
+
+    <!-- V. TANTANGAN -->
+    <div class="art-section" id="tantangan">
+      <div class="art-h1"><span class="sec-num">V</span> Tantangan dan Strategi Mengatasinya</div>
+      <p class="art-p">Implementasi supervisi berbasis coaching di lapangan tidak selalu mulus. Terdapat berbagai tantangan struktural, kultural, dan individual yang perlu dikenali dan diantisipasi dengan strategi yang tepat.</p>
+
+      <div class="art-h2">5.1 Tantangan Kultural: Hierarki dan Budaya Paternalistik</div>
+      <p class="art-p">Salah satu tantangan terbesar adalah budaya hierarki yang kuat dalam birokrasi pendidikan Indonesia. Hubungan antara pengawas dan guru seringkali diasosiasikan dengan hubungan atasan-bawahan yang membuat guru enggan untuk jujur tentang kesulitan mereka. Di sisi lain, beberapa pengawas pun mengalami kesulitan untuk melepaskan peran sebagai &lsquo;pemberi petunjuk&rsquo; dan beralih menjadi pendengar aktif.</p>
+      <p class="art-p">Strategi untuk mengatasi ini adalah memulai dengan membangun hubungan personal yang autentik sebelum masuk ke sesi coaching formal. Pengawas yang datang bukan sebagai inspektur, tetapi sebagai rekan belajar, secara bertahap akan mengubah dinamika hubungan tersebut.</p>
+
+      <div class="art-h2">5.2 Tantangan Waktu dan Beban Kerja</div>
+      <p class="art-p">Coaching yang efektif membutuhkan waktu yang cukup&mdash;setidaknya 45 hingga 60 menit untuk satu sesi pasca-observasi. Sementara itu, beban kerja pengawas yang menangani belasan sekolah binaan seringkali menjadi hambatan praktis. Demikian pula dengan guru yang memiliki jam mengajar yang padat.</p>
+      <p class="art-p">Solusinya adalah mengintegrasikan coaching ke dalam kegiatan yang sudah ada, seperti rapat KKG/MGMP, sesi Pelatihan Mandiri di Platform Merdeka Mengajar, atau memanfaatkan teknologi untuk sesi coaching daring yang lebih fleksibel.</p>
+
+      <div class="art-h2">5.3 Tantangan Kompetensi: Pengawas sebagai Coach</div>
+      <p class="art-p">Tidak semua pengawas memiliki latar belakang atau pelatihan coaching. Mengadopsi pendekatan ini tanpa pemahaman yang cukup dapat berujung pada coaching yang setengah-setengah&mdash;yang justru kontraproduktif. Guru bisa merasakan ketidakautentikan tersebut dan menjadi lebih resisten.</p>
+      <p class="art-p">Untuk ini, direkomendasikan agar Dinas Pendidikan menyediakan pelatihan coaching bagi pengawas secara terstruktur dan berkelanjutan. Tidak harus sertifikasi ICF yang mahal&mdash;workshop intensif 3&ndash;5 hari dengan praktik langsung dan pendampingan sudah dapat membangun fondasi yang kuat. Pengawas juga disarankan untuk saling melakukan <em>peer coaching</em> sesama pengawas sebagai praktik reflektif.</p>
+    </div>
+
+    <!-- VI. REFLEKSI -->
+    <div class="art-section" id="refleksi">
+      <div class="art-h1"><span class="sec-num">VI</span> Refleksi: Pengawas sebagai Pemimpin Pembelajaran</div>
+      <p class="art-p">Ada pergeseran paradigma yang perlu terjadi dalam cara kita memandang peran pengawas sekolah. Pengawas bukan hanya administrator pendidikan yang memastikan kepatuhan terhadap regulasi. Dalam ekosistem Kurikulum Merdeka, pengawas adalah pemimpin pembelajaran&mdash;sosok yang menginspirasi, memfasilitasi, dan memberdayakan.</p>
+      <p class="art-p">Supervisi berbasis coaching adalah manifestasi konkret dari kepemimpinan pembelajaran tersebut. Setiap sesi coaching yang dilakukan dengan sungguh-sungguh adalah investasi jangka panjang pada kualitas pendidikan&mdash;karena guru yang bertumbuh akan menghasilkan murid yang bertumbuh. Dan murid yang bertumbuh adalah wujud dari Profil Pelajar Pancasila yang kita impikan.</p>
+      <div class="pullquote">
+        <p>Ketika seorang pengawas hadir sebagai coach&mdash;bukan sebagai penilai&mdash;ia sedang memberikan hadiah paling berharga kepada guru: kepercayaan bahwa mereka mampu. Dan kepercayaan itu, ketika dirasakan, mengubah segalanya.</p>
+      </div>
+      <p class="art-p">Pada akhirnya, supervisi akademik berbasis coaching adalah tentang hubungan manusiawi. Tentang satu profesional yang hadir sepenuhnya untuk profesional lain. Tentang pertanyaan yang lebih bermakna daripada jawaban. Tentang keberanian untuk percaya bahwa setiap guru&mdash;di mana pun ia bertugas, apa pun kondisi sekolahnya&mdash;membawa dalam dirinya benih-benih keunggulan yang menunggu untuk disuburkan.</p>
+    </div>
+
+    <!-- VII. KESIMPULAN -->
+    <div class="art-section" id="kesimpulan">
+      <div class="art-h1"><span class="sec-num">VII</span> Kesimpulan</div>
+      <p class="art-p">Supervisi akademik berbasis coaching bukan tren sesaat&mdash;ia adalah respons yang tepat terhadap kebutuhan nyata guru Indonesia yang sedang menjalani transformasi terbesar dalam sejarah pendidikan nasional. Kurikulum Merdeka menuntut guru yang merdeka: merdeka berpikir, merdeka berkreasi, dan merdeka berkembang. Coaching adalah jalan untuk mewujudkan kemerdekaan itu.</p>
+      <p class="art-p">Argumen-argumen yang telah dibangun dalam tulisan ini menunjukkan bahwa coaching unggul bukan karena ia lebih modern atau lebih &lsquo;kekinian&rsquo;, tetapi karena ia lebih manusiawi. Coaching menghormati guru sebagai manusia dewasa yang kompeten, bukan sebagai mesin pelaksana instruksi. Dan penghormatan itu&mdash;yang diwujudkan dalam setiap sesi coaching yang autentik&mdash;adalah fondasi dari pendidikan yang bermartabat.</p>
+      <p class="art-p">Kepada para pengawas sekolah: jadilah coach. Bukan karena regulasi mengharuskan, tetapi karena itulah cara paling bermakna untuk berkontribusi pada kualitas pendidikan. Satu sesi coaching yang sungguh-sungguh dapat mengubah cara seorang guru mengajar seumur hidupnya. Dan itu&mdash;dikalikan ratusan guru di seluruh wilayah binaan kita&mdash;adalah perubahan yang luar biasa.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- REFERENSI -->
+    <div class="references" id="referensi">
+      <div class="ref-title">Daftar Referensi</div>
+      <div class="ref-list">
+        <div class="ref-item">Aguilar, E. (2013). <em>The Art of Coaching: Effective Strategies for School Transformation.</em> Jossey-Bass.</div>
+        <div class="ref-item">Gallwey, W. T. (1974). <em>The Inner Game of Tennis.</em> Random House.</div>
+        <div class="ref-item">Kemendikbudristek. (2022). <em>Panduan Implementasi Kurikulum Merdeka.</em> Pusat Kurikulum dan Pembelajaran.</div>
+        <div class="ref-item">Permendikbudristek No. 12 Tahun 2024 tentang Kurikulum pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.</div>
+        <div class="ref-item">Rock, D. (2008). SCARF: A Brain-Based Model for Collaborating With and Influencing Others. <em>NeuroLeadership Journal, 1</em>(1), 44&ndash;52.</div>
+        <div class="ref-item">Whitmore, J. (2002). <em>Coaching for Performance: GROWing Human Potential and Purpose</em> (3rd ed.). Nicholas Brealey.</div>
+        <div class="ref-item">Zepeda, S. J. (2017). <em>Instructional Supervision: Applying Tools and Concepts</em> (4th ed.). Routledge.</div>
+      </div>
+    </div>
+
+    <!-- AUTHOR CARD -->
+    <div class="author-card">
+      <div class="ac-top">
+        <div class="ac-avatar">VD</div>
+        <div>
+          <div class="ac-name">Dr. Vedia, M.Pd.</div>
+          <div class="ac-role">Pengawas SMA &middot; Dinas Pendidikan Provinsi Banten</div>
+        </div>
+      </div>
+      <div class="ac-bio">Doktor Pendidikan Bahasa dari Universitas Negeri Jakarta. Fasilitator Guru Penggerak Angkatan 9 &amp; 11, Instruktur Nasional Kurikulum 2013, dan penulis lebih dari 30 karya ilmiah dan buku pendidikan. Penerima penghargaan Wardah Inspiring Teacher 2024 dan Guru Berprestasi Nasional 2010.</div>
+      <div class="ac-links">
+        <a href="profil.html" class="ac-link">Lihat Profil Lengkap</a>
+        <a href="artikel.html" class="ac-link">Artikel Lainnya</a>
+        <a href="profil.html#kontak" class="ac-link">Hubungi</a>
+      </div>
+    </div>
+
+    <!-- NAVIGASI ARTIKEL -->
+    <div class="art-nav">
+      <a href="artikel.html" class="art-nav-item">
+        <div class="art-nav-label">&#8592; KEMBALI KE</div>
+        <div class="art-nav-title">Semua Artikel &amp; Panduan</div>
+      </a>
+      <a href="#" class="art-nav-item next">
+        <div class="art-nav-label">ARTIKEL BERIKUTNYA &#8594;</div>
+        <div class="art-nav-title">Lima Pertanyaan Coaching yang Mengubah Cara Guru Mengajar</div>
+      </a>
+    </div>
+
+  </div><!-- /art-content -->
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-card">
+      <div class="sb-title">Daftar Isi</div>
+      <div class="toc-list">
+        <a href="#pendahuluan" class="toc-item">I. Pendahuluan</a>
+        <a href="#landasan" class="toc-item">II. Landasan Teoretis</a>
+        <a href="#argumentasi" class="toc-item">III. Argumentasi</a>
+        <a href="#model" class="toc-item">IV. Deskripsi Model</a>
+        <a href="#tantangan" class="toc-item">V. Tantangan &amp; Strategi</a>
+        <a href="#refleksi" class="toc-item">VI. Refleksi</a>
+        <a href="#kesimpulan" class="toc-item">VII. Kesimpulan</a>
+        <a href="#referensi" class="toc-item">Daftar Referensi</a>
+      </div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-title">Informasi Artikel</div>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Penulis</span>Dr. Vedia, M.Pd.</div>
+        <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Diterbitkan</span>15 April 2026</div>
+        <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Jenis</span>Essay Argumentatif &amp; Deskriptif</div>
+        <div style="font-size:12px;color:var(--textsub)"><span style="color:var(--textmute);display:block;font-size:11px;margin-bottom:1px">Estimasi baca</span>12 menit</div>
+      </div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-title">Bagikan</div>
+      <div class="art-share">
+        <div class="share-btn" style="background:#25d366;color:#fff" onclick="shareWA()">WhatsApp</div>
+        <div class="share-btn" style="background:var(--bluelt);color:var(--blue)" onclick="copyLink()">Salin Tautan</div>
+      </div>
+    </div>
+    <div class="sb-card">
+      <div class="sb-title">Tag</div>
+      <div class="sb-tags">
+        <span class="sb-tag">Coaching</span>
+        <span class="sb-tag">Supervisi</span>
+        <span class="sb-tag">PKG</span>
+        <span class="sb-tag">Kurikulum Merdeka</span>
+        <span class="sb-tag">Guru Reflektif</span>
+        <span class="sb-tag">Model GROW</span>
+        <span class="sb-tag">Pengawas</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <strong>Dr. Vedia, M.Pd.</strong>
+      <p>Pengawas SMA &nbsp;&middot;&nbsp; Dinas Pendidikan Provinsi Banten</p>
+    </div>
+    <div class="ft-links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="kepengawasan.html">Kepengawasan</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="jadwal.html">Jadwal</a>
+      <a href="profil.html#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2026 Dr. Vedia, M.Pd. &mdash; &ldquo;Supervisi Bermakna, Pembelajaran Berkualitas&rdquo;</div>
+</footer>
+
+<script>
+// TOC active highlight on scroll
+const sections = ['pendahuluan','landasan','argumentasi','model','tantangan','refleksi','kesimpulan','referensi'];
+const tocLinks = document.querySelectorAll('.toc-item');
+window.addEventListener('scroll', function(){
+  let cur = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  tocLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#'+cur);
+  });
+});
+
+function shareWA(){
+  window.open('https://wa.me/?text=Artikel%20menarik%20dari%20Dr.%20Vedia%3A%20Supervisi%20Akademik%20Berbasis%20Coaching%20untuk%20Guru%20Kurikulum%20Merdeka%20' + encodeURIComponent(window.location.href));
+}
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(function(){
+    alert('Tautan berhasil disalin!');
+  });
+}
+</script>
+</body>
+</html>

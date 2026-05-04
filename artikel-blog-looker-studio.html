@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looker Studio untuk Pengawas Sekolah – Dr. Vedia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1714;
+    --ink-muted: #5a534d;
+    --ink-faint: #9c948d;
+    --cream: #faf7f2;
+    --paper: #ffffff;
+    --rule: #e4ddd5;
+    --accent: #c0392b;
+    --accent-soft: #f9eeec;
+    --teal: #0f6e56;
+    --teal-soft: #e1f5ee;
+    --amber: #ba7517;
+    --amber-soft: #faeeda;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--ink);
+    padding: 0.5rem 0;
+    text-align: center;
+  }
+  .site-header span {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+  .hero-category {
+    display: inline-block;
+    font-size: 11px;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 16px;
+    margin-bottom: 2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    color: var(--ink);
+  }
+  .hero-lead {
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .author-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .author-info strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+  }
+  .author-info span {
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .meta-divider { color: var(--rule); }
+  .meta-pill {
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .content {
+    padding: 3rem 0 5rem;
+  }
+
+  /* TYPOGRAPHY */
+  .content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin: 3rem 0 1rem;
+    color: var(--ink);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 2rem 0 0.75rem;
+    color: var(--ink);
+  }
+  .content p {
+    margin-bottom: 1.4rem;
+    color: var(--ink);
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 4px solid var(--accent);
+    margin: 2.5rem 0;
+    padding: 1rem 1.5rem;
+    background: var(--accent-soft);
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* STAT GRID */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 2.5rem 0;
+  }
+  .stat-cell {
+    background: var(--paper);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+  }
+  .stat-value {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* SCORE TABLE */
+  .score-table-wrap {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    margin: 2.5rem 0;
+    overflow-x: auto;
+  }
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .score-table thead {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .score-table th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .score-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+  }
+  .score-table tr:last-child td { border-bottom: none; }
+  .score-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .score-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--ink);
+  }
+  .score-bar-fill.good { background: var(--teal); }
+  .score-bar-fill.warn { background: var(--amber); }
+  .score-num {
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 28px;
+    text-align: right;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+  .badge-good { background: var(--teal-soft); color: var(--teal); }
+  .badge-warn { background: var(--amber-soft); color: var(--amber); }
+
+  /* STEPS */
+  .steps {
+    counter-reset: step;
+    margin: 2.5rem 0;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .step-num {
+    counter-increment: step;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: var(--paper);
+  }
+  .step-body strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+  .step-body p { margin: 0; font-size: 0.95rem; color: var(--ink-muted); }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    padding: 1.25rem 1.5rem;
+    margin: 2.5rem 0;
+  }
+  .callout strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .callout p { margin: 0; font-size: 0.95rem; color: var(--ink-muted); }
+
+  /* NEEDS LIST */
+  .needs-list {
+    margin: 2rem 0;
+  }
+  .needs-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .needs-item:last-child { border-bottom: none; }
+  .needs-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--rule);
+    min-width: 2rem;
+    line-height: 1;
+  }
+  .needs-item:first-child .needs-rank { color: var(--accent); }
+  .needs-label { flex: 1; font-size: 0.95rem; }
+  .needs-pct {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  /* FOOTER */
+  .article-footer {
+    border-top: 2px solid var(--ink);
+    padding: 3rem 0 2rem;
+    margin-top: 2rem;
+  }
+  .footer-author {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .footer-author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .footer-author-bio strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  .footer-author-bio p { font-size: 0.9rem; color: var(--ink-muted); margin: 0; }
+
+  .footer-link-box {
+    background: var(--ink);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-link-box p {
+    color: var(--cream);
+    font-size: 0.9rem;
+    margin: 0;
+    opacity: 0.7;
+  }
+  .footer-link-box strong {
+    color: var(--cream);
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+  .footer-link-btn {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    background: var(--cream);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .footer-link-btn:hover { background: var(--accent); color: white; }
+
+  /* TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2rem;
+  }
+  .tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    color: var(--ink-muted);
+    background: var(--paper);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2.5rem 1.25rem 2rem; }
+    .container { padding: 0 1.25rem; }
+    .footer-link-box { flex-direction: column; align-items: flex-start; }
+    .step { grid-template-columns: 40px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span>Inovasi Pendidikan &nbsp;·&nbsp; Teknologi untuk Guru &nbsp;·&nbsp; Best Practice</span>
+</header>
+
+<section class="hero">
+  <div class="hero-category">Teknologi Supervisi</div>
+  <h1>Dari Spreadsheet ke Dashboard: Looker Studio Mengubah Cara Pengawas Sekolah Bekerja</h1>
+  <p class="hero-lead">Bagaimana satu platform gratis dari Google memangkas waktu analisis dari 3–5 hari menjadi 2–3 jam—dan menghasilkan pembinaan guru yang lebih tepat sasaran.</p>
+  <div class="hero-meta">
+    <div class="author-chip">
+      <div class="author-avatar">VD</div>
+      <div class="author-info">
+        <strong>Dr. Vedia, M.Pd.</strong>
+        <span>Pengawas Sekolah, Dinas Pendidikan Provinsi Banten</span>
+      </div>
+    </div>
+    <span class="meta-divider">|</span>
+    <span class="meta-pill">Februari 2026</span>
+    <span class="meta-pill">7 Sekolah Binaan</span>
+    <span class="meta-pill">200 Guru</span>
+  </div>
+</section>
+
+<main class="container">
+  <article class="content">
+
+    <p>Bayangkan Anda mengawasi 200 guru dari 7 sekolah yang berbeda. Setiap semester Anda mengumpulkan data kompetensi, merekap angka dari ratusan form, membuat grafik secara manual di Excel, lalu menyusun laporan yang—saat akhirnya selesai—sudah hampir basi. Itulah kenyataan yang dihadapi banyak pengawas sekolah di Indonesia.</p>
+
+    <p>Saya pernah ada di posisi itu. Sampai saya menemukan Looker Studio.</p>
+
+    <div class="pull-quote">
+      <p>"Data mentah berupa angka-angka hanya menjadi angka. Dashboard yang baik mengubahnya menjadi keputusan."</p>
+    </div>
+
+    <h2>Mengapa Supervisi Konvensional Tidak Lagi Cukup</h2>
+
+    <p>Kurikulum Merdeka membawa tuntutan baru yang nyata. Guru harus menguasai pembelajaran berdiferensiasi, asesmen diagnostik, deep learning, hingga pemanfaatan AI dalam kelas. Kompleksitas ini tidak bisa lagi dikelola dengan catatan manual atau spreadsheet yang terpisah-pisah.</p>
+
+    <p>Sebagai pengawas yang membina 7 SMA di wilayah Tangerang dengan total 200 guru, saya menghadapi pertanyaan klasik: bagaimana saya bisa mengetahui siapa yang benar-benar membutuhkan pendampingan, di aspek apa, dan seberapa mendesak—tanpa menghabiskan berhari-hari hanya untuk menghitung dan membuat grafik?</p>
+
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <span class="stat-value">200</span>
+        <span class="stat-label">Guru Responden</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">7</span>
+        <span class="stat-label">Sekolah Binaan</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">48</span>
+        <span class="stat-label">Indikator Kompetensi</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-value">2–3 jam</span>
+        <span class="stat-label">Waktu Analisis (dari 3–5 hari)</span>
+      </div>
+    </div>
+
+    <h2>Profil Guru yang Saya Hadapi</h2>
+
+    <p>Sebelum berbicara soal teknologi, penting memahami siapa guru-guru ini. Mayoritas (40,5%) berstatus GTY (Guru Tetap Yayasan), diikuti guru honorer 28%. Hanya 17% yang berstatus PNS. Artinya, sebagian besar guru memiliki akses terbatas terhadap pelatihan resmi dari pemerintah.</p>
+
+    <p>Dari sisi pengalaman, sepertiga guru (33%) masih di bawah 5 tahun mengajar—kelompok yang umumnya lebih adaptif terhadap teknologi namun perlu pendampingan pedagogik yang lebih intensif. Di sisi lain, hampir separuh guru (48%) sudah berpengalaman lebih dari 11 tahun—kekayaan kearifan pedagogis yang butuh dukungan dalam beradaptasi dengan paradigma baru.</p>
+
+    <h2>Apa yang Ditemukan Datanya</h2>
+
+    <p>Melalui survei self-assessment menggunakan skala 1–4 yang sengaja dirancang tanpa angka tengah untuk menghindari kecenderungan asal pilih, saya mengumpulkan data dari 200 guru di Januari–Februari 2026. Hasilnya mengungkap pola yang sangat jelas:</p>
+
+    <div class="score-table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>Aspek Kompetensi</th>
+            <th>Skor Rata-rata</th>
+            <th>Visualisasi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Deep Learning</td>
+            <td><strong>3,23</strong></td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-bar-fill good" style="width:80.75%"></div></div>
+                <span class="score-num">3,23</span>
+              </div>
+            </td>
+            <td><span class="badge badge-good">Baik</span></td>
+          </tr>
+          <tr>
+            <td>Asesmen Formatif & Sumatif</td>
+            <td><strong>3,10</strong></td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-bar-fill good" style="width:77.5%"></div></div>
+                <span class="score-num">3,10</span>
+              </div>
+            </td>
+            <td><span class="badge badge-good">Baik</span></td>
+          </tr>
+          <tr>
+            <td>Pembelajaran Berdiferensiasi</td>
+            <td><strong>3,09</strong></td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-bar-fill good" style="width:77.25%"></div></div>
+                <span class="score-num">3,09</span>
+              </div>
+            </td>
+            <td><span class="badge badge-good">Baik</span></td>
+          </tr>
+          <tr>
+            <td>Kurikulum Merdeka</td>
+            <td><strong>3,08</strong></td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-bar-fill good" style="width:77%"></div></div>
+                <span class="score-num">3,08</span>
+              </div>
+            </td>
+            <td><span class="badge badge-good">Baik</span></td>
+          </tr>
+          <tr>
+            <td>Asesmen Diagnostik</td>
+            <td><strong>3,03</strong></td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-bar-fill good" style="width:75.75%"></div></div>
+                <span class="score-num">3,03</span>
+              </div>
+            </td>
+            <td><span class="badge badge-good">Baik</span></td>
+          </tr>
+          <tr>
+            <td>Pemanfaatan AI</td>
+            <td><strong>2,87</strong></td>
+            <td>
+              <div class="score-bar-wrap">
+                <div class="score-bar"><div class="score-bar-fill warn" style="width:71.75%"></div></div>
+                <span class="score-num">2,87</span>
+              </div>
+            </td>
+            <td><span class="badge badge-warn">Cukup</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Pola yang muncul sangat mengungkap. Guru paling kuat di Deep Learning—mereka sudah bergeser dari paradigma teacher-centered—namun paling lemah dalam menggunakan AI secara praktis dalam pembelajaran. Ironisnya, mereka justru paling memahami etika AI (skor 3,06), tetapi skor penggunaan AI untuk mengembangkan bahan ajar hanya 2,75. Sadar tapi belum terampil. Gap yang sangat spesifik, dan kini saya punya datanya.</p>
+
+    <div class="pull-quote">
+      <p>"Pernah mengikuti pelatihan tidak selalu berbanding lurus dengan tingkat kompetensi. Data ini menjadi buktinya."</p>
+    </div>
+
+    <h2>Bagaimana Looker Studio Mengubah Segalanya</h2>
+
+    <p>Looker Studio (sebelumnya Google Data Studio) adalah platform visualisasi data gratis dari Google. Yang membuatnya luar biasa untuk pengawas sekolah adalah kemampuannya terhubung langsung ke Google Sheets—yang sudah menjadi tempat data survei otomatis tersimpan dari Google Forms.</p>
+
+    <p>Proses yang saya lakukan bisa dirangkum dalam lima langkah utama:</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Desain survei yang terstruktur di Google Forms</strong>
+          <p>48 kolom data mencakup demografi, riwayat pelatihan, dan self-assessment 36 indikator kompetensi. Skala 1–4 dipilih untuk menghindari central tendency bias.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Pembersihan dan validasi data di Google Sheets</strong>
+          <p>Menghapus duplikasi, memastikan konsistensi format nama sekolah dan mata pelajaran, memvalidasi logika data. Prinsip: garbage in, garbage out.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Koneksi Google Sheets ke Looker Studio</strong>
+          <p>Melalui lookerstudio.google.com, pilih konektor Google Sheets, konfigurasi tipe data setiap kolom (numerik, teks, tanggal), lalu buat laporan baru.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Desain dashboard multi-halaman yang interaktif</strong>
+          <p>Lima halaman: Overview, Perbandingan Sekolah, Analisis Per Aspek, Kebutuhan Pelatihan, dan Rekomendasi. Lengkap dengan filter, drill-down, dan color coding otomatis.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Berbagi dengan stakeholder lewat link</strong>
+          <p>Kepala sekolah, dinas pendidikan, bahkan guru sendiri bisa mengakses dashboard yang sama secara real-time. Tidak perlu kirim file PDF setiap bulan.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Tips Implementasi</strong>
+      <p>Gunakan filter Control di bagian atas dashboard agar kepala sekolah bisa langsung menyaring data sekolahnya sendiri. Cross-filtering membuat analisis multi-dimensi terasa seperti percakapan dengan data, bukan sekadar melihat tabel statis.</p>
+    </div>
+
+    <h2>Apa yang Dibutuhkan Guru Selanjutnya</h2>
+
+    <p>Data kebutuhan pelatihan yang dikumpulkan dari 200 guru mengungkap urutan prioritas yang jelas. Yang paling mengejutkan: meskipun skor Deep Learning paling tinggi, hampir separuh guru tetap merasa perlu pendampingan di aspek ini. Ini tanda kesadaran bahwa Deep Learning adalah domain yang terus berkembang.</p>
+
+    <div class="needs-list">
+      <div class="needs-item">
+        <span class="needs-rank">1</span>
+        <span class="needs-label">Pemanfaatan Teknologi & AI dalam Pembelajaran</span>
+        <span class="needs-pct">57,5%</span>
+      </div>
+      <div class="needs-item">
+        <span class="needs-rank">2</span>
+        <span class="needs-label">Pembelajaran Mendalam (Deep Learning)</span>
+        <span class="needs-pct">49,5%</span>
+      </div>
+      <div class="needs-item">
+        <span class="needs-rank">3</span>
+        <span class="needs-label">Pembelajaran Berdiferensiasi</span>
+        <span class="needs-pct">48,0%</span>
+      </div>
+      <div class="needs-item">
+        <span class="needs-rank">4</span>
+        <span class="needs-label">Perancangan Kokurikuler</span>
+        <span class="needs-pct">45,5%</span>
+      </div>
+      <div class="needs-item">
+        <span class="needs-rank">5</span>
+        <span class="needs-label">Penyusunan Modul Ajar / RPP</span>
+        <span class="needs-pct">43,0%</span>
+      </div>
+    </div>
+
+    <p>Dari data ini, program pembinaan 2026 dirancang secara konkret: workshop Pemanfaatan AI (Claude, ChatGPT) untuk 120 guru di Q2, pelatihan Pembelajaran Berdiferensiasi untuk 100 guru, bimtek Penyusunan Modul Ajar di Q3, dan pendampingan individual bulanan untuk 25 guru dengan skor di bawah 2,5.</p>
+
+    <h2>Dampak Nyata yang Dirasakan</h2>
+
+    <p>Transformasi ini bukan sekadar soal teknologi. Yang berubah adalah kualitas percakapan antara pengawas dan kepala sekolah. Dulu, pertemuan supervisi diisi dengan debat tentang "data mana yang benar." Kini, semua orang melihat dashboard yang sama, dan percakapan langsung bergerak ke: "Apa yang perlu kita lakukan?"</p>
+
+    <p>Efisiensi waktu—dari 3–5 hari menjadi 2–3 jam—adalah bonus. Yang lebih bermakna adalah bahwa program pembinaan kini bukan lagi berdasarkan asumsi atau intuisi, melainkan berdasarkan bukti. Setiap guru yang masuk program pelatihan, masuk karena datanya memang menunjukkan kebutuhan tersebut.</p>
+
+    <div class="callout">
+      <strong>Catatan untuk Rekan Pengawas</strong>
+      <p>Anda tidak perlu menjadi ahli IT untuk memulai. Jika Anda bisa membuat Google Forms dan Google Sheets, Anda sudah punya 80% dari yang dibutuhkan. Langkah pertama: rancang satu survei sederhana, hubungkan ke Looker Studio, buat tiga chart saja. Dari sana, Anda akan tahu sendiri bagaimana melanjutkannya.</p>
+    </div>
+
+    <h2>Rekomendasi untuk Dinas Pendidikan</h2>
+
+    <p>Best practice ini tidak akan bermakna jika hanya berhenti di satu pengawas. Ada beberapa hal yang perlu didorong secara sistemik. Pertama, pelatihan Looker Studio perlu dimasukkan dalam program pengembangan kompetensi pengawas di seluruh provinsi. Kedua, perlu ada standardisasi instrumen survei kompetensi guru agar data antar wilayah bisa dibandingkan dan diagregasi untuk perencanaan kebijakan daerah.</p>
+
+    <p>Ketiga, dan yang paling penting: dashboard ini harus diupdate secara berkala—minimal setiap semester—agar bisa menjadi alat monitoring perkembangan yang sesungguhnya, bukan sekadar potret satu waktu.</p>
+
+    <div class="article-footer">
+      <div class="footer-author">
+        <div class="footer-author-avatar">VD</div>
+        <div class="footer-author-bio">
+          <strong>Dr. Vedia, M.Pd.</strong>
+          <p>Pengawas Sekolah pada Dinas Pendidikan Provinsi Banten. Membina 7 SMA di wilayah Tangerang. Aktif mengembangkan praktik supervisi berbasis data dan teknologi untuk meningkatkan efektivitas pembinaan guru.</p>
+        </div>
+      </div>
+
+      <div class="footer-link-box">
+        <div>
+          <strong>Akses Dashboard Looker Studio</strong>
+          <p>Lihat langsung visualisasi data Peta Kompetensi Guru dari 200 responden di 7 sekolah binaan.</p>
+        </div>
+        <a class="footer-link-btn" href="https://lookerstudio.google.com/s/ts2cRRC5twk" target="_blank">Buka Dashboard →</a>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Looker Studio</span>
+        <span class="tag">Supervisi Pendidikan</span>
+        <span class="tag">Kurikulum Merdeka</span>
+        <span class="tag">Kompetensi Guru</span>
+        <span class="tag">Visualisasi Data</span>
+        <span class="tag">Google Data Studio</span>
+        <span class="tag">Best Practice</span>
+      </div>
+    </div>
+
+  </article>
+</main>
+
+</body>
+</html>

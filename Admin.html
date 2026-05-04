@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6/tinymce.min.js"></script>
+<meta charset="UTF-8">
+<title>Dashboard Admin</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  display: flex;
+  background: #f4f6f9;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #1e3a5f;
+  color: white;
+  height: 100vh;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* FORM */
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #2b6cb0;
+  color: white;
+}
+
+.btn-delete {
+  background: red;
+  color: white;
+}
+
+.btn-edit {
+  background: orange;
+  color: white;
+}
+
+/* LIST */
+.list-item {
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+
+.small {
+  font-size: 12px;
+  color: gray;
+}
+
+.flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>📘 Admin</h2>
+  <a href="#">Dashboard</a>
+  <a href="#">Tambah Artikel</a>
+  <a href="#">Data Artikel</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- FORM -->
+  <div class="card">
+    <h3>✏️ Tambah / Edit Artikel</h3>
+
+<input type="hidden" id="editId">
+
+<input type="text" id="judul" placeholder="Judul artikel">
+
+<!-- ✅ TAMBAHKAN DI SINI -->
+<input type="file" id="uploadGambar" accept="image/*">
+
+<textarea id="isi" placeholder="Isi artikel" rows="5"></textarea>
+
+
+<script>
+let gambarBase64 = "";
+
+document.addEventListener("DOMContentLoaded", function(){
+
+  const input = document.getElementById("uploadGambar");
+
+  if(input){
+    input.addEventListener("change", function(e){
+      const file = e.target.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function(){
+        gambarBase64 = reader.result;
+        console.log("Gambar berhasil di-load"); // debug
+      };
+
+      if(file){
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+});
+
+tinymce.init({
+  selector: '#isi',
+  height: 400,
+  menubar: true,
+  plugins: 'lists link image table code',
+  toolbar: `
+    undo redo | formatselect | 
+    bold italic underline | 
+    alignleft aligncenter alignright | 
+    bullist numlist | 
+    link image | code
+  `
+});
+</script>
+
+    <select id="kategori">
+      <option value="Artikel">Artikel</option>
+      <option value="Panduan">Panduan</option>
+      <option value="Kegiatan">Kegiatan</option>
+    </select>
+
+    <button class="btn-primary" onclick="simpan()">💾 Simpan</button>
+  </div>
+
+  <!-- LIST -->
+  <div class="card">
+    <h3>📄 Daftar Artikel</h3>
+    <div id="list"></div>
+  </div>
+
+</div>
+
+<script>
+
+function getData() {
+  return JSON.parse(localStorage.getItem('artikel') || '[]');
+}
+
+function saveData(data) {
+  localStorage.setItem('artikel', JSON.stringify(data));
+}
+
+ function simpan() {
+  let data = getData();
+
+  const id = document.getElementById('editId').value;
+  const judul = document.getElementById('judul').value;
+  let isi = tinymce.get("isi").getContent();
+
+  isi = isi.replace(/class="Mso[^"]*"/g, '');
+  isi = isi.replace(/style="[^"]*mso-[^"]*"/g, '');
+
+  const kategori = document.getElementById('kategori').value;
+
+  if (!judul || tinymce.get("isi").getContent({ format: 'text' }).trim() === '') {
+    alert("Judul dan isi wajib diisi!");
+    return;
+  }
+
+  if (id) {
+    data = data.map(a => {
+      if (a.id == id) {
+        return { ...a, judul, isi, kategori, gambar: gambarBase64 || a.gambar };
+      }
+      return a;
+    });
+  } else {
+    data.push({
+      id: Date.now(),
+      judul,
+      isi,
+      kategori,
+      gambar: gambarBase64,
+      tanggal: new Date().toLocaleDateString()
+    });
+  }
+
+  saveData(data);
+  resetForm();
+  tampilkan();
+}
+
+function editArtikel(id) {
+  const data = getData();
+  const a = data.find(x => x.id == id);
+  gambarBase64 = a.gambar || "";
+
+  document.getElementById('editId').value = a.id;
+  document.getElementById('judul').value = a.judul;
+  tinymce.get("isi").setContent(a.isi);
+  document.getElementById('kategori').value = a.kategori;
+}
+
+
+function resetForm() {
+  document.getElementById('editId').value = '';
+  document.getElementById('judul').value = '';
+  tinymce.get("isi").setContent('');
+}
+
+function tampilkan() {
+  let data = getData().reverse();
+  let html = '';
+
+  data.forEach(a => {
+    html += `
+      <div class="list-item flex">
+        <div>
+          <b>${a.judul}</b><br>
+          <span class="small">${a.tanggal} - ${a.kategori}</span>
+        </div>
+        <div>
+          <button class="btn-edit" onclick="editArtikel(${a.id})">Edit</button>
+          <button class="btn-delete" onclick="hapus(${a.id})">Hapus</button>
+		  function hapus(id) {
+  let data = getData().filter(a => a.id !== id);
+  saveData(data);
+  tampilkan();
+}
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById('list').innerHTML = html;
+}
+
+tampilkan();
+
+</script>
+
+</body>
+</html>

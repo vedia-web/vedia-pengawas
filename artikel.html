@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artikel &amp; Panduan — Dr. Vedia, M.Pd.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1565c0;--blue2:#1976d2;--bluelt:#e3f2fd;--bluemed:#90caf9;
+  --navy:#1a2540;--white:#fff;--cream:#f4f8fd;
+  --text:#1a2540;--textsub:#4a6080;--textmute:#8aa4c2;
+  --border:#d0e4f7;--borderl:rgba(208,228,247,.6);
+  --teal:#0f6e56;--tealt:#e1f5ee;--tealb:#9fe1cb;
+  --amber:#854f0b;--ambert:#faeeda;--amberb:#fac775;
+  --purple:#534ab7;--purplet:#eeedfe;
+  --green:#3b6d11;--greent:#eaf3de;
+  --coral:#993c1d;--coralt:#faece7;
+  --red:#b71c1c;--redlt:#ffebee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);padding:7px 32px;display:flex;justify-content:space-between;align-items:center}
+.topbar-l{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px}
+.topbar-r{display:flex;gap:18px}
+.topbar-r a{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.topbar-r a:hover{color:#90caf9}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--white);padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--blue2);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-logo svg{width:22px;height:22px;fill:#fff}
+.nb-name{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.2}
+.nb-sub{font-size:10.5px;color:var(--textmute);letter-spacing:.3px}
+.nav-links{display:flex}
+.nav-links a{padding:18px 11px;font-size:12.5px;font-weight:500;color:#4a6080;text-decoration:none;position:relative;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:'';position:absolute;bottom:0;left:11px;right:11px;height:2px;background:var(--blue2);border-radius:2px 2px 0 0}
+.nav-cta{background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--blue2)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{background:var(--white);border-bottom:0.5px solid var(--border);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--textmute)}
+.breadcrumb a{color:var(--blue);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--border)}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--blue);padding:44px 32px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:0.5px solid rgba(255,255,255,.2);color:#b5d4f4;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:16px;letter-spacing:.7px}
+.ph-eyebrow span{width:5px;height:5px;background:#b5d4f4;border-radius:50%}
+.ph-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:10px}
+.ph-title em{color:#90caf9;font-style:italic}
+.ph-sub{font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.75;max-width:520px}
+.ph-counts{display:flex;gap:14px;flex-wrap:wrap}
+.ph-count{background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.15);border-radius:10px;padding:12px 18px;text-align:center}
+.ph-count .n{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;line-height:1}
+.ph-count .l{font-size:11px;color:rgba(255,255,255,.55);margin-top:4px;line-height:1.3}
+
+/* ── SECTIONS ── */
+.section{padding:40px 32px}
+.section.white{background:var(--white)}
+.section.cream{background:var(--cream)}
+.sec-ey{font-size:10.5px;font-weight:600;color:var(--blue);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:6px}
+.sec-h{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--navy);line-height:1.25;margin-bottom:8px}
+.sec-s{font-size:13px;color:var(--textsub);line-height:1.7;max-width:560px;margin-bottom:24px}
+
+/* ── FILTER BAR ── */
+.filter-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ftab{background:var(--white);border:0.5px solid var(--border);color:var(--textsub);font-size:12.5px;font-weight:500;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s;user-select:none}
+.ftab:hover{border-color:var(--bluemed);color:var(--blue)}
+.ftab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--white);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;min-width:220px}
+.search-box input{border:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--text);background:transparent;width:100%}
+.search-box input::placeholder{color:var(--textmute)}
+.search-ic{color:var(--textmute);font-size:14px;flex-shrink:0}
+
+/* ── FEATURED ARTICLE ── */
+.featured{background:var(--white);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 340px;margin-bottom:28px;transition:box-shadow .2s}
+.featured:hover{box-shadow:0 8px 32px rgba(21,101,192,.1)}
+.feat-body{padding:28px 28px 24px}
+.feat-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:3px 12px;border-radius:20px;margin-bottom:14px;letter-spacing:.5px}
+.feat-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--navy);line-height:1.35;margin-bottom:10px}
+.feat-excerpt{font-size:13px;color:var(--textsub);line-height:1.8;margin-bottom:18px}
+.feat-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.feat-author{display:flex;align-items:center;gap:8px}
+.feat-avatar{width:28px;height:28px;border-radius:50%;background:var(--bluelt);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--blue);flex-shrink:0}
+.feat-author-name{font-size:12.5px;font-weight:500;color:var(--navy)}
+.feat-date{font-size:12px;color:var(--textmute)}
+.feat-read{font-size:12px;color:var(--textmute)}
+.feat-cta{margin-top:18px;display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;transition:background .2s}
+.feat-cta:hover{background:var(--blue2)}
+.feat-img{background:var(--blue);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.feat-img-label{font-family:'Playfair Display',serif;font-size:22px;color:rgba(255,255,255,.15);text-align:center;padding:20px;line-height:1.4}
+.feat-badge{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.15);border:0.5px solid rgba(255,255,255,.25);color:#fff;font-size:10px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:.5px}
+
+/* ── ARTICLE GRID ── */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.art-card{background:var(--white);border:0.5px solid var(--border);border-radius:13px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.art-card:hover{border-color:var(--bluemed);transform:translateY(-3px);box-shadow:0 8px 24px rgba(21,101,192,.1)}
+.art-thumb{height:100px;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.th-blue{background:var(--blue)} .th-teal{background:#00695c} .th-sky{background:#0288d1}
+.th-indigo{background:#283593} .th-green{background:#2e7d32} .th-amber{background:#e65100}
+.th-navy{background:var(--navy)} .th-purple{background:#4527a0} .th-slate{background:#37474f}
+.th-red{background:#b71c1c} .th-cyan{background:#00838f} .th-brown{background:#4e342e}
+.th-label{font-family:'Playfair Display',serif;font-size:14px;color:rgba(255,255,255,.22);text-align:center;padding:0 12px;line-height:1.4}
+.art-cat{position:absolute;top:8px;left:8px;font-size:10px;font-weight:600;padding:2px 9px;border-radius:10px}
+.ac-supervisi{background:rgba(33,150,243,.3);color:#bbdefb;border:0.5px solid rgba(144,202,249,.4)}
+.ac-kurikulum{background:rgba(0,150,136,.25);color:#b2dfdb;border:0.5px solid rgba(128,203,196,.3)}
+.ac-panduan{background:rgba(255,193,7,.28);color:#fff8e1;border:0.5px solid rgba(255,224,130,.35)}
+.ac-regulasi{background:rgba(63,81,181,.3);color:#c5cae9;border:0.5px solid rgba(159,168,218,.3)}
+.ac-literasi{background:rgba(46,125,50,.3);color:#c8e6c9;border:0.5px solid rgba(129,199,132,.3)}
+.ac-asesmen{background:rgba(230,81,0,.3);color:#ffe0b2;border:0.5px solid rgba(255,183,77,.3)}
+.ac-manajerial{background:rgba(69,39,160,.3);color:#d1c4e9;border:0.5px solid rgba(179,157,219,.3)}
+.art-new{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.2);color:#fff;font-size:9px;font-weight:600;padding:2px 7px;border-radius:8px;letter-spacing:.4px}
+.art-body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+.art-body h4{font-size:13px;font-weight:500;color:var(--navy);line-height:1.45;margin-bottom:6px;flex:1}
+.art-body p{font-size:11.5px;color:var(--textsub);line-height:1.6;margin-bottom:10px}
+.art-foot{padding:9px 16px;border-top:0.5px solid var(--borderl);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.art-date{font-size:11px;color:var(--textmute)}
+.art-arr{font-size:13px;color:var(--bluemed)}
+
+/* ── PANDUAN SECTION ── */
+.panduan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.panduan-card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,box-shadow .2s;cursor:pointer}
+.panduan-card:hover{border-color:var(--bluemed);box-shadow:0 4px 16px rgba(21,101,192,.08)}
+.pan-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.pi-b{background:var(--bluelt)} .pi-t{background:var(--tealt)} .pi-a{background:var(--ambert)}
+.pi-p{background:var(--purplet)} .pi-g{background:var(--greent)} .pi-c{background:var(--coralt)}
+.pan-content h4{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:4px;line-height:1.35}
+.pan-content p{font-size:12px;color:var(--textsub);line-height:1.6;margin-bottom:8px}
+.pan-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pan-type{font-size:10px;font-weight:500;padding:2px 8px;border-radius:8px}
+.pt-pdf{background:var(--redlt);color:var(--red)}
+.pt-doc{background:var(--bluelt);color:#0c447c}
+.pt-xls{background:var(--greent);color:var(--green)}
+.pan-size{font-size:11px;color:var(--textmute)}
+.pan-dl{margin-left:auto;background:var(--blue);color:#fff;font-size:11.5px;font-weight:500;padding:6px 14px;border-radius:6px;text-decoration:none;flex-shrink:0;align-self:center;transition:background .2s}
+.pan-dl:hover{background:var(--blue2)}
+
+/* ── PUBLIKASI TABLE ── */
+.pub-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:12px;overflow:hidden;border:0.5px solid var(--border)}
+.pub-table th{background:var(--navy);color:#fff;font-size:12px;font-weight:500;padding:12px 16px;text-align:left;letter-spacing:.3px}
+.pub-table td{font-size:12.5px;color:var(--textsub);padding:11px 16px;border-bottom:0.5px solid var(--borderl);vertical-align:top;line-height:1.5}
+.pub-table tr:last-child td{border-bottom:none}
+.pub-table tr:hover td{background:#f9fbff}
+.pub-title{font-weight:500;color:var(--navy)}
+.pub-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:8px;font-weight:500;white-space:nowrap}
+.pb-buku{background:var(--tealt);color:#085041}
+.pb-jurnal{background:var(--bluelt);color:#0c447c}
+.pb-prosiding{background:var(--ambert);color:#633806}
+.pb-antologi{background:var(--purplet);color:#3c3489}
+
+/* ── CTA NEWSLETTER ── */
+.newsletter{background:var(--navy);border-radius:14px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.nl-text h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:6px}
+.nl-text p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6}
+.nl-form{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.nl-input{background:rgba(255,255,255,.1);border:0.5px solid rgba(255,255,255,.2);border-radius:7px;padding:9px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#fff;outline:none;min-width:220px}
+.nl-input::placeholder{color:rgba(255,255,255,.4)}
+.nl-btn{background:#90caf9;color:var(--navy);font-size:13px;font-weight:600;padding:9px 22px;border-radius:7px;border:none;cursor:pointer;white-space:nowrap;transition:background .2s}
+.nl-btn:hover{background:#bbdefb}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:var(--blue);border-radius:14px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px}
+.cta-text h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:5px}
+.cta-text p{font-size:13px;color:rgba(255,255,255,.7)}
+.cta-btns{display:flex;gap:8px;flex-shrink:0}
+.btn-white{background:#fff;color:var(--blue);font-size:13px;font-weight:500;padding:9px 20px;border-radius:7px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn-white:hover{background:var(--bluelt)}
+.btn-ghost-wh{background:transparent;color:#fff;font-size:13px;padding:9px 20px;border-radius:7px;text-decoration:none;border:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.btn-ghost-wh:hover{border-color:rgba(255,255,255,.6)}
+
+/* ── TAGS CLOUD ── */
+.tags-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+.tag{background:var(--white);border:0.5px solid var(--border);color:var(--textsub);font-size:12px;padding:5px 13px;border-radius:20px;cursor:pointer;transition:all .2s}
+.tag:hover,.tag.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag .cnt{font-size:10px;color:var(--textmute);margin-left:3px}
+.tag:hover .cnt,.tag.active .cnt{color:rgba(255,255,255,.7)}
+
+/* ── SIDEBAR LAYOUT ── */
+.content-sidebar{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+.sidebar-card{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:18px 18px;margin-bottom:14px}
+.sidebar-card h4{font-size:13.5px;font-weight:500;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:0.5px solid var(--borderl)}
+.popular-list{display:flex;flex-direction:column;gap:10px}
+.pop-item{display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:0.5px solid var(--borderl);cursor:pointer}
+.pop-item:last-child{border-bottom:none;padding-bottom:0}
+.pop-num{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--bluemed);line-height:1;flex-shrink:0;width:20px}
+.pop-text{font-size:12.5px;color:var(--textsub);line-height:1.5}
+.pop-text strong{display:block;color:var(--navy);font-weight:500;margin-bottom:2px}
+.cat-list{display:flex;flex-direction:column;gap:6px}
+.cat-item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:7px;cursor:pointer;transition:background .2s}
+.cat-item:hover{background:var(--cream)}
+.cat-name{font-size:13px;color:var(--textsub);display:flex;align-items:center;gap:8px}
+.cat-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.cat-n{font-size:11px;background:var(--cream);color:var(--textmute);padding:2px 7px;border-radius:8px;font-weight:500}
+
+/* ── FOOTER ── */
+.footer{background:var(--navy);padding:32px 32px 18px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;border-bottom:0.5px solid rgba(255,255,255,.08);padding-bottom:18px;margin-bottom:14px}
+.ft-brand strong{font-family:'Playfair Display',serif;font-size:15px;color:#fff}
+.ft-brand p{font-size:11.5px;color:rgba(255,255,255,.4);margin-top:3px}
+.ft-links{display:flex;gap:18px;flex-wrap:wrap}
+.ft-links a{font-size:12px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:#90caf9}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .articles-grid{grid-template-columns:repeat(2,1fr)}
+  .panduan-grid{grid-template-columns:1fr}
+  .content-sidebar{grid-template-columns:1fr}
+  .featured{grid-template-columns:1fr}
+  .feat-img{min-height:160px}
+  .sidebar-card{display:none}
+}
+@media(max-width:640px){
+  .articles-grid{grid-template-columns:1fr}
+  .page-hero{grid-template-columns:1fr}
+  .ph-counts{display:none}
+  .nav-links{display:none}
+  .topbar-r{display:none}
+  .section{padding:28px 16px}
+  .breadcrumb,.topbar,.navbar{padding-left:16px;padding-right:16px}
+  .newsletter{flex-direction:column}
+  .nl-input{min-width:unset;width:100%}
+  .cta-banner{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-l">DR. VEDIA, M.PD. &mdash; PENGAWAS SMA DINAS PENDIDIKAN PROVINSI BANTEN</span>
+  <div class="topbar-r">
+    <a href="https://dindikbud.bantenprov.go.id/">Portal Dindikbud Banten</a>
+    <a href="https://dindikbud.bantenprov.go.id/dilaplah/">Dindikbud Banten-Dilaplah</a>
+    <a href="https://kinerja.bkn.go.id/login">e-Kinerja BKN</a>
+	<a href="https://asndigital.bkn.go.id/">ASN Digital</a>
+  </div>
+</div>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+    <div><div class="nb-name">Dr. Vedia, M.Pd.</div><div class="nb-sub">Pengawas SMA &middot; Banten</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="kepengawasan.html">Kepengawasan</a>
+    <a href="artikel.html" class="act">Artikel &amp; Panduan</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a href="galeri.html">Galeri</a>
+  </div>
+  <a href="profil.html#kontak" class="nav-cta">Hubungi Saya</a>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Beranda</a>
+  <span class="sep">/</span>
+  <span>Artikel &amp; Panduan</span>
+</div>
+
+<!-- ══ PAGE HERO ══ -->
+<div class="page-hero">
+  <div>
+    <div class="ph-eyebrow"><span></span>KEPENGAWASAN &middot; PENDIDIKAN &middot; LITERASI</div>
+    <div class="ph-title">Artikel &amp; <em>Panduan</em><br>Dr. Vedia, M.Pd.</div>
+    <div class="ph-sub">Kumpulan tulisan, kajian, panduan praktis, dan dokumen kepengawasan yang dapat dimanfaatkan oleh pengawas, kepala sekolah, dan guru di seluruh Indonesia.</div>
+  </div>
+  <div class="ph-counts">
+    <div class="ph-count"><div class="n">30+</div><div class="l">Total<br>Publikasi</div></div>
+    <div class="ph-count"><div class="n">12</div><div class="l">Dokumen<br>Panduan</div></div>
+    <div class="ph-count"><div class="n">7</div><div class="l">Kategori<br>Topik</div></div>
+  </div>
+</div>
+
+<!-- ══ ARTIKEL UTAMA ══ -->
+<div class="section white">
+  <div class="sec-ey">Sorotan</div>
+  <div class="sec-h">Artikel Pilihan Terbaru</div>
+
+  <!-- Featured -->
+  <div class="featured">
+    <div class="feat-body">
+      <div class="feat-tag" style="background:var(--bluelt);color:#0c447c">&#128221; Supervisi Akademik</div>
+      <div class="feat-title">Supervisi Akademik Berbasis Coaching untuk Guru Kurikulum Merdeka: Sebuah Kajian Argumentatif</div>
+      <div class="feat-excerpt">Artikel ini membangun argumen bahwa supervisi akademik berbasis coaching merupakan pendekatan paling relevan dalam mendampingi guru yang mengimplementasikan Kurikulum Merdeka. Dengan mengedepankan prinsip kemitraan, pertanyaan reflektif, dan pengembangan kesadaran diri, coaching memungkinkan guru tumbuh dari dalam&mdash;bukan sekadar mematuhi arahan dari luar. Disajikan secara argumentatif dan deskriptif lengkap dengan model GROW, siklus supervisi lima fase, dan panduan implementasi praktis bagi pengawas sekolah.</div>
+      <div class="feat-meta">
+        <div class="feat-author">
+          <div class="feat-avatar">VD</div>
+          <div class="feat-author-name">Dr. Vedia, M.Pd.</div>
+        </div>
+        <span class="feat-date">&#128197; 15 April 2026</span>
+        <span class="feat-read">&#9200; 12 menit baca</span>
+      </div>
+      <a href="artikel-coaching.html" class="feat-cta">Baca Artikel Lengkap &#8594;</a>
+    </div>
+    <div class="feat-img">
+      <div class="feat-img-label">Supervisi<br>Akademik<br>Berbasis<br>Coaching</div>
+      <span class="feat-badge">&#10024; ARTIKEL UNGGULAN</span>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-wrap">
+    <div class="filter-tabs">
+      <div class="ftab active" onclick="filterArtikel('semua',this)">Semua</div>
+      <div class="ftab" onclick="filterArtikel('supervisi',this)">Supervisi</div>
+      <div class="ftab" onclick="filterArtikel('kurikulum',this)">Kurikulum Merdeka</div>
+      <div class="ftab" onclick="filterArtikel('asesmen',this)">Asesmen</div>
+      <div class="ftab" onclick="filterArtikel('literasi',this)">Literasi</div>
+      <div class="ftab" onclick="filterArtikel('regulasi',this)">Regulasi</div>
+      <div class="ftab" onclick="filterArtikel('manajerial',this)">Manajerial</div>
+    </div>
+    <div class="search-box">
+      <span class="search-ic">&#9906;</span>
+      <input type="text" placeholder="Cari artikel..." oninput="searchArtikel(this.value)">
+    </div>
+  </div>
+
+  <!-- Article Grid + Sidebar -->
+  <div class="content-sidebar">
+    <div>
+      <div class="articles-grid" id="artikelGrid">
+
+        <div class="art-card" data-cat="supervisi">
+          <div class="art-thumb th-teal">
+            <div class="art-cat ac-supervisi">Supervisi</div>
+            <div class="th-label">Coaching&nbsp;Reflektif</div>
+            <span class="art-new">BARU</span>
+          </div>
+          <div class="art-body">
+            <h4>Lima Pertanyaan Coaching yang Mengubah Cara Guru Mengajar</h4>
+            <p>Kumpulan pertanyaan powerful berbasis model GROW yang terbukti membuka refleksi mendalam guru pascaobservasi.</p>
+          
+      <a href="artikel-coaching-pertanyaan.html" class="feat-cta">Baca Artikel Lengkap &#8594;</a>
+    </div>
+          <div class="art-foot"><span class="art-date">10 Apr 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="kurikulum">
+          <div class="art-thumb th-sky">
+            <div class="art-cat ac-kurikulum">Kurikulum Merdeka</div>
+            <div class="th-label">Modul&nbsp;Ajar</div>
+            <span class="art-new">BARU</span>
+          </div>
+          <div class="art-body">
+            <h4>Panduan Penyusunan Modul Ajar Pembelajaran Mendalam</h4>
+            <p>Langkah praktis menyusun modul ajar dengan pendekatan Pembelajaran Mendalam sesuai Kurikulum Merdeka versi tahun 2025.</p>
+            <a href="artikel-modul-ajar-2025.html" class="feat-cta">Baca Artikel Lengkap &#8594;</a>
+		  </div>
+          <div class="art-foot"><span class="art-date">4 Mei 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="asesmen">
+          <div class="art-thumb th-amber">
+            <div class="art-cat ac-asesmen">Asesmen</div>
+            <div class="th-label">ANBK&nbsp;2026</div>
+          </div>
+          <div class="art-body">
+            <h4>Membaca Rapor Pendidikan: Panduan Analisis Hasil ANBK untuk Pengawas</h4>
+            <p>Cara menginterpretasi data Rapor Pendidikan dan menyusun rekomendasi tindak lanjut berbasis bukti.</p>
+          <a href="artikel-rapor-pendidikan-anbk.html" class="feat-cta">Baca Artikel Lengkap &#8594;</a>
+		  </div>
+          <div class="art-foot"><span class="art-date">28 Mar 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="supervisi">
+          <div class="art-thumb th-indigo">
+            <div class="art-cat ac-supervisi">Supervisi</div>
+            <div class="th-label">Akreditasi&nbsp;Unggul</div>
+          </div>
+          <div class="art-body">
+            <h4>Strategi Pendampingan Sekolah Menuju Akreditasi Unggul BAN-S/M</h4>
+            <p>Langkah sistematis mendampingi sekolah dalam persiapan akreditasi dari analisis gap hingga simulasi visitasi.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">20 Mar 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="kurikulum">
+          <div class="art-thumb th-green">
+            <div class="art-cat ac-kurikulum">Kurikulum Merdeka</div>
+            <div class="th-label">P5&nbsp;Projek</div>
+          </div>
+          <div class="art-body">
+            <h4>Merancang Projek Profil Pelajar Pancasila yang Bermakna dan Kontekstual</h4>
+            <p>Panduan memilih tema, merancang aktivitas, dan melaksanakan asesmen P5 yang autentik di jenjang SMA.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">15 Mar 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="manajerial">
+          <div class="art-thumb th-navy">
+            <div class="art-cat ac-manajerial">Manajerial</div>
+            <div class="th-label">KOSP&nbsp;2026</div>
+          </div>
+          <div class="art-body">
+            <h4>Tujuh Komponen KOSP yang Wajib Dipahami Kepala Sekolah</h4>
+            <p>Penjelasan lengkap komponen Kurikulum Operasional Satuan Pendidikan dan tips penyusunannya yang efektif.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">8 Mar 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="literasi">
+          <div class="art-thumb th-purple">
+            <div class="art-cat ac-literasi">Literasi</div>
+            <div class="th-label">Sastra&nbsp;Maritim</div>
+          </div>
+          <div class="art-body">
+            <h4>Sastra Maritim sebagai Pintu Masuk Literasi Lintas Budaya di SMA</h4>
+            <p>Gagasan mengintegrasikan sastra bertema maritim dalam pembelajaran Bahasa Indonesia untuk memperkuat identitas budaya.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">1 Mar 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="asesmen">
+          <div class="art-thumb th-cyan">
+            <div class="art-cat ac-asesmen">Asesmen</div>
+            <div class="th-label">Asesmen&nbsp;Formatif</div>
+          </div>
+          <div class="art-body">
+            <h4>Asesmen Formatif yang Tidak Membebani: Teknik Praktis untuk Guru SMA</h4>
+            <p>Kumpulan teknik asesmen formatif ringan namun bermakna yang dapat diterapkan setiap hari di kelas.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">22 Feb 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="regulasi">
+          <div class="art-thumb th-slate">
+            <div class="art-cat ac-regulasi">Regulasi</div>
+            <div class="th-label">PKG&nbsp;2026</div>
+          </div>
+          <div class="art-body">
+            <h4>Memahami Perdirjen GTK No. 2626/2023: Panduan Praktis PKG Terbaru</h4>
+            <p>Ringkasan dan panduan implementasi peraturan PKG terbaru yang wajib dipahami pengawas dan kepala sekolah.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">15 Feb 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="supervisi">
+          <div class="art-thumb th-blue">
+            <div class="art-cat ac-supervisi">Supervisi</div>
+            <div class="th-label">Kompetensi&nbsp;Sosial&nbsp;Emosional</div>
+          </div>
+          <div class="art-body">
+            <h4>Mengintegrasikan Kompetensi Sosial Emosional dalam Supervisi Akademik</h4>
+            <p>Bagaimana pengawas membangun kesadaran emosional dan empati dalam setiap sesi supervisi coaching.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">5 Feb 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="kurikulum">
+          <div class="art-thumb th-red">
+            <div class="art-cat ac-kurikulum">Kurikulum Merdeka</div>
+            <div class="th-label">Diferensiasi</div>
+          </div>
+          <div class="art-body">
+            <h4>Pembelajaran Berdiferensiasi: Dari Konsep ke Praktik Kelas yang Nyata</h4>
+            <p>Panduan step-by-step menerapkan diferensiasi konten, proses, dan produk berdasarkan profil belajar murid.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">28 Jan 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+        <div class="art-card" data-cat="literasi">
+          <div class="art-thumb th-brown">
+            <div class="art-cat ac-literasi">Literasi</div>
+            <div class="th-label">Menulis&nbsp;Kreatif</div>
+          </div>
+          <div class="art-body">
+            <h4>Permainan Kata Berpasangan: Strategi Efektif Meningkatkan Keterampilan Menulis</h4>
+            <p>Teknik permainan kata yang terbukti meningkatkan motivasi dan kemampuan menulis siswa SMA secara signifikan.</p>
+          </div>
+          <div class="art-foot"><span class="art-date">20 Jan 2026</span><span class="art-arr">&#8594;</span></div>
+        </div>
+
+      </div>
+      <div id="noResult" style="display:none;text-align:center;padding:40px;color:var(--textmute);font-size:13px">
+        Tidak ada artikel yang cocok dengan pencarian Anda.
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div>
+      <div class="sidebar-card">
+        <h4>Artikel Terpopuler</h4>
+        <div class="popular-list">
+          <div class="pop-item">
+            <div class="pop-num">01</div>
+            <div class="pop-text"><strong>Supervisi Akademik Berbasis Coaching</strong>&#128337; 12 mnt &middot; Apr 2026</div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-num">02</div>
+            <div class="pop-text"><strong>Modul Ajar Profil Pelajar Pancasila</strong>&#128337; 8 mnt &middot; Apr 2026</div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-num">03</div>
+            <div class="pop-text"><strong>Membaca Rapor Pendidikan</strong>&#128337; 10 mnt &middot; Mar 2026</div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-num">04</div>
+            <div class="pop-text"><strong>Panduan PKG Perdirjen GTK 2023</strong>&#128337; 7 mnt &middot; Feb 2026</div>
+          </div>
+          <div class="pop-item">
+            <div class="pop-num">05</div>
+            <div class="pop-text"><strong>Pembelajaran Berdiferensiasi</strong>&#128337; 9 mnt &middot; Jan 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <h4>Kategori Topik</h4>
+        <div class="cat-list">
+          <div class="cat-item"><span class="cat-name"><span class="cat-dot" style="background:#1565c0"></span>Supervisi Akademik</span><span class="cat-n">4</span></div>
+          <div class="cat-item"><span class="cat-name"><span class="cat-dot" style="background:#00695c"></span>Kurikulum Merdeka</span><span class="cat-n">3</span></div>
+          <div class="cat-item"><span class="cat-name"><span class="cat-dot" style="background:#e65100"></span>Asesmen</span><span class="cat-n">2</span></div>
+          <div class="cat-item"><span class="cat-name"><span class="cat-dot" style="background:#2e7d32"></span>Literasi</span><span class="cat-n">2</span></div>
+          <div class="cat-item"><span class="cat-name"><span class="cat-dot" style="background:#37474f"></span>Regulasi</span><span class="cat-n">1</span></div>
+          <div class="cat-item"><span class="cat-name"><span class="cat-dot" style="background:#283593"></span>Manajerial</span><span class="cat-n">1</span></div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <h4>Tag Populer</h4>
+        <div class="tags-cloud" style="margin-bottom:0">
+          <span class="tag">Coaching</span>
+          <span class="tag">PKG</span>
+          <span class="tag">ANBK</span>
+          <span class="tag">P5</span>
+          <span class="tag">Diferensiasi</span>
+          <span class="tag">KOSP</span>
+          <span class="tag">KSE</span>
+          <span class="tag">Akreditasi</span>
+          <span class="tag">Sastra</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANDUAN & DOKUMEN ══ -->
+<div class="section cream">
+  <div class="sec-ey">Unduh Gratis</div>
+  <div class="sec-h">Panduan &amp; Dokumen Kepengawasan</div>
+  <div class="sec-s">Instrumen, template, dan panduan praktis yang dapat langsung digunakan oleh pengawas, kepala sekolah, dan guru.</div>
+  <div class="panduan-grid">
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-b">📋</div>
+      <div class="pan-content">
+        <h4>Lembar Observasi Pembelajaran Kurikulum Merdeka</h4>
+        <p>Instrumen pengamatan kelas berbasis indikator KM dan kompetensi pedagogik, siap pakai untuk supervisi akademik.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-pdf">PDF</span>
+          <span class="pan-size">1.2 MB &middot; Apr 2026</span>
+        </div>
+      </div>
+      <a href="unduhan.html" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-t">📊</div>
+      <div class="pan-content">
+        <h4>Instrumen PKG Terbaru 2026 (Perdirjen GTK 2023)</h4>
+        <p>Format penilaian kinerja guru yang sudah disesuaikan dengan regulasi terbaru, lengkap dengan petunjuk pengisian.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-xls">XLSX</span>
+          <span class="pan-size">890 KB &middot; Jan 2026</span>
+        </div>
+      </div>
+      <a href="#" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-a">📝</div>
+      <div class="pan-content">
+        <h4>Panduan Pertanyaan Coaching Model GROW</h4>
+        <p>Bank 40+ pertanyaan reflektif terstruktur untuk sesi pasca-observasi yang efektif dan berpusat pada guru.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-pdf">PDF</span>
+          <span class="pan-size">680 KB &middot; Mar 2026</span>
+        </div>
+      </div>
+      <a href="unduhan.html" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-p">📘</div>
+      <div class="pan-content">
+        <h4>Template Laporan Program Pengawasan Tahunan</h4>
+        <p>Struktur laporan pengawasan yang lengkap dan sistematis sesuai ketentuan Dinas Pendidikan Provinsi Banten.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-doc">DOCX</span>
+          <span class="pan-size">540 KB &middot; Jan 2026</span>
+        </div>
+      </div>
+      <a href="unduhan.html" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-g">🏫</div>
+      <div class="pan-content">
+        <h4>Instrumen Supervisi Manajerial Sekolah</h4>
+        <p>Checklist pemantauan pengelolaan satuan pendidikan meliputi KOSP, administrasi, sarana, dan tata kelola.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-pdf">PDF</span>
+          <span class="pan-size">1.0 MB &middot; Feb 2026</span>
+        </div>
+      </div>
+      <a href="unduhan.html" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-c">📈</div>
+      <div class="pan-content">
+        <h4>Template Rencana Aksi Guru Pascacoaching</h4>
+        <p>Format rencana pengembangan diri yang diisi guru secara mandiri, lengkap dengan indikator keberhasilan.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-doc">DOCX</span>
+          <span class="pan-size">320 KB &middot; Mar 2026</span>
+        </div>
+      </div>
+      <a href="unduhan.html" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-b">📚</div>
+      <div class="pan-content">
+        <h4>Panduan Implementasi Kurikulum Merdeka untuk Pengawas</h4>
+        <p>Ringkasan kebijakan dan panduan praktis mendampingi sekolah dalam implementasi Kurikulum Merdeka secara menyeluruh.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-pdf">PDF</span>
+          <span class="pan-size">2.1 MB &middot; Agt 2024</span>
+        </div>
+      </div>
+      <a href="#" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+    <div class="panduan-card">
+      <div class="pan-icon pi-t">🏆</div>
+      <div class="pan-content">
+        <h4>Panduan Persiapan Akreditasi BAN-S/M untuk Sekolah Binaan</h4>
+        <p>Langkah-langkah persiapan akreditasi, daftar dokumen yang dibutuhkan, dan tips lolos visitasi dengan nilai unggul.</p>
+        <div class="pan-meta">
+          <span class="pan-type pt-pdf">PDF</span>
+          <span class="pan-size">1.8 MB &middot; Des 2024</span>
+        </div>
+      </div>
+      <a href="#" class="pan-dl">&#8659; Unduh</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ DAFTAR PUBLIKASI ══ -->
+<div class="section white">
+  <div class="sec-ey">Karya Ilmiah</div>
+  <div class="sec-h">Daftar Publikasi Dr. Vedia, M.Pd.</div>
+  <div class="sec-s">Kumpulan karya tulis ilmiah, buku, dan prosiding yang telah diterbitkan secara nasional dan internasional.</div>
+  <table class="pub-table">
+    <thead>
+      <tr>
+        <th style="width:8%">Tahun</th>
+        <th>Judul Karya</th>
+        <th style="width:16%">Penerbit / Jurnal</th>
+        <th style="width:12%">Jenis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2024</td>
+        <td class="pub-title">The Important Improving of Coaching and Computing Skill Teachers For Sustainable Education</td>
+        <td>International Conference on Teaching &amp; Learning</td>
+        <td><span class="pub-badge pb-prosiding">Prosiding</span></td>
+      </tr>
+      <tr>
+        <td>2023</td>
+        <td class="pub-title">Sastra Maritim</td>
+        <td>Penerbit Nasional</td>
+        <td><span class="pub-badge pb-buku">Buku</span></td>
+      </tr>
+      <tr>
+        <td>2023</td>
+        <td class="pub-title">Kumpulan Praktik Baik (Penulis &amp; Editor)</td>
+        <td>Dinas Pendidikan Prov. Banten</td>
+        <td><span class="pub-badge pb-buku">Buku</span></td>
+      </tr>
+      <tr>
+        <td>2023</td>
+        <td class="pub-title">Permainan Kata Berpasangan Efektif Meningkatkan Keterampilan Menulis Bahasa Indonesia</td>
+        <td>Jurnal Bale Literasi</td>
+        <td><span class="pub-badge pb-jurnal">Jurnal Nasional</span></td>
+      </tr>
+      <tr>
+        <td>2020</td>
+        <td class="pub-title">Alam Terkembang Menjadi Guru, Sekolah yang Memerdekakan</td>
+        <td>Penerbit Nasional</td>
+        <td><span class="pub-badge pb-buku">Buku</span></td>
+      </tr>
+      <tr>
+        <td>2020</td>
+        <td class="pub-title">Bunga Rampai Pinggiran Kota</td>
+        <td>Antologi Sastra</td>
+        <td><span class="pub-badge pb-antologi">Antologi</span></td>
+      </tr>
+      <tr>
+        <td>2020</td>
+        <td class="pub-title">Kebiasaan Baru pada Era Pandemi Covid-19 di Berbagai Sektor Pendidikan</td>
+        <td>Antologi Esai Pendidikan</td>
+        <td><span class="pub-badge pb-antologi">Antologi</span></td>
+      </tr>
+      <tr>
+        <td>2018</td>
+        <td class="pub-title">Dekonstruksi Nilai Budaya dalam Kehidupan Beragama pada Novel Elegi Cinta Maria</td>
+        <td>Jurnal Matra Sastra</td>
+        <td><span class="pub-badge pb-jurnal">Jurnal Nasional</span></td>
+      </tr>
+      <tr>
+        <td>2018</td>
+        <td class="pub-title">PanggilanMu Ya Rabb</td>
+        <td>Antologi Puisi</td>
+        <td><span class="pub-badge pb-antologi">Antologi</span></td>
+      </tr>
+      <tr>
+        <td>2018</td>
+        <td class="pub-title">Kosa Kata Unik dan Menarik dalam Bahasa Indonesia</td>
+        <td>Pelangi Literasi</td>
+        <td><span class="pub-badge pb-buku">Buku</span></td>
+      </tr>
+      <tr>
+        <td>2017</td>
+        <td class="pub-title">Creative Writing Learning in Nature School</td>
+        <td>IJLECR — International Journal of Language Education and Culture Review</td>
+        <td><span class="pub-badge pb-jurnal">Jurnal Int&rsquo;l</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══ NEWSLETTER ══ -->
+<div class="section cream" style="padding-top:0">
+  <div class="newsletter">
+    <div class="nl-text">
+      <h3>Dapatkan Artikel &amp; Panduan Terbaru</h3>
+      <p>Daftarkan email Anda untuk mendapatkan notifikasi artikel, panduan, dan dokumen kepengawasan terbaru langsung di kotak masuk Anda.</p>
+    </div>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Masukkan alamat email Anda">
+      <button class="nl-btn">Langganan</button>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <div class="cta-text">
+      <h3>Ada Pertanyaan tentang Kepengawasan?</h3>
+      <p>Konsultasikan langsung dengan Dr. Vedia mengenai supervisi, kurikulum, atau pengembangan sekolah Anda.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="kepengawasan.html" class="btn-white">Lihat Program</a>
+      <a href="profil.html#kontak" class="btn-ghost-wh">Hubungi Saya</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="ft-brand">
+      <strong>Dr. Vedia, M.Pd.</strong>
+      <p>Pengawas SMA &nbsp;&middot;&nbsp; Dinas Pendidikan Provinsi Banten</p>
+    </div>
+    <div class="ft-links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="kepengawasan.html">Kepengawasan</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="jadwal.html">Jadwal</a>
+      <a href="profil.html#kontak">Kontak</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2026 Dr. Vedia, M.Pd. &mdash; &ldquo;Supervisi Bermakna, Pembelajaran Berkualitas&rdquo;</div>
+</footer>
+
+<script>
+// ── FILTER ARTIKEL ──
+function filterArtikel(kat, el) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const cards = document.querySelectorAll('.art-card');
+  cards.forEach(c => {
+    c.style.display = (kat === 'semua' || c.dataset.cat === kat) ? 'flex' : 'none';
+  });
+  cekKosong();
+}
+
+// ── SEARCH ARTIKEL ──
+function searchArtikel(q) {
+  const key = q.toLowerCase().trim();
+  document.querySelectorAll('.art-card').forEach(c => {
+    const txt = c.innerText.toLowerCase();
+    c.style.display = (!key || txt.includes(key)) ? 'flex' : 'none';
+  });
+  cekKosong();
+}
+
+function cekKosong() {
+  const visible = [...document.querySelectorAll('.art-card')].filter(c => c.style.display !== 'none');
+  document.getElementById('noResult').style.display = visible.length === 0 ? 'block' : 'none';
+}
+</script>
+</body>
+</html>

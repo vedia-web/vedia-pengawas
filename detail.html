@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Detail Artikel</title>
+<style>
+body { 
+  font-family: Arial; 
+  margin: 0; 
+}
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: #1e3a5f;
+  color: white;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+
+/* efek saat scroll */
+.navbar.scrolled {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  background: #17304d;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.nav-logo img {
+  height: 40px;
+}
+
+/* MENU */
+.nav-menu {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-menu a,
+.dropbtn {
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* HOVER */
+.nav-menu a:hover,
+.dropbtn:hover {
+  color: #90cdf4;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: white;
+  color: black;
+  top: 35px;
+  min-width: 180px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.dropdown-content a {
+  padding: 10px;
+  display: block;
+  color: #333;
+}
+
+.dropdown-content a:hover {
+  background: #f2f2f2;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* RIGHT */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-icon {
+  cursor: pointer;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* OVERLAY */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  z-index: 998;
+}
+
+/* MOBILE */
+@media(max-width: 768px){
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100%;
+    background: #1e3a5f;
+    flex-direction: column;
+    padding: 20px;
+    transition: 0.3s;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  #overlay.active {
+    display: block;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+/* RESET BODY */
+body {font-family: Arial;
+  margin: 0;
+  padding: 0;
+  background: #f5f6fa;
+}
+
+/* WRAPPER */
+.page-wrap {
+  max-width: 1200px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+/* MAIN CONTENT */
+.main {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* WIDGET */
+.widget {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+/* LIST ITEM */
+.side-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.side-item:hover {
+  color: #2b6cb0;
+}
+
+/* HERO IMAGE */
+.post-hero img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* CONTENT */
+.post-content {
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+  .page-wrap {
+    grid-template-columns: 1fr;
+  }
+
+</style>
+
+</head>
+<script>
+// toggle menu mobile
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("active");
+  document.getElementById("overlay").classList.toggle("active");
+}
+
+// efek scroll navbar
+window.addEventListener("scroll", function(){
+  const nav = document.getElementById("navbar");
+  if(window.scrollY > 20){
+    nav.classList.add("scrolled");
+  } else {
+    nav.classList.remove("scrolled");
+  }
+});
+</script>
+<body>
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+
+    <!-- LOGO -->
+    <div class="nav-logo">
+      <img src="images/logo_banten.jpg" alt="Logo">
+      <span>DR. Vedia</span>
+    </div>
+
+    <!-- MENU -->
+    <nav class="nav-menu" id="navMenu">
+
+      <a href="index.html">Beranda</a>
+
+      <!-- DROPDOWN -->
+      <div class="dropdown">
+        <button class="dropbtn">Profil ▾</button>
+        <div class="dropdown-content">
+          <a href="profil.html">Profil</a>
+          <a href="visi.html">Visi Misi</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">Artikel ▾</button>
+        <div class="dropdown-content">
+          <a href="artikel.html">Semua Artikel</a>
+          <a href="#">Panduan</a>
+          <a href="#">Kegiatan</a>
+        </div>
+      </div>
+
+      <a href="galeri.html">Galeri</a>
+      <a href="kontak.html">Kontak</a>
+
+    </nav>
+
+    <!-- ICON -->
+    <div class="nav-right">
+      <span class="search-icon">🔍</span>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </div>
+
+  </div>
+</header>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="toggleMenu()"></div>
+	
+
+  </div>
+</header>
+
+  <div class="page-wrap">
+
+  <!-- KONTEN -->
+  <main class="main">
+
+    <article class="post">
+
+      <header class="post-header">
+        <div class="post-category" id="kategori"></div>
+        <h1 class="post-title" id="judul"></h1>
+
+        <div class="post-meta">
+          <span id="tanggal"></span>
+          <span>•</span>
+          <span id="readingTime"></span>
+        </div>
+      </header>
+
+      <figure class="post-hero">
+        <img id="heroImg" src="images/default.jpg">
+      </figure>
+
+      <div class="post-content" id="isi"></div>
+
+    </article>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="widget">
+      <h3>Artikel Terbaru</h3>
+      <div id="latestList"></div>
+    </div>
+
+    <div class="widget">
+      <h3>Artikel Terkait</h3>
+      <div id="relatedList"></div>
+    </div>
+
+  </aside>
+
+</div>
+
+
+<script>
+
+function tampilArtikel() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  const data = JSON.parse(localStorage.getItem('artikel') || '[]');
+  const artikel = data.find(a => a.id == id);
+
+  if (!artikel) {
+    document.body.innerHTML = "<h2>Artikel tidak ditemukan</h2>";
+    return;
+  }
+
+  document.getElementById("judul").innerText = artikel.judul;
+  document.getElementById("tanggal").innerText = artikel.tanggal;
+  document.getElementById("kategori").innerText = artikel.kategori;
+  document.getElementById("isi").innerHTML = artikel.isi;
+  // waktu baca
+const text = artikel.isi.replace(/<[^>]+>/g, '');
+const words = text.split(' ').length;
+const minutes = Math.ceil(words / 200);
+document.getElementById("readingTime").innerText = minutes + " menit baca";
+
+// sidebar terbaru
+let latestHTML = '';
+data.slice(-5).reverse().forEach(a => {
+  latestHTML += `
+    <div class="side-item" onclick="buka(${a.id})">
+      ${a.judul}
+    </div>
+  `;
+});
+document.getElementById("latestList").innerHTML = latestHTML;
+
+// artikel terkait
+let relatedHTML = '';
+data.filter(a => a.kategori === artikel.kategori && a.id != artikel.id)
+.forEach(a => {
+  relatedHTML += `
+    <div class="side-item" onclick="buka(${a.id})">
+      ${a.judul}
+    </div>
+  `;
+});
+document.getElementById("relatedList").innerHTML = relatedHTML;
+
+
+  // optional: set gambar default
+  document.getElementById("heroImg").src = "images/foto-baru.jpg";
+}
+function buka(id){
+  window.location.href = "detail.html?id=" + id;
+}
+
+tampilArtikel();
+
+</script>
+
+
+</body>
+</html>

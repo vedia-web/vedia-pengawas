@@ -1,0 +1,313 @@
+import React, { useState } from 'react';
+import { 
+  BookOpen, 
+  Users, 
+  Target, 
+  ChevronRight, 
+  ChevronDown, 
+  ClipboardCheck, 
+  MapPin, 
+  MessageSquare, 
+  Award,
+  Info,
+  Calendar
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('overview');
+  const [activeMeeting, setActiveMeeting] = useState(1);
+
+  // --- Components ---
+
+  const Header = () => (
+    <header className="bg-indigo-700 text-white p-8 rounded-b-3xl shadow-lg mb-8">
+      <div className="max-w-4xl mx-auto">
+        <p className="text-indigo-200 font-medium tracking-widest uppercase text-sm mb-2">Perencanaan Pembelajaran SMA</p>
+        <h1 className="text-4xl font-bold mb-4 italic">"DETEKTIF PRODUK LOKAL"</h1>
+        <div className="flex flex-wrap gap-4 text-sm opacity-90">
+          <div className="flex items-center gap-2 bg-indigo-600 px-3 py-1 rounded-full">
+            <MapPin size={16} /> SMA ... | Fase E / Kelas X
+          </div>
+          <div className="flex items-center gap-2 bg-indigo-600 px-3 py-1 rounded-full">
+            <BookOpen size={16} /> Prakarya Pengolahan
+          </div>
+          <div className="flex items-center gap-2 bg-indigo-600 px-3 py-1 rounded-full">
+            <Calendar size={16} /> 4 Pertemuan (8 JP)
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+
+  const Navigation = () => (
+    <nav className="flex justify-center gap-2 mb-8 sticky top-4 z-10 px-4">
+      <button 
+        onClick={() => setActiveTab('overview')}
+        className={`px-6 py-2 rounded-full transition-all flex items-center gap-2 shadow-sm ${activeTab === 'overview' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border'}`}
+      >
+        <Info size={18} /> Ringkasan
+      </button>
+      <button 
+        onClick={() => setActiveTab('curriculum')}
+        className={`px-6 py-2 rounded-full transition-all flex items-center gap-2 shadow-sm ${activeTab === 'curriculum' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border'}`}
+      >
+        <BookOpen size={18} /> Modul Belajar
+      </button>
+      <button 
+        onClick={() => setActiveTab('assessment')}
+        className={`px-6 py-2 rounded-full transition-all flex items-center gap-2 shadow-sm ${activeTab === 'assessment' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border'}`}
+      >
+        <ClipboardCheck size={18} /> Asesmen
+      </button>
+    </nav>
+  );
+
+  const OverviewTab = () => (
+    <div className="max-w-4xl mx-auto space-y-6 px-4 animate-in fade-in duration-500">
+      {/* Profil Pelajar Pancasila */}
+      <section className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <h2 className="text-xl font-bold mb-4 flex items-center gap-2 text-indigo-700">
+          <Target size={22} /> Identifikasi Dimensi (PPP)
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {['Penalaran Kritis', 'Kolaborasi', 'Komunikasi', 'Kreativitas'].map(item => (
+            <div key={item} className="bg-indigo-50 text-indigo-700 px-3 py-2 rounded-xl text-center font-medium border border-indigo-100 shadow-sm">
+              ✓ {item}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Tujuan Pembelajaran */}
+      <section className="bg-indigo-50 p-6 rounded-2xl border-l-4 border-indigo-600">
+        <h2 className="text-xl font-bold mb-2 text-indigo-800">Tujuan Pembelajaran</h2>
+        <p className="text-indigo-900 leading-relaxed">
+          Menganalisis karakteristik bahan, alat, teknik dan prosedur pengolahan, serta penyajian dan kemasan produk olahan pangan nusantara.
+        </p>
+      </section>
+
+      {/* Strategi */}
+      <div className="grid md:grid-cols-2 gap-6">
+        <div className="bg-white p-6 rounded-2xl shadow-sm border">
+          <h3 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
+            <Users size={18} className="text-indigo-600" /> Praktik Pedagogis
+          </h3>
+          <p className="text-gray-600 text-sm leading-relaxed">
+            Discovery Learning (P1), Inquiry Learning (P2), dan Project Based Learning (P3 & P4).
+          </p>
+        </div>
+        <div className="bg-white p-6 rounded-2xl shadow-sm border">
+          <h3 className="font-bold text-gray-800 mb-3 flex items-center gap-2 text-blue-600">
+            <MapPin size={18} /> Lingkungan Belajar
+          </h3>
+          <p className="text-gray-600 text-sm leading-relaxed">
+            Eksplorasi di ruang kelas dan pasar tradisional untuk pengalaman nyata.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
+  const CurriculumTab = () => {
+    const meetings = [
+      {
+        id: 1,
+        title: "Identifikasi Bahan & Alat",
+        desc: "Mengidentifikasi karakteristik bahan, alat, dan teknik pengolahan.",
+        activities: [
+          "Asesmen Awal: Identifikasi Tapai Singkong.",
+          "Discovery: Mencari info karakter bahan dari internet/artikel.",
+          "Komunikasi: Presentasi temuan kelompok.",
+          "Refleksi: Mengisi angket pemahaman awal."
+        ]
+      },
+      {
+        id: 2,
+        title: "Prosedur & Pengemasan",
+        desc: "Mendeskripsikan prosedur pengolahan, penyajian dan pengemasan.",
+        activities: [
+          "Stimulus: Perbandingan Pisang Goreng Tradisional vs Inovasi.",
+          "Analisis: Mengisi Lembar Kerja Pengolahan Produk.",
+          "Diskusi: Tanya jawab hasil temuan personal.",
+          "Refleksi: Emoji Polling & Skor Pemahaman."
+        ]
+      },
+      {
+        id: 3,
+        title: "Penyusunan Observasi",
+        desc: "Menyusun Lembar Observasi produk olahan pangan nusantara.",
+        activities: [
+          "Kolaborasi: Kerjasama dengan Mapel Bahasa Indonesia.",
+          "Perencanaan: Menyusun instrumen wawancara pedagang.",
+          "Aksi: Melakukan observasi ke pasar/lingkungan sekitar."
+        ]
+      },
+      {
+        id: 4,
+        title: "Analisis & Laporan",
+        desc: "Menganalisis produk olahan pangan nusantara hasil observasi.",
+        activities: [
+          "Analisis: Diskusi kelompok hasil data observasi.",
+          "Pelaporan: Menyusun Laporan Hasil Observasi (LHO).",
+          "Evaluasi: Refleksi menyeluruh dan Asesmen Sumatif."
+        ]
+      }
+    ];
+
+    return (
+      <div className="max-w-4xl mx-auto px-4 animate-in slide-in-from-bottom-4 duration-500">
+        <div className="grid md:grid-cols-4 gap-4 mb-8">
+          {meetings.map(m => (
+            <button 
+              key={m.id}
+              onClick={() => setActiveMeeting(m.id)}
+              className={`p-4 rounded-2xl border transition-all text-left ${activeMeeting === m.id ? 'bg-indigo-600 text-white shadow-lg scale-105 border-transparent' : 'bg-white hover:border-indigo-300 border-gray-100'}`}
+            >
+              <div className="text-xs opacity-75 mb-1 font-bold">PERTEMUAN {m.id}</div>
+              <div className="font-bold text-sm truncate">{m.title}</div>
+            </button>
+          ))}
+        </div>
+
+        <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+          <div className="flex items-center gap-4 mb-6">
+            <div className="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center font-bold text-xl">
+              {activeMeeting}
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold text-gray-800">{meetings[activeMeeting - 1].title}</h2>
+              <p className="text-gray-500">{meetings[activeMeeting - 1].desc}</p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="font-bold text-lg text-indigo-700 border-b pb-2">Aktivitas Utama</h3>
+            {meetings[activeMeeting - 1].activities.map((act, i) => (
+              <div key={i} className="flex gap-4 p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                <div className="mt-1 text-indigo-400"><ChevronRight size={18} /></div>
+                <p className="text-gray-700">{act}</p>
+              </div>
+            ))}
+          </div>
+
+          {activeMeeting === 1 && (
+             <div className="mt-8 p-4 bg-yellow-50 rounded-2xl border border-yellow-100 flex gap-4 items-start">
+                <div className="bg-yellow-400 p-2 rounded-lg text-white"><Info size={18} /></div>
+                <div>
+                  <h4 className="font-bold text-yellow-800">Contoh Stimulus: Tapai Singkong</h4>
+                  <p className="text-yellow-700 text-sm">Gunakan produk nyata yang populer di daerah sekitar untuk memicu rasa ingin tahu murid.</p>
+                </div>
+             </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const AssessmentTab = () => {
+    return (
+      <div className="max-w-4xl mx-auto px-4 space-y-8 pb-12 animate-in fade-in duration-500">
+        {/* Asesmen Awal */}
+        <section className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-bold flex items-center gap-2">
+              <ClipboardCheck className="text-indigo-600" /> Rubrik Asesmen Awal
+            </h2>
+            <span className="text-xs font-bold px-3 py-1 bg-gray-100 text-gray-600 rounded-full uppercase">Observasi Guru</span>
+          </div>
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-gray-50">
+                <th className="p-4 border-b font-semibold text-gray-700">Kriteria</th>
+                <th className="p-4 border-b font-semibold text-gray-700 text-center">Ya</th>
+                <th className="p-4 border-b font-semibold text-gray-700 text-center">Tidak</th>
+              </tr>
+            </thead>
+            <tbody>
+              {["Mengetahui bahan dasar", "Mengetahui karakter bahan", "Mengetahui alat pembuatan", "Mengetahui teknik pengolahan"].map((item, idx) => (
+                <tr key={idx} className="hover:bg-gray-50 transition-colors">
+                  <td className="p-4 border-b text-gray-600">{item}</td>
+                  <td className="p-4 border-b text-center"><input type="checkbox" className="w-5 h-5 accent-indigo-600" /></td>
+                  <td className="p-4 border-b text-center"><input type="checkbox" className="w-5 h-5 accent-indigo-600" /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="mt-4 p-4 bg-indigo-50 rounded-xl text-sm text-indigo-700">
+            <strong>Tindak Lanjut:</strong> Jika dominan "Ya", lanjut Skema 1. Jika tidak, beri bahan bacaan tambahan (Skema 2).
+          </div>
+        </section>
+
+        {/* Sumatif */}
+        <section className="bg-indigo-900 text-white p-8 rounded-3xl shadow-xl">
+          <div className="flex items-center gap-3 mb-6">
+            <Award className="text-yellow-400" size={32} />
+            <h2 className="text-2xl font-bold">Asesmen Sumatif (LHO)</h2>
+          </div>
+          <p className="opacity-80 mb-6 italic text-sm">Asesmen dilakukan bersama guru Bahasa Indonesia berdasarkan Laporan Hasil Observasi.</p>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+                {[
+                    "Karakter Bahan Dasar",
+                    "Alat Pembuatan",
+                    "Teknik Pengolahan",
+                    "Prosedur Pengolahan",
+                    "Pengemasan Produk",
+                    "Penyajian Produk"
+                ].map((aspek, i) => (
+                    <div key={i} className="flex justify-between items-center p-3 bg-indigo-800/50 rounded-xl border border-indigo-700/50">
+                        <span className="text-sm">{aspek}</span>
+                        <div className="flex gap-1">
+                            {[1,2,3].map(n => <span key={n} className="w-6 h-6 flex items-center justify-center text-[10px] rounded-full border border-indigo-500 cursor-pointer hover:bg-yellow-400 hover:text-black">{n}</span>)}
+                        </div>
+                    </div>
+                ))}
+            </div>
+            <div className="bg-white/10 p-6 rounded-2xl border border-white/10">
+                <h4 className="font-bold mb-4">Klasifikasi Hasil:</h4>
+                <div className="space-y-4 text-xs">
+                    <div className="flex gap-3">
+                        <div className="w-2 h-2 bg-red-400 rounded-full mt-1 flex-shrink-0"></div>
+                        <p><strong>{"< 60"}:</strong> Belum mencapai (Perlu pendampingan).</p>
+                    </div>
+                    <div className="flex gap-3">
+                        <div className="w-2 h-2 bg-yellow-400 rounded-full mt-1 flex-shrink-0"></div>
+                        <p><strong>61 - 74:</strong> Hampir mencapai (Remedial parsial).</p>
+                    </div>
+                    <div className="flex gap-3">
+                        <div className="w-2 h-2 bg-green-400 rounded-full mt-1 flex-shrink-0"></div>
+                        <p><strong>75 - 87:</strong> Sudah mencapai tujuan.</p>
+                    </div>
+                    <div className="flex gap-3">
+                        <div className="w-2 h-2 bg-blue-400 rounded-full mt-1 flex-shrink-0"></div>
+                        <p><strong>88 - 100:</strong> Sudah mencapai (Pemberian Tantangan/Challenge).</p>
+                    </div>
+                </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 pb-20 font-sans text-gray-900">
+      <Header />
+      <Navigation />
+      
+      <main>
+        {activeTab === 'overview' && <OverviewTab />}
+        {activeTab === 'curriculum' && <CurriculumTab />}
+        {activeTab === 'assessment' && <AssessmentTab />}
+      </main>
+
+      {/* Footer / Credits */}
+      <footer className="mt-12 text-center text-gray-400 text-xs px-4">
+        <p>© Modul Pembelajaran Berdiferensiasi & Lintas Disiplin Ilmu</p>
+        <p>Prakarya Pengolahan × Bahasa Indonesia</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
